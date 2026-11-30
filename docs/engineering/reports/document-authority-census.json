@@ -33,7 +33,7 @@
       "path": "README.md",
       "placement": "canonical",
       "reason": "Approved repository-root project document.",
-      "size_bytes": 15807,
+      "size_bytes": 15939,
       "violation": false
     },
     {
@@ -196,6 +196,15 @@
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
       "size_bytes": 3628,
+      "violation": false
+    },
+    {
+      "canonical_owner": "Atarix",
+      "location": "docs",
+      "path": "docs/adr/ADR-0016-cpu-card-emulation-with-mame.md",
+      "placement": "canonical",
+      "reason": "Approved Atarix documentation authority location.",
+      "size_bytes": 8045,
       "violation": false
     },
     {
@@ -466,6 +475,15 @@
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
       "size_bytes": 10502,
+      "violation": false
+    },
+    {
+      "canonical_owner": "Atarix",
+      "location": "docs",
+      "path": "docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md",
+      "placement": "canonical",
+      "reason": "Approved Atarix documentation authority location.",
+      "size_bytes": 21847,
       "violation": false
     },
     {
@@ -1464,7 +1482,7 @@
       "path": "project-zero/inventory/current/atarix-doc-candidates.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 7766,
+      "size_bytes": 7877,
       "violation": false
     },
     {
@@ -1473,7 +1491,7 @@
       "path": "project-zero/inventory/current/atarix-docs-tree.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 6465,
+      "size_bytes": 6576,
       "violation": false
     },
     {
@@ -1482,7 +1500,7 @@
       "path": "project-zero/inventory/current/atarix-full-tree.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 12058,
+      "size_bytes": 12169,
       "violation": false
     },
     {
@@ -1587,10 +1605,19 @@
     {
       "canonical_owner": "Atarix",
       "location": "src",
+      "path": "src/emulator/mame/README.md",
+      "placement": "colocated",
+      "reason": "Component-local README retained beside the implementation it explains.",
+      "size_bytes": 2743,
+      "violation": false
+    },
+    {
+      "canonical_owner": "Atarix",
+      "location": "src",
       "path": "src/firmware/monitor/README.md",
       "placement": "colocated",
       "reason": "Component-local README retained beside the implementation it explains.",
-      "size_bytes": 545,
+      "size_bytes": 894,
       "violation": false
     },
     {
@@ -1616,22 +1643,22 @@
   "root": "/home/runner/work/atarix/atarix",
   "schema": "catalyst.atarix.document-authority-census.v2",
   "summary": {
-    "document_count": 179,
+    "document_count": 182,
     "locations": {
       ".github": 1,
       "LICENSES": 1,
-      "docs": 156,
+      "docs": 158,
       "include": 1,
       "project-zero": 4,
       "repository-root": 2,
       "rtl": 1,
       "sim": 6,
-      "src": 5,
+      "src": 6,
       "tests": 2
     },
     "placements": {
-      "canonical": 160,
-      "colocated": 19
+      "canonical": 162,
+      "colocated": 20
     },
     "strict_passed": true,
     "violation_count": 0
