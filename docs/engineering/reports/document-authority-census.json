@@ -1482,7 +1482,7 @@
       "path": "project-zero/inventory/current/atarix-doc-candidates.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 7766,
+      "size_bytes": 7877,
       "violation": false
     },
     {
@@ -1491,7 +1491,7 @@
       "path": "project-zero/inventory/current/atarix-docs-tree.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 6465,
+      "size_bytes": 6576,
       "violation": false
     },
     {
@@ -1500,7 +1500,7 @@
       "path": "project-zero/inventory/current/atarix-full-tree.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 12058,
+      "size_bytes": 12169,
       "violation": false
     },
     {
