@@ -12,6 +12,7 @@
 .github/workflows/ci.yml
 .github/workflows/create-engineering-tag.yml
 .github/workflows/document-authority-census.yml
+.github/workflows/emulator-ep-a.yml
 .github/workflows/engineering-gate.yml
 .github/workflows/integration-branches.yml
 .github/workflows/project-zero-inventory.yml
@@ -255,7 +256,15 @@ src/discovery/discovery_validate.c
 src/emulator/discovery/README.md
 src/emulator/fabric/README.md
 src/emulator/mailbox/README.md
+src/emulator/mame/README.md
+src/emulator/mame/conformance/capture_console.lua
+src/emulator/mame/conformance/check_banner.py
+src/emulator/mame/overlay.sh
+src/emulator/mame/src/mame/atarix/atarix.cpp
 src/firmware/monitor/README.md
+src/firmware/monitor/build.sh
+src/firmware/monitor/monitor.cfg
+src/firmware/monitor/monitor.s
 src/mailbox/mailbox.c
 src/memory.c
 src/ring/ring.c

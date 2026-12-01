@@ -10,6 +10,7 @@
 .github/workflows/ci.yml
 .github/workflows/create-engineering-tag.yml
 .github/workflows/document-authority-census.yml
+.github/workflows/emulator-ep-a.yml
 .github/workflows/engineering-gate.yml
 .github/workflows/integration-branches.yml
 .github/workflows/project-zero-inventory.yml
@@ -195,6 +196,7 @@ src/README.md
 src/emulator/discovery/README.md
 src/emulator/fabric/README.md
 src/emulator/mailbox/README.md
+src/emulator/mame/README.md
 src/firmware/monitor/README.md
 tests/cpu/README.md
 tests/reference/README.md
