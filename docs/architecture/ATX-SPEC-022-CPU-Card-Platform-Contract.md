@@ -43,7 +43,7 @@ Each value is tagged as one of:
 - **[Resolved]**: two existing drafts disagree, and this spec picks one. The reason is in [Conflicts resolved](#conflicts-resolved).
 - **[Proposed]**: no existing document defines it. The value is new here and needs the owner's decision.
 
-Nothing in this document is accepted until the owner approves it.
+Nothing in this document is accepted until the owner approves it. **[Resolved]** means only that this spec has chosen between two drafts; like **[Proposed]**, the choice still needs the owner's approval. Questions that need an owner decision are listed in [Open questions for the owner](#open-questions-for-the-owner).
 
 ## Purpose
 
@@ -101,7 +101,7 @@ This spec defines one profile, **EP-A** (emulation profile, Rev A). It covers on
 | `$010000-$EFFFFF` | CPU-local RAM | [Source] cpu-card-architecture-v1 |
 | `$F00000-$F7FFFF` | Fabric and service windows. Unmapped in EP-A. | [Source] cpu-card-architecture-v1 |
 | `$F80000-$FBFFFF` | Backplane BIOS aperture. Unmapped in EP-A. | [Source] cpu-card-architecture-v1 |
-| `$FC0000-$FEFFFF` | Reserved. Unmapped in EP-A. | [Proposed] |
+| `$FC0000-$FEFFFF` | Reserved. Unmapped in EP-A. This is the part of cpu-card-architecture-v1's recovery-ROM region that the boot ROM does not use. | [Resolved]; see [ROM location](#conflicts-resolved) |
 | `$FF0000-$FFFFFF` | Boot ROM, 64 KiB. Its last 8 KiB is also visible at `$00E000-$00FFFF`. | [Resolved]; see [ROM location](#conflicts-resolved) |
 
 ### RAM size
@@ -440,7 +440,7 @@ These checks run headless in CI under the emulator. They become evidence under [
 | UART block size | memory-map gives `$00C000-$00C00F`. register-map-v1 gives `$00C000-$00C0FF`. | 256-byte block | register-map-v1 is the later "first stable contract", and every block in it is 256 bytes. |
 | Interrupt controller | register-map-v1 has 4 registers and 8 sources. interrupt-architecture-v1 has 8 registers and 10 sources. | 8 registers, 10 sources | interrupt-architecture-v1 itself calls the 4-register draft "the minimal compatibility subset". |
 | Low RAM end | memory-map ends low RAM at `$007FFF`, with an expansion window at `$008000-$00BFFF`. cpu-card-architecture-v1 makes `$000200-$00BFFF` RAM. | RAM to `$00BFFF` | The expansion window has no defined user. Keeping it as RAM maximises bank-0 space for the kernel. |
-| ROM location | memory-map puts ROM at `$00E000-$00FFFF`. cpu-card-architecture-v1 adds a recovery ROM region at `$FC0000-$FFFFFF`. | 64 KiB at `$FF0000`, top 8 KiB mirrored to bank 0 | Vectors must be in bank 0. A larger ROM in high memory leaves space for the monitor and diagnostics. |
+| ROM location | memory-map puts ROM at `$00E000-$00FFFF`. cpu-card-architecture-v1 adds a recovery ROM region at `$FC0000-$FFFFFF`. | 64 KiB at `$FF0000`, top 8 KiB mirrored to bank 0. The rest of the recovery region, `$FC0000-$FEFFFF`, stays reserved. | Vectors must be in bank 0. A larger ROM in high memory leaves space for the monitor and diagnostics. Reserving the rest keeps room for a larger recovery or golden ROM later without moving anything. |
 | Revision staging | memory-map stages the supervisor mailbox and identity in Rev B, and the FPGA blocks in Rev C. | All present in EP-A | Emulation has no board cost. The OS needs the full register set now. Hardware revisions may implement a subset and report it through discovery. |
 
 ## Open questions for the owner
@@ -450,3 +450,4 @@ These checks run headless in CI under the emulator. They become evidence under [
 3. **Watchdog.** Are 2 s and the `$07` kick command right for the supervisor watchdog in EP-A?
 4. **Vendor ID.** Is there an Atarix vendor ID to use in place of `$0000`?
 5. **Version status.** Should EP-A become Rev A's hardware target as well, or stay an emulation-first profile that hardware revisions converge on?
+6. **CPU card node ID.** `$0100` is new in EP-A; the simulator defines only `$0000` and `$0001`. Is `$0100` right? A separate multi-CPU proposal would number CPU cards `$0100` plus the slot number, which keeps `$0100` for the card in slot 0.
