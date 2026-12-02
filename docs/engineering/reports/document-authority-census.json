@@ -483,7 +483,7 @@
       "path": "docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 21847,
+      "size_bytes": 22900,
       "violation": false
     },
     {
@@ -1482,7 +1482,7 @@
       "path": "project-zero/inventory/current/atarix-doc-candidates.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 7877,
+      "size_bytes": 7941,
       "violation": false
     },
     {
@@ -1500,7 +1500,7 @@
       "path": "project-zero/inventory/current/atarix-full-tree.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 12169,
+      "size_bytes": 12497,
       "violation": false
     },
     {
