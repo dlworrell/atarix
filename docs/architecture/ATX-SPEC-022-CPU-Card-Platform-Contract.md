@@ -326,7 +326,7 @@ EP-A behaviour: **[Proposed]**
   - Bit 0 enables counting.
   - Bit 1 enables the compare interrupt.
   - Bit 2 is auto-reload: on a compare match, the counter returns to 0.
-- **Compare match.** A match sets pending source 2.
+- **Compare match.** A match sets pending source 2 only while Control bit 1 is set. With bit 1 clear, a match leaves pending unchanged, and setting bit 1 later does not raise an earlier match. This is the same rule as the UART and mailbox enable bits: the block's enable bit decides whether the source becomes pending, and the interrupt controller's mask then decides whether a pending source reaches IRQB.
 
 A 1 MHz counter with auto-reload gives scheduler ticks from 1 µs to 65.5 ms.
 
