@@ -102,7 +102,7 @@ This spec defines one profile, **EP-A** (emulation profile, Rev A). It covers on
 | `$F00000-$F7FFFF` | Fabric and service windows. Unmapped in EP-A. | [Source] cpu-card-architecture-v1 |
 | `$F80000-$FBFFFF` | Backplane BIOS aperture. Unmapped in EP-A. | [Source] cpu-card-architecture-v1 |
 | `$FC0000-$FEFFFF` | Reserved. Unmapped in EP-A. | [Proposed] |
-| `$FF0000-$FFFFFF` | Boot ROM, 64 KiB. Its last 8 KiB is also visible at `$00E000-$00FFFF`. | [Proposed] |
+| `$FF0000-$FFFFFF` | Boot ROM, 64 KiB. Its last 8 KiB is also visible at `$00E000-$00FFFF`. | [Resolved]; see [ROM location](#conflicts-resolved) |
 
 ### RAM size
 
@@ -307,13 +307,13 @@ The reject reason uses the same codes as the simulator's validation result. That
 
 **Node IDs**
 
-These are the `sim/` node IDs.
+The supervisor and fabric IDs come from the C simulator; the CPU card ID is a new EP-A proposal.
 
-| Node | ID |
-| --- | --- |
-| Supervisor | `$0000` |
-| Fabric | `$0001` |
-| This CPU card | `$0100` |
+| Node | ID | Basis |
+| --- | --- | --- |
+| Supervisor | `$0000` | [Source] [C simulator](../../include/atarix/sim_types.h) |
+| Fabric | `$0001` | [Source] [C simulator](../../include/atarix/sim_types.h) |
+| This CPU card | `$0100` | [Proposed] |
 
 ### Timer `$00D400`
 
