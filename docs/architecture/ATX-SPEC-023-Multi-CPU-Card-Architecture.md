@@ -2,8 +2,8 @@
 document: ATX-SPEC-023
 title: Multi-CPU Card Architecture
 type: Specification
-status: Adopted
-lifecycle: Adopted
+status: Proposed
+lifecycle: Proposed
 version: 0.1
 related:
   - ATX-SPEC-005
@@ -31,9 +31,9 @@ Catalyst-File-ID: urn:uuid:780d05a6-813d-42a4-87c0-fd6e7daf30e2
 
 ## Status
 
-Adopted v0.1 (Catylist ADR-0018). Provenance: drafted by Claude (Anthropic) at the owner's request.
+Proposed v0.1 (Catylist ADR-0018). This Rev D specification is not normative until the owner approves it and ADR-0017 is accepted. Provenance: drafted by Claude (Anthropic) at the owner's request.
 
-Values use the tags defined in [ATX-SPEC-022](ATX-SPEC-022-CPU-Card-Platform-Contract.md): **[Source]** comes unchanged from a named draft, and **[Proposed]** is new here. Nothing in this document is accepted until the owner approves it and [ADR-0017](../adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md) is accepted.
+Values use the tags defined in [ATX-SPEC-022](ATX-SPEC-022-CPU-Card-Platform-Contract.md): **[Source]** comes unchanged from a named draft, and **[Proposed]** is new here. The governing decision is [ADR-0017](../adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md).
 
 ## Purpose
 
