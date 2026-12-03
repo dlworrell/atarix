@@ -66,7 +66,7 @@ Existing drafts already constrain the answer:
 - A task cannot migrate between CPUs without copying its memory. Scheduling across CPUs happens at task creation or by explicit migration.
 - The fabric gains a lock-register block, an interrupt-signal transaction, a resource-lock transaction and per-slot address windows. They need register maps and RTL.
 - ATX-SPEC-022 (EP-A) is unchanged. Its `$0100` node ID becomes slot 0 under Decision 6, if both are accepted.
-- The ADR-0016 emulator stays single-CPU until this ADR is accepted. ADR-0016's "Future Revisions" already names multiple CPUs as a reason to revisit it.
+- The two-card conformance requirements are defined in ATX-SPEC-023. The validation approach, including whether to use an emulator, is a separate owner decision; this ADR does not select one.
 
 ## Future Revisions
 
