@@ -186,7 +186,7 @@ The supervisor's release replaces the PC startup IPI. A secondary CPU never runs
 
 ## Conformance (future)
 
-When a multi-CPU emulation profile exists, it is met when, with two or more CPU cards:
+Conformance requires the following behavior with two or more CPU cards, whether implemented in hardware or modeled in a validation environment. This specification does not select or require an emulator:
 
 1. Each card reads a unique slot number and node ID, and the supervisor refuses a duplicate.
 2. The boot CPU publishes a BIB CPU list that matches the installed cards.
@@ -202,4 +202,4 @@ When a multi-CPU emulation profile exists, it is met when, with two or more CPU 
 3. **Window layout.** How should `$F00000-$F7FFFF` be split between the selected slot window and fabric services?
 4. **Cache.** Should the Rev A card include a cache at all, or wait until SDRAM latency is measured?
 5. **Boot CPU choice.** Lowest slot, or supervisor-configured?
-6. **Emulation.** Should the ADR-0016 emulator gain a two-CPU profile once ADR-0017 is accepted?
+6. **Two-card verification.** Which validation approach should be used for the first two-card conformance run?
