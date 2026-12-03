@@ -52,6 +52,25 @@ Key concepts adopted by ATARIX:
 | Resource Directory | Resource Descriptors |
 | Slot Enumeration | Fabric Enumeration |
 
+### NuBus Bus Mechanisms (proposed)
+
+Proposed by [ADR-0017](adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md) for multi-CPU systems. Until that ADR is accepted, the summary above (NuBus for discovery only) stands.
+
+Atarix stays electrically incompatible with NuBus. Beyond discovery, the fabric would also implement these NuBus mechanisms as behaviour:
+
+| NuBus | ATARIX |
+|---------|---------|
+| Slot ID pins (/ID0 to /ID3) | Geographic slot number and CPU node ID |
+| Fair arbitration by slot ID | Fabric arbiter for CPU bridges and DMA engines |
+| Per-slot address space | Per-slot fabric windows |
+| Interrupt by write | Interprocessor interrupt doorbell |
+| Attention cycles (resource locking) | Resource lock for remote read-modify-write |
+| Block transfers | Slot-to-slot DMA |
+
+The Atarix DIN 41612 pinout must differ from NuBus, so that a NuBus card cannot be fitted by mistake.
+
+Details: [ATX-SPEC-023](architecture/ATX-SPEC-023-Multi-CPU-Card-Architecture.md).
+
 ## UPA Influence
 
 UPA contributed the concept of high-performance transport separated from configuration and discovery.
