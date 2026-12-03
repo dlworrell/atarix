@@ -66,4 +66,22 @@ You need cc65 for the monitor, and MAME's usual build dependencies (SDL2 and fon
 
 `conformance/capture_console.lua` records everything written to the UART. `conformance/check_banner.py` then checks the boot banner, which is ATX-SPEC-022 conformance check 1 as far as M0 goes. The reset reason is only checked for presence, because it needs the M2 supervisor mailbox.
 
-CI runs both headless in `.github/workflows/emulator-ep-a.yml`, and keeps the ROM image, its listing and the console transcript as evidence.
+`conformance/fabric_conformance.lua` covers ATX-SPEC-022 conformance check 2 (unmapped access) and the rest of the M0 register behaviour above. It reads and writes through the CPU program space once the monitor is at its prompt, and checks:
+
+- an unassigned read (`$00C100`, `$00DFFF`, `$FEFFFF`) returns `$FF`, sets fault status bit 0 and latches the address at `$00D004-$00D006`;
+- an unassigned write (`$F00000`, `$00DFFF`, `$FEFFFF`) and a write to the boot ROM, in its bank-0 mirror and in bank `$FF`, is ignored, sets bit 0 and latches the address;
+- fault status (`$00D003`) is write-1-to-clear: writing `$00` or `$FE` leaves bit 0 set, and writing `$01` clears it;
+- fabric control (`$00D002`) keeps bits 0, 1 and 3 only, so bit 2 (DMA) reads 0; fabric version and status read `$01`;
+- board identity reads vendor `$0000`, board `$0816`, revision `$EA` and flags 0, and ignores writes;
+- address-map precedence: the UART, board identity, fabric control, RAM and boot ROM win over the unassigned handlers, so accessing them sets no fault.
+
+It writes one line per check, and `conformance/check_fabric.py` requires every expected check to be present and passing. Run it with:
+
+```sh
+ATARIX_CONFORMANCE_LOG=conformance.log build/mame/atarix atarix -cart build/monitor/atarix-monitor.bin \
+    -video none -sound none -nothrottle -seconds_to_run 10 -autoboot_delay 2 \
+    -autoboot_script src/emulator/mame/conformance/fabric_conformance.lua
+python3 src/emulator/mame/conformance/check_fabric.py conformance.log
+```
+
+CI runs all of these headless, in one step of `.github/workflows/emulator-ep-a.yml`, and keeps the ROM image, its listing, the console transcript and the conformance log as evidence.

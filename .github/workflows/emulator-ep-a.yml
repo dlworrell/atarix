@@ -75,11 +75,12 @@ jobs:
             NO_USE_PORTAUDIO=1 NO_USE_PULSEAUDIO=1 NO_USE_PIPEWIRE=1
           ccache --show-stats
 
-      - name: Conformance check 1 (boot banner)
+      - name: Conformance checks (boot banner; unmapped access and fabric registers)
         env:
           SDL_VIDEODRIVER: dummy
           SDL_AUDIODRIVER: dummy
           ATARIX_CONSOLE_LOG: ${{ github.workspace }}/build/console-check1.log
+          ATARIX_CONFORMANCE_LOG: ${{ github.workspace }}/build/conformance-check2.log
         run: |
           set -euo pipefail
           cd build/mame
@@ -87,8 +88,17 @@ jobs:
             -video none -sound none -nothrottle -skip_gameinfo \
             -seconds_to_run 5 \
             -autoboot_script "$GITHUB_WORKSPACE/src/emulator/mame/conformance/capture_console.lua"
+          # Check 2 and the M0 fabric registers (issue #143): pokes and peeks
+          # through the CPU program space once the monitor is at its prompt.
+          ./atarix atarix -cart ../monitor/atarix-monitor.bin \
+            -video none -sound none -nothrottle -skip_gameinfo \
+            -seconds_to_run 10 -autoboot_delay 2 \
+            -autoboot_script "$GITHUB_WORKSPACE/src/emulator/mame/conformance/fabric_conformance.lua"
           cd "$GITHUB_WORKSPACE"
-          python3 src/emulator/mame/conformance/check_banner.py build/console-check1.log
+          banner=0; fabric=0
+          python3 src/emulator/mame/conformance/check_banner.py build/console-check1.log || banner=$?
+          python3 src/emulator/mame/conformance/check_fabric.py build/conformance-check2.log || fabric=$?
+          exit $(( banner | fabric ))
 
       - name: Keep evidence
         if: always()
@@ -100,5 +110,6 @@ jobs:
             build/monitor/monitor.lst
             build/monitor/monitor.map
             build/console-check1.log
+            build/conformance-check2.log
           if-no-files-found: warn
           retention-days: 30
