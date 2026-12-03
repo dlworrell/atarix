@@ -6,7 +6,7 @@ Catalyst-File-ID: urn:uuid:ea77d22f-6b3b-4531-b890-70c0caf3643d
 
 # ATARIX Closure-Based Development Cycle
 
-Status: Draft
+Status: Adopted
 Owner: ATARIX
 Authority: Project process
 Governing model: Catylist CAT-002, when adopted

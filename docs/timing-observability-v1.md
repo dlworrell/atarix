@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:05a6d53e-e7be-4b2f-bff5-5082a9edc230
 
 ## Status
 
-Draft architecture specification.
+Adopted architecture specification.
 
 This document defines ATARIX timing domains, monotonic counters, RTC usage, watchdog timing, event counters, measurement timestamps, and correlation rules for diagnostics and performance analysis.
 

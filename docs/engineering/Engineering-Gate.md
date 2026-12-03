@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:2a6de41c-6c8a-4839-b64c-d6e8036c244a
 
 ## Status
 
-Draft v0.2
+Adopted v0.2
 
 ## Purpose
 

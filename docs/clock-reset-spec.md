@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:3049c3c8-6a5f-480a-a55e-46102aeb6308
 
 ## Status
 
-Draft hardware specification for clock generation, clock distribution, reset sequencing, supervisor control, and FPGA startup.
+Adopted hardware specification for clock generation, clock distribution, reset sequencing, supervisor control, and FPGA startup.
 
 ## Purpose
 

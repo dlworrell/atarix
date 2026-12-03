@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:f988bd64-ee04-4199-81f6-820e57c8a344
 
 ## Status
 
-Draft architectural specification.
+Adopted architectural specification.
 
 This document defines the long-term organization of CPU-local address spaces, fabric resources, memory-service objects, DMA windows, discovery services, mailboxes, future accelerators, and future 32-bit / 64-bit CPU cards.
 

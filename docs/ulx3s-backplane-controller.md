@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:9e227a1c-ae3e-4fdf-9a96-ae4464d95b18
 
 ## Status
 
-Draft hardware design note.
+Adopted hardware design note.
 
 This document records the decision that the first ATARIX backplane fabric controller should be implemented using a ULX3S-class Lattice ECP5 FPGA board mounted on, or connected directly to, the ATARIX backplane.
 

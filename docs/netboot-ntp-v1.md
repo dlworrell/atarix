@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:29c3855d-da39-4d8e-93b2-a177e4a53e71
 
 ## Status
 
-Draft boot-services specification.
+Adopted boot-services specification.
 
 This document records the decision that ATARIX Rev A should support FPGA-assisted networking services early enough to enable netboot and automatic time synchronization at boot.
 

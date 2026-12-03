@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:2e022ed8-2d91-482e-a574-a215bc0cc90e
 
 ## Status
 
-Draft architecture specification.
+Adopted architecture specification.
 
 This document defines the binary data model for ATARIX architecture-defined structures, including byte order, integer widths, address widths, length fields, identifiers, timestamps, and future 32-bit / 64-bit expansion rules.
 

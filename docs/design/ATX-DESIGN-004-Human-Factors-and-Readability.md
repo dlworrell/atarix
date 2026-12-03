@@ -2,8 +2,8 @@
 document: ATX-DESIGN-004
 title: Human Factors and Readability
 type: Design Document
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 canonical_owner: ATX-100
 ---

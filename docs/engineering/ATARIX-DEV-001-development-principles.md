@@ -6,7 +6,7 @@ Catalyst-File-ID: urn:uuid:636863ef-370c-4e19-9af9-0aeaf06ae414
 
 # ATARIX-DEV-001: Development Principles
 
-Status: Draft
+Status: Adopted
 Owner: ATARIX
 Scope: hardware, FPGA, firmware, operating-system, tooling, and documentation changes
 

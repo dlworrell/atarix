@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:365f3bc9-7a8d-4edc-add1-82db51d7a9fd
 
 ## Status
 
-Draft security architecture specification.
+Adopted security architecture specification.
 
 This document defines the ATARIX security model, including privilege rings, capability-mediated access, DMA controls, device trust boundaries, accelerator isolation, supervisor recovery, and future multiprocessor considerations.
 

@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:15b9b3f4-91f6-454e-9ba7-a170b3676a03
 
 ## Status
 
-Draft boot architecture specification.
+Adopted boot architecture specification.
 
 This document defines the expected power-on, reset, supervisor, FPGA, ROM monitor, discovery, and handoff sequence for ATARIX Rev A through Rev C.
 

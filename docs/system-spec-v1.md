@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:47849e48-b891-4d70-bfd3-a89d3ed8385e
 
 ## Status
 
-Draft engineering specification for Rev A and Rev B development.
+Adopted engineering specification for Rev A and Rev B development.
 
 This document serves as the authoritative reference until superseded by later revisions.
 

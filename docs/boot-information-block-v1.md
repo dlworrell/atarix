@@ -6,7 +6,7 @@ Catalyst-File-ID: urn:uuid:ceacf04a-f202-41a6-b78e-51970ebaebe8
 
 # ATARIX Boot Information Block v1
 
-Status: Draft specification  
+Status: Adopted specification  
 Closure unit: `ATX-BIB-001`  
 Authority: Normative when approved  
 Producer: boot firmware or architecturally equivalent emulator  

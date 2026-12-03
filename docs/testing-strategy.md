@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:dbbc0b6b-e6f6-43cd-ad66-e41be0b7dcc9
 
 ## Status
 
-Draft project testing specification.
+Adopted project testing specification.
 
 This document defines the testing philosophy, test-suite structure, compatibility goals, and abstraction requirements for ATARIX.
 

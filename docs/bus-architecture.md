@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:d7e0d630-2b65-4871-901a-fb685611eb86
 
 ## Status
 
-Draft architectural decision record.
+Adopted architectural decision record.
 
 This document records the selected direction for the ATARIX card and backplane architecture.
 

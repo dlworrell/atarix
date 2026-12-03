@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:fa0ae5c7-daa9-4bcc-a6ef-6745fdfe5ac6
 
 ## Status
 
-Draft specification for the ATARIX hybrid discovery format.
+Adopted specification for the ATARIX hybrid discovery format.
 
 This design uses a fixed header followed by typed length-value records. It is intended to be simple enough for W65C816 monitor firmware to parse while remaining extensible enough for later CPU cards, FPGA services, backplane modules, and accelerators.
 
