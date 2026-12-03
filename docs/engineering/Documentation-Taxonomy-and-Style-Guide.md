@@ -2,8 +2,8 @@
 document: ATX-ENG-DOC-001
 title: Documentation Taxonomy and Style Guide
 type: Engineering Guide
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 canonical_owner: ATX-100
 ---
@@ -37,8 +37,8 @@ Documents may use these lifecycle states:
 
 ```text
 Concept
-Draft
 Reviewed
+Adopted
 Verified
 Integrated
 Archived

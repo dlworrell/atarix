@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:1913f61f-9ad6-4381-a514-682b24fb6d33
 
 ## Status
 
-Draft security architecture specification.
+Adopted security architecture specification.
 
 This document defines the capability system used to control access to memory, DMA, mailboxes, devices, FPGA services, future 32-bit / 64-bit CPU cards, memory services, storage services, and accelerators.
 

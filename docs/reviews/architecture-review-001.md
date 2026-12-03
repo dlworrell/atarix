@@ -2,7 +2,7 @@
 
 ## Status
 
-Draft review v0.1
+Adopted review v0.1
 
 ## Scope
 

@@ -2,8 +2,8 @@
 document: ATX-SPEC-022
 title: CPU Card Platform Contract (Rev A emulation profile)
 type: Specification
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 related:
   - ATX-SPEC-005
@@ -35,7 +35,7 @@ Catalyst-File-ID: urn:uuid:7b2a6686-f759-4672-9140-c13d22204468
 
 ## Status
 
-Draft v0.1. Owner review is pending.
+Adopted v0.1 (Catylist ADR-0018).
 
 Each value is tagged as one of:
 

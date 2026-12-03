@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:562a0eec-b5db-4bf1-b8f2-d704c8ce56c5
 
 ## Status
 
-Draft hardware architecture specification.
+Adopted hardware architecture specification.
 
 This document defines the first-generation ATARIX supervisor card. The supervisor card implements the independent management plane for the ATARIX workstation architecture.
 

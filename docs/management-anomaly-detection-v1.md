@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:8ccc1b0a-ed9f-4266-8681-7455dd06f09b
 
 ## Status
 
-Draft management-plane architecture specification.
+Adopted management-plane architecture specification.
 
 This document defines an advisory anomaly-detection layer for the ATARIX supervisor and management fabric. The intent is to help distinguish normal hardware behavior from abnormal behavior so watchdog and recovery actions are more appropriate.
 

@@ -2,8 +2,8 @@
 document: ATX-DESIGN-001
 title: Architectural Philosophy
 type: Design Document
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 canonical_owner: ATX-100
 ---

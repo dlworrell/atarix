@@ -2,8 +2,8 @@
 document: ATX-100-CH20
 title: AEMS and Engineering Gates
 type: Architecture Chapter
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 canonical_owner: ATX-100
 related:
