@@ -19,6 +19,14 @@
       "issues": []
     },
     {
+      "id": "ATX-SPEC-023",
+      "title": "Multi-CPU Card Architecture",
+      "status": "proposed",
+      "path": "docs/architecture/ATX-SPEC-023-Multi-CPU-Card-Architecture.md",
+      "depends_on": ["ATX-SPEC-005", "ATX-SPEC-016", "ATX-SPEC-021", "ATX-SPEC-022"],
+      "issues": []
+    },
+    {
       "id": "ATX-SPEC-090",
       "title": "Atarix Engineering Management System",
       "status": "adopted",
