@@ -2,8 +2,8 @@
 document: ATX-SPEC-092
 title: Engineering Release and Configuration Management
 type: Specification
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 canonical_owner: ATX-100
 related:

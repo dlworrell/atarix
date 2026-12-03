@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:8e1100c9-bd85-4a86-a190-05c35469d3c4
 
 ## Status
 
-Draft register specification for Rev B and Rev C development.
+Adopted register specification for Rev B and Rev C development.
 
 This document defines the first stable hardware/software contract between the W65C816, supervisor controller, FPGA fabric, diagnostics, and future operating-system services.
 

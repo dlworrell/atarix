@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:8e50caf3-351e-4b21-8f29-40b090dfcd19
 
 ## Status
 
-Draft v0.2, reconciled after Architecture Review 001
+Adopted v0.2, reconciled after Architecture Review 001
 
 ## Purpose
 

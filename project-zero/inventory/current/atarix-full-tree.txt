@@ -12,6 +12,7 @@
 .github/workflows/ci.yml
 .github/workflows/create-engineering-tag.yml
 .github/workflows/document-authority-census.yml
+.github/workflows/emulator-ep-a.yml
 .github/workflows/engineering-gate.yml
 .github/workflows/integration-branches.yml
 .github/workflows/project-zero-inventory.yml
@@ -43,6 +44,7 @@ docs/adr/ADR-0013-resource-oriented-architecture.md
 docs/adr/ADR-0014-testing-and-verification-strategy.md
 docs/adr/ADR-0015-consume-catylist-aes-aems-authority-chain.md
 docs/adr/ADR-0016-cpu-card-emulation-with-mame.md
+docs/adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md
 docs/adr/ADR-00X-capability-evaluation-model.md
 docs/adr/ADR-00Y-service-oriented-resource-access.md
 docs/adr/ADR-00Z-core-architectural-doctrines.md
@@ -74,6 +76,7 @@ docs/architecture/ATX-SPEC-020-Hardware-Mailbox-Integration-Notes.md
 docs/architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md
 docs/architecture/ATX-SPEC-021-Memory-and-Data-Movement-Model.md
 docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md
+docs/architecture/ATX-SPEC-023-Multi-CPU-Card-Architecture.md
 docs/architecture/ATX-SPEC-090-Atarix-Engineering-Management-System.md
 docs/architecture/ATX-SPEC-091-Requirements-and-Traceability-Model.md
 docs/architecture/ATX-SPEC-092-Engineering-Release-and-Configuration-Management.md
@@ -255,7 +258,15 @@ src/discovery/discovery_validate.c
 src/emulator/discovery/README.md
 src/emulator/fabric/README.md
 src/emulator/mailbox/README.md
+src/emulator/mame/README.md
+src/emulator/mame/conformance/capture_console.lua
+src/emulator/mame/conformance/check_banner.py
+src/emulator/mame/overlay.sh
+src/emulator/mame/src/mame/atarix/atarix.cpp
 src/firmware/monitor/README.md
+src/firmware/monitor/build.sh
+src/firmware/monitor/monitor.cfg
+src/firmware/monitor/monitor.s
 src/mailbox/mailbox.c
 src/memory.c
 src/ring/ring.c
