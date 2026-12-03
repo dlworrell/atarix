@@ -6,7 +6,7 @@ Catalyst-File-ID: urn:uuid:62dd9700-ba38-4ddb-8b72-58cea38436df
 
 # ADR-0016: Emulate the CPU Card with a MAME Machine Driver
 
-Status: Proposed
+Status: Rejected (superseded by [ADR-0018](ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md), 2026-12-03)
 Date: 2026-11-07
 Owner: ATARIX
 Acceptance: remains Proposed after the pull request that adds it is merged (owner decision, 2026-11-07). Acceptance is a separate owner decision, expected once milestone M4 shows an OS kernel booting under MAME.
@@ -94,6 +94,7 @@ The CPU-visible machine was also undefined: the address map, registers, reset an
 | --- | --- | --- |
 | 2026-11-07 | Proposed | Drafted with ATX-SPEC-022 in atarix #132. |
 | 2026-11-07 | Proposed | The owner approved merging #132, but kept this ADR Proposed. ATX-SPEC-022 merges as a Draft specification, and the MAME work continues under it. |
+| 2026-12-03 | Rejected | The owner retired MAME and QEMU in favour of RTL simulation. Superseded by [ADR-0018](ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md); the M0 driver was removed. |
 
 **Acceptance.** Acceptance is a separate, later owner decision. It is expected once milestone M4 shows an OS kernel booted by the ROM monitor and running under MAME.
 

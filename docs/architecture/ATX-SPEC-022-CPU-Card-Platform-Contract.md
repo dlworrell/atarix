@@ -23,7 +23,7 @@ implements:
   - include/atarix/discovery.h
   - include/atarix/mailbox.h
 decided_by:
-  - docs/adr/ADR-0016-cpu-card-emulation-with-mame.md
+  - docs/adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md
 ---
 <!--
 SPDX-FileCopyrightText: Donovan Worrell
@@ -51,7 +51,7 @@ The specifications ATX-SPEC-001 to ATX-SPEC-021 define authority, capabilities, 
 
 Two things need one definite answer to that question:
 
-1. **An emulated machine.** The ADR-0016 machine model runs the real W65C816 code that will later run on the card.
+1. **An emulated machine.** The RTL simulation of [ADR-0018](../adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md) runs the real W65C816 code that will later run on the card.
 2. **The operating system.** It is developed inside that emulated machine, and must later run on hardware without changes.
 
 This spec defines one profile, **EP-A** (emulation profile, Rev A). It covers one CPU card attached to a Fabric Northbridge and a supervisor. Firmware, the OS, the emulator and later the RTL are all built to EP-A.
@@ -411,7 +411,7 @@ The monitor hands off to the kernel in this state: **[Proposed]**
 
 ## Emulator obligations
 
-The ADR-0016 machine driver must implement everything above that is tagged **[Source]**, **[Resolved]** or **[Proposed]**. It must also:
+The ADR-0018 RTL simulation must implement everything above that is tagged **[Source]**, **[Resolved]** or **[Proposed]**. It must also:
 
 - **Console.** Expose the UART as the machine's console, as a byte stream on standard I/O or a socket.
 - **Quickload.** Load an Atarix kernel image by quickload, and a boot ROM image by ROM option.
