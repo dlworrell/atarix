@@ -213,7 +213,7 @@
       "path": "docs/adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 7951,
+      "size_bytes": 8186,
       "violation": false
     },
     {
@@ -501,7 +501,7 @@
       "path": "docs/architecture/ATX-SPEC-023-Multi-CPU-Card-Architecture.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 14747,
+      "size_bytes": 14791,
       "violation": false
     },
     {
