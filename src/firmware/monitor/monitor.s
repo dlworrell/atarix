@@ -1,7 +1,7 @@
 ; SPDX-FileCopyrightText: Donovan Worrell
 ; SPDX-License-Identifier: Apache-2.0
 ;
-; ATARIX ROM monitor, milestone M0 (ATX-SPEC-022 EP-A, ADR-0016).
+; ATARIX ROM monitor, milestone M0 (ATX-SPEC-022 EP-A).
 ;
 ; Runs boot-sequence-v1 phase 4:
 ;   - enters native mode;
