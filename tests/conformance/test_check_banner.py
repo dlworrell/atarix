@@ -37,6 +37,11 @@ class BannerFixtureTests(unittest.TestCase):
         self.assertEqual([finding.split(" (", 1)[0] for finding in check(bad)],
                          ["reset reason", "board revision"])
 
+    def test_blank_rom_version_and_wrong_cpu_mode(self):
+        bad = GOOD.replace("ROM Version: 0.1", "ROM Version: ").replace("native 65C816", "emulation 6502")
+        self.assertEqual([finding.split(" (", 1)[0] for finding in check(bad)],
+                         ["ROM version", "CPU mode"])
+
     def test_cli_exit_codes_and_scope(self):
         checker = Path(__file__).with_name("check_banner.py")
         with tempfile.TemporaryDirectory() as directory:
