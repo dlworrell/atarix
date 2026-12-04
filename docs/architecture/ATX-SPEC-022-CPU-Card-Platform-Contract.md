@@ -431,7 +431,9 @@ EP-A is met when one ROM monitor image and one test kernel pass all of these che
 6. **Discovery.** The discovery image read through the data port matches the `tools/mkdiscovery` output byte for byte.
 7. **Hand-off.** A quickloaded test kernel receives control in the kernel entry state above. Its BIB passes `include/atarix/bib_reader.h` validation.
 
-These checks run headless in CI under the emulator. They become evidence under [ADR-0014](../adr/ADR-0014-testing-and-verification-strategy.md).
+These checks are intended to run headless in CI once the ADR-0018 RTL CPU runner is available. Live runs become evidence under [ADR-0014](../adr/ADR-0014-testing-and-verification-strategy.md).
+
+For check 1, use [the transcript validator](../../tests/conformance/check_banner.py) from the repository root: `python3 tests/conformance/check_banner.py PATH_TO_TRANSCRIPT`. It checks the expected banner fields and EP-A RAM total in a supplied console capture. The reset-reason field is checked for presence only, not the reported cause. CI builds the ROM and checks the validator against synthetic fixtures; neither step executes the ROM. Live RTL boot, reset-cause semantics, console echo, and mailbox behavior are not verified by these fixture tests.
 
 ## Conflicts resolved
 
