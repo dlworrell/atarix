@@ -1,13 +1,14 @@
 name: Firmware ROM monitor
 
-# Builds the ATX-SPEC-022 EP-A ROM monitor (cc65). The MAME emulator that
-# used to run it was retired by ADR-0018; running the monitor waits for the
-# RTL simulation.
+# Builds the ATX-SPEC-022 EP-A ROM monitor and tests the transcript validator
+# on fixtures. Neither job executes the ROM; boot waits for ADR-0018 RTL.
 
 on:
   pull_request:
     paths:
       - "src/firmware/monitor/**"
+      - "tests/conformance/**"
+      - "docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md"
       - ".github/workflows/firmware-monitor.yml"
   workflow_dispatch:
 
@@ -19,6 +20,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  transcript-fixtures:
+    name: Validate console transcript fixtures (no ROM execution)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Exercise the banner validator on known-good and known-bad fixtures
+        run: python3 -m unittest discover -s tests/conformance -v
+
   monitor:
     name: Build ROM monitor
     runs-on: ubuntu-24.04
