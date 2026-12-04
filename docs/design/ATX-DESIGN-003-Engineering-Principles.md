@@ -2,8 +2,8 @@
 document: ATX-DESIGN-003
 title: Engineering Principles
 type: Design Document
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 canonical_owner: ATX-100
 ---

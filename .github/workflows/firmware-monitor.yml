@@ -1,0 +1,63 @@
+name: Firmware ROM monitor
+
+# Builds the ATX-SPEC-022 EP-A ROM monitor and tests the transcript validator
+# on fixtures. Neither job executes the ROM; boot waits for ADR-0018 RTL.
+
+on:
+  pull_request:
+    paths:
+      - "src/firmware/monitor/**"
+      - "tests/conformance/**"
+      - "docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md"
+      - ".github/workflows/firmware-monitor.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firmware-monitor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  transcript-fixtures:
+    name: Validate console transcript fixtures (no ROM execution)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Exercise the banner validator on known-good and known-bad fixtures
+        run: python3 -m unittest discover -s tests/conformance -v
+
+  monitor:
+    name: Build ROM monitor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install toolchain
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cc65
+
+      - name: Build ROM monitor
+        run: src/firmware/monitor/build.sh build/monitor
+
+      - name: Keep evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rom-monitor-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build/monitor/atarix-monitor.bin
+            build/monitor/monitor.lst
+            build/monitor/monitor.map
+          if-no-files-found: warn
+          retention-days: 30

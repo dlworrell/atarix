@@ -2,8 +2,8 @@
 document: ATX-100
 title: Atarix System Architecture
 type: Master Architecture Reference
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.2
 canonical: true
 related:
@@ -24,7 +24,7 @@ Catalyst-File-ID: urn:uuid:6b10e500-ea41-4153-82f0-47f6c68406ba
 
 ## Status
 
-Draft v0.2
+Adopted v0.2
 
 ## Purpose
 

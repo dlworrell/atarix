@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:c8199925-9c8a-4d0c-aeba-cbf4d48033b0
 
 ## Status
 
-Draft architecture specification.
+Adopted architecture specification.
 
 This document defines the small nonvolatile identity device that should be present on each ATARIX card, and the minimum independent management objects expected on every card.
 

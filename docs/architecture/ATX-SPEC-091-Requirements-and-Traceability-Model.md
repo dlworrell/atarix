@@ -2,8 +2,8 @@
 document: ATX-SPEC-091
 title: Requirements and Traceability Model
 type: Specification
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 canonical_owner: ATX-100
 ---

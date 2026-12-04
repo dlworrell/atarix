@@ -2,8 +2,8 @@
 document: ATX-100-CH09
 title: System Layers
 type: Architecture Chapter
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 canonical_owner: ATX-100
 related:

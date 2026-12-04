@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:4e2897c4-1b27-4601-8b1e-1e8a9d37e5d0
 
 ## Status
 
-Draft specification for the ATARIX DMA subsystem.
+Adopted specification for the ATARIX DMA subsystem.
 
 This document defines DMA operation, descriptor formats, ownership rules, capability integration, fault handling, interrupt behavior, and the distinction between W65C816-native transfers and fabric/object-space transfers.
 

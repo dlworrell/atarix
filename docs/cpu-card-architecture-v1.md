@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:14fd1fa6-d069-42fa-b694-e53f8a808ab2
 
 ## Status
 
-Draft hardware architecture specification.
+Adopted hardware architecture specification.
 
 This document defines the first-generation ATARIX CPU card architecture. It is informed by the Vega816 CPU Shim, CPU Buffer, DMA Controller, and Vector Pull Rewrite KiCad projects, but adapts those ideas for the ATARIX workstation-style fabric architecture.
 

@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:7134e3d9-f9c1-47fe-b174-7c3cb861c90c
 
 ## Status
 
-Draft interrupt architecture specification.
+Adopted interrupt architecture specification.
 
 This document defines interrupt sources, routing, priority, masking, acknowledgement, supervisor interaction, and future multi-CPU delivery for ATARIX.
 

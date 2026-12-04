@@ -2,8 +2,8 @@
 document: ATX-SPEC-022
 title: CPU Card Platform Contract (Rev A emulation profile)
 type: Specification
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.1
 related:
   - ATX-SPEC-005
@@ -23,7 +23,7 @@ implements:
   - include/atarix/discovery.h
   - include/atarix/mailbox.h
 decided_by:
-  - docs/adr/ADR-0016-cpu-card-emulation-with-mame.md
+  - docs/adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md
 ---
 <!--
 SPDX-FileCopyrightText: Donovan Worrell
@@ -35,7 +35,7 @@ Catalyst-File-ID: urn:uuid:7b2a6686-f759-4672-9140-c13d22204468
 
 ## Status
 
-Draft v0.1. Owner review is pending.
+Adopted v0.1 (Catylist ADR-0018).
 
 Each value is tagged as one of:
 
@@ -43,7 +43,7 @@ Each value is tagged as one of:
 - **[Resolved]**: two existing drafts disagree, and this spec picks one. The reason is in [Conflicts resolved](#conflicts-resolved).
 - **[Proposed]**: no existing document defines it. The value is new here and needs the owner's decision.
 
-Nothing in this document is accepted until the owner approves it.
+Nothing in this document is accepted until the owner approves it. **[Resolved]** means only that this spec has chosen between two drafts; like **[Proposed]**, the choice still needs the owner's approval. Questions that need an owner decision are listed in [Open questions for the owner](#open-questions-for-the-owner).
 
 ## Purpose
 
@@ -51,7 +51,7 @@ The specifications ATX-SPEC-001 to ATX-SPEC-021 define authority, capabilities, 
 
 Two things need one definite answer to that question:
 
-1. **An emulated machine.** The ADR-0016 machine model runs the real W65C816 code that will later run on the card.
+1. **An emulated machine.** The RTL simulation of [ADR-0018](../adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md) runs the real W65C816 code that will later run on the card.
 2. **The operating system.** It is developed inside that emulated machine, and must later run on hardware without changes.
 
 This spec defines one profile, **EP-A** (emulation profile, Rev A). It covers one CPU card attached to a Fabric Northbridge and a supervisor. Firmware, the OS, the emulator and later the RTL are all built to EP-A.
@@ -101,8 +101,8 @@ This spec defines one profile, **EP-A** (emulation profile, Rev A). It covers on
 | `$010000-$EFFFFF` | CPU-local RAM | [Source] cpu-card-architecture-v1 |
 | `$F00000-$F7FFFF` | Fabric and service windows. Unmapped in EP-A. | [Source] cpu-card-architecture-v1 |
 | `$F80000-$FBFFFF` | Backplane BIOS aperture. Unmapped in EP-A. | [Source] cpu-card-architecture-v1 |
-| `$FC0000-$FEFFFF` | Reserved. Unmapped in EP-A. | [Proposed] |
-| `$FF0000-$FFFFFF` | Boot ROM, 64 KiB. Its last 8 KiB is also visible at `$00E000-$00FFFF`. | [Proposed] |
+| `$FC0000-$FEFFFF` | Reserved. Unmapped in EP-A. This is the part of cpu-card-architecture-v1's recovery-ROM region that the boot ROM does not use. | [Resolved]; see [ROM location](#conflicts-resolved) |
+| `$FF0000-$FFFFFF` | Boot ROM, 64 KiB. Its last 8 KiB is also visible at `$00E000-$00FFFF`. | [Resolved]; see [ROM location](#conflicts-resolved) |
 
 ### RAM size
 
@@ -307,13 +307,13 @@ The reject reason uses the same codes as the simulator's validation result. That
 
 **Node IDs**
 
-These are the `sim/` node IDs.
+The supervisor and fabric IDs come from the C simulator; the CPU card ID is a new EP-A proposal.
 
-| Node | ID |
-| --- | --- |
-| Supervisor | `$0000` |
-| Fabric | `$0001` |
-| This CPU card | `$0100` |
+| Node | ID | Basis |
+| --- | --- | --- |
+| Supervisor | `$0000` | [Source] [C simulator](../../include/atarix/sim_types.h) |
+| Fabric | `$0001` | [Source] [C simulator](../../include/atarix/sim_types.h) |
+| This CPU card | `$0100` | [Proposed] |
 
 ### Timer `$00D400`
 
@@ -326,7 +326,7 @@ EP-A behaviour: **[Proposed]**
   - Bit 0 enables counting.
   - Bit 1 enables the compare interrupt.
   - Bit 2 is auto-reload: on a compare match, the counter returns to 0.
-- **Compare match.** A match sets pending source 2.
+- **Compare match.** A match sets pending source 2 only while Control bit 1 is set. With bit 1 clear, a match leaves pending unchanged, and setting bit 1 later does not raise an earlier match. This is the same rule as the UART and mailbox enable bits: the block's enable bit decides whether the source becomes pending, and the interrupt controller's mask then decides whether a pending source reaches IRQB.
 
 A 1 MHz counter with auto-reload gives scheduler ticks from 1 µs to 65.5 ms.
 
@@ -411,7 +411,7 @@ The monitor hands off to the kernel in this state: **[Proposed]**
 
 ## Emulator obligations
 
-The ADR-0016 machine driver must implement everything above that is tagged **[Source]**, **[Resolved]** or **[Proposed]**. It must also:
+The ADR-0018 RTL simulation must implement everything above that is tagged **[Source]**, **[Resolved]** or **[Proposed]**. It must also:
 
 - **Console.** Expose the UART as the machine's console, as a byte stream on standard I/O or a socket.
 - **Quickload.** Load an Atarix kernel image by quickload, and a boot ROM image by ROM option.
@@ -431,7 +431,9 @@ EP-A is met when one ROM monitor image and one test kernel pass all of these che
 6. **Discovery.** The discovery image read through the data port matches the `tools/mkdiscovery` output byte for byte.
 7. **Hand-off.** A quickloaded test kernel receives control in the kernel entry state above. Its BIB passes `include/atarix/bib_reader.h` validation.
 
-These checks run headless in CI under the emulator. They become evidence under [ADR-0014](../adr/ADR-0014-testing-and-verification-strategy.md).
+These checks are intended to run headless in CI once the ADR-0018 RTL CPU runner is available. Live runs become evidence under [ADR-0014](../adr/ADR-0014-testing-and-verification-strategy.md).
+
+For check 1, use [the transcript validator](../../tests/conformance/check_banner.py) from the repository root: `python3 tests/conformance/check_banner.py PATH_TO_TRANSCRIPT`. It checks the expected banner fields and EP-A RAM total in a supplied console capture. The reset-reason field is checked for presence only, not the reported cause. CI builds the ROM and checks the validator against synthetic fixtures; neither step executes the ROM. Live RTL boot, reset-cause semantics, console echo, and mailbox behavior are not verified by these fixture tests.
 
 ## Conflicts resolved
 
@@ -440,7 +442,7 @@ These checks run headless in CI under the emulator. They become evidence under [
 | UART block size | memory-map gives `$00C000-$00C00F`. register-map-v1 gives `$00C000-$00C0FF`. | 256-byte block | register-map-v1 is the later "first stable contract", and every block in it is 256 bytes. |
 | Interrupt controller | register-map-v1 has 4 registers and 8 sources. interrupt-architecture-v1 has 8 registers and 10 sources. | 8 registers, 10 sources | interrupt-architecture-v1 itself calls the 4-register draft "the minimal compatibility subset". |
 | Low RAM end | memory-map ends low RAM at `$007FFF`, with an expansion window at `$008000-$00BFFF`. cpu-card-architecture-v1 makes `$000200-$00BFFF` RAM. | RAM to `$00BFFF` | The expansion window has no defined user. Keeping it as RAM maximises bank-0 space for the kernel. |
-| ROM location | memory-map puts ROM at `$00E000-$00FFFF`. cpu-card-architecture-v1 adds a recovery ROM region at `$FC0000-$FFFFFF`. | 64 KiB at `$FF0000`, top 8 KiB mirrored to bank 0 | Vectors must be in bank 0. A larger ROM in high memory leaves space for the monitor and diagnostics. |
+| ROM location | memory-map puts ROM at `$00E000-$00FFFF`. cpu-card-architecture-v1 adds a recovery ROM region at `$FC0000-$FFFFFF`. | 64 KiB at `$FF0000`, top 8 KiB mirrored to bank 0. The rest of the recovery region, `$FC0000-$FEFFFF`, stays reserved. | Vectors must be in bank 0. A larger ROM in high memory leaves space for the monitor and diagnostics. Reserving the rest keeps room for a larger recovery or golden ROM later without moving anything. |
 | Revision staging | memory-map stages the supervisor mailbox and identity in Rev B, and the FPGA blocks in Rev C. | All present in EP-A | Emulation has no board cost. The OS needs the full register set now. Hardware revisions may implement a subset and report it through discovery. |
 
 ## Open questions for the owner
@@ -450,3 +452,4 @@ These checks run headless in CI under the emulator. They become evidence under [
 3. **Watchdog.** Are 2 s and the `$07` kick command right for the supervisor watchdog in EP-A?
 4. **Vendor ID.** Is there an Atarix vendor ID to use in place of `$0000`?
 5. **Version status.** Should EP-A become Rev A's hardware target as well, or stay an emulation-first profile that hardware revisions converge on?
+6. **CPU card node ID.** `$0100` is new in EP-A; the simulator defines only `$0000` and `$0001`. Is `$0100` right? A separate multi-CPU proposal would number CPU cards `$0100` plus the slot number, which keeps `$0100` for the card in slot 0.

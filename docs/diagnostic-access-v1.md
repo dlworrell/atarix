@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:73285b38-60d3-4c99-ae8f-5ad7ef08a272
 
 ## Status
 
-Draft hardware engineering requirement.
+Adopted hardware engineering requirement.
 
 This document defines test-point, oscilloscope, logic-analyzer, jumper, LED, and diagnostic-access requirements for ATARIX cards and backplanes.
 

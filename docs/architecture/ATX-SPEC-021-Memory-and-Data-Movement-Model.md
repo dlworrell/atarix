@@ -2,8 +2,8 @@
 document: ATX-SPEC-021
 title: Memory and Data Movement Model
 type: Specification
-status: Draft
-lifecycle: Draft
+status: Adopted
+lifecycle: Adopted
 version: 0.2
 canonical_owner: ATX-100
 canonical_section: Chapter 14
@@ -30,7 +30,7 @@ Catalyst-File-ID: urn:uuid:cff1fe5c-e294-42c4-98cc-ad0c8c36aeda
 
 ## Status
 
-Draft v0.2
+Adopted v0.2
 
 ## Purpose
 
