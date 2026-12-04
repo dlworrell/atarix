@@ -12,8 +12,8 @@
 .github/workflows/ci.yml
 .github/workflows/create-engineering-tag.yml
 .github/workflows/document-authority-census.yml
-.github/workflows/emulator-ep-a.yml
 .github/workflows/engineering-gate.yml
+.github/workflows/firmware-monitor.yml
 .github/workflows/integration-branches.yml
 .github/workflows/project-zero-inventory.yml
 .github/workflows/release.yml
@@ -45,6 +45,7 @@ docs/adr/ADR-0014-testing-and-verification-strategy.md
 docs/adr/ADR-0015-consume-catylist-aes-aems-authority-chain.md
 docs/adr/ADR-0016-cpu-card-emulation-with-mame.md
 docs/adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md
+docs/adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md
 docs/adr/ADR-00X-capability-evaluation-model.md
 docs/adr/ADR-00Y-service-oriented-resource-access.md
 docs/adr/ADR-00Z-core-architectural-doctrines.md
@@ -258,11 +259,6 @@ src/discovery/discovery_validate.c
 src/emulator/discovery/README.md
 src/emulator/fabric/README.md
 src/emulator/mailbox/README.md
-src/emulator/mame/README.md
-src/emulator/mame/conformance/capture_console.lua
-src/emulator/mame/conformance/check_banner.py
-src/emulator/mame/overlay.sh
-src/emulator/mame/src/mame/atarix/atarix.cpp
 src/firmware/monitor/README.md
 src/firmware/monitor/build.sh
 src/firmware/monitor/monitor.cfg
@@ -287,6 +283,8 @@ tests/capability/test_capability_ring_boundary.c
 tests/capability/test_capability_validation.c
 tests/capability/test_delegation_cannot_cross_ring_boundary.c
 tests/capability/test_revoked_capability_still_denied_after_ring_check.c
+tests/conformance/check_banner.py
+tests/conformance/test_check_banner.py
 tests/cpu/README.md
 tests/discovery/discovery_test_utils.h
 tests/discovery/test_discovery_crc.c
