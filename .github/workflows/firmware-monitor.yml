@@ -1,7 +1,8 @@
 name: Firmware ROM monitor
 
 # Builds the ATX-SPEC-022 EP-A ROM monitor and tests the transcript validator
-# on fixtures. Neither job executes the ROM; boot waits for ADR-0018 RTL.
+# (banner and console echo checks) on fixtures. Neither job executes the ROM;
+# boot waits for ADR-0018 RTL.
 
 on:
   pull_request:
@@ -29,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Exercise the banner validator on known-good and known-bad fixtures
+      - name: Exercise the banner and echo validator on known-good and known-bad fixtures
         run: python3 -m unittest discover -s tests/conformance -v
 
   monitor:

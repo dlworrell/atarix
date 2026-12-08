@@ -185,7 +185,7 @@ a [CI testbench](../../rtl/atarix/atx_spec_020_accelerator_ci_tb.v), and a
 implementation and test artifacts, not evidence that every architectural
 requirement is satisfied.
 
-[Architecture Review 004, Finding 006](https://github.com/dlworrell/atarix/pull/125)
+[Architecture Review 004, Finding 006](../reviews/Architecture-Review-004.md#finding-006-atx-spec-020-accelerator-ignores-the-expected-generation)
 identifies an open defect: `req_expected_generation` is accepted but is not
 compared with `table_generation`. The current RTL does not enforce a caller's expected generation. Existing
 simulation coverage does not close this gap. Resolving the status semantics,

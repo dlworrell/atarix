@@ -53,7 +53,7 @@ This provides a focused view of the existing documentation tree.
 
 ### `README.md`
 
-Generated workflow summary with counts, source commit, workflow name, and run URL.
+Generated workflow summary with the workflow name, the three counts and the list of outputs. It deliberately carries no timestamp, source commit or run URL; see [Provenance](#provenance).
 
 ## Workflow
 
@@ -67,8 +67,18 @@ The workflow:
 
 1. checks out the repository;
 2. generates the inventory files;
-3. uploads them as a GitHub Actions artifact;
-4. commits changed inventory outputs back into the repository.
+3. records their provenance and uploads them, with a `PROVENANCE.txt`, as the `atarix-project-zero-inventory` GitHub Actions artifact, kept for 30 days;
+4. on `dev-daily` only, publishes changed inventory outputs as a verified commit on `automation/project-zero-inventory`, for which the catylist-ring-0 sweep opens a pull request into `dev-daily` (Catylist ADR-0012 and ADR-0013).
+
+## Provenance
+
+`README.md` used to carry `Generated:`, `Source commit:` and `Run:` lines. They changed on every run, so every push proposed a new inventory pull request, and a document authority census update after it, even when no file had been added or removed. [#104](https://github.com/dlworrell/atarix/pull/104) removed them so that the committed files change only when the tracked tree changes.
+
+The provenance is kept in three places instead:
+
+- **Repository history.** The last commit that changed `project-zero/inventory/current/` is the automation commit, and its parent is the commit that was inventoried: `publish_signed_pr.py` refuses to publish a commit with any other parent. `git log -1 --format='%H %P %cI' -- project-zero/inventory/current/` prints the automation commit, the inventoried commit and the time.
+- **Uploaded artifact.** `PROVENANCE.txt` in the artifact gives the source commit, the generation time and the run URL. It is staged outside `project-zero/inventory/current/`, so it is never committed.
+- **Job summary.** The run's summary page shows the same three facts.
 
 ## Guardrails
 
