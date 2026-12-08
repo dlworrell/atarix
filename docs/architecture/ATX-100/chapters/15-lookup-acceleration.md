@@ -82,7 +82,7 @@ The RTL simulation suites exercise selected behavior and a scalar-vs-SIMD
 gain proxy. They do not establish full ATX-SPEC-020 conformance or physical
 hardware performance.
 
-[Architecture Review 004, Finding 006](https://github.com/dlworrell/atarix/pull/125)
+[Architecture Review 004, Finding 006](../../../reviews/Architecture-Review-004.md#finding-006-atx-spec-020-accelerator-ignores-the-expected-generation)
 records an implementation gap: the accelerator accepts an expected
 generation without checking it against the table generation. Generation
 mismatch handling remains open. See the
