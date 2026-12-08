@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: Donovan Worrell
 # SPDX-License-Identifier: Apache-2.0
-"""Validate the ATX-SPEC-022 EP-A banner fields in a console transcript."""
+"""Validate the ATX-SPEC-022 EP-A banner fields in a console transcript.
+
+With --echo-input, also check the M0 monitor's console echo loop: the bytes
+the runner sent after `Ready.` must come back unchanged, with each CR as CR LF.
+"""
 
 from __future__ import annotations
 
@@ -23,6 +27,10 @@ REQUIRED = (
     ("ready", r"^Ready\.$"),
 )
 
+# The monitor prints this line, then enters its echo loop (monitor.s `echo:`).
+READY = b"Ready.\r\n"
+CONTEXT = 8  # bytes shown on each side of an echo mismatch
+
 
 def check(text: str) -> list[str]:
     """Return diagnostics for missing fields; the reset reason is presence-only."""
@@ -34,22 +42,69 @@ def check(text: str) -> list[str]:
     ]
 
 
+def expected_echo(sent: bytes) -> bytes:
+    """What the M0 echo loop returns for `sent`: every byte, with CR as CR LF."""
+    return sent.replace(b"\r", b"\r\n")
+
+
+def check_echo(transcript: bytes, sent: bytes) -> list[str]:
+    """Return diagnostics unless the raw bytes after `Ready.` CR LF echo `sent`.
+
+    The transcript must be the raw serial capture, because newline translation
+    would hide the CR LF expansion under test. Everything after the first
+    `Ready.` line must be exactly the expected echo, so a dead receive path, a
+    missing LF and a doubled echo all fail.
+    """
+    if b"\r" not in sent or not sent.strip(b"\r"):
+        return ["echo input must contain a CR and at least one other byte"]
+    start = transcript.find(READY)
+    if start < 0:
+        return ["echo: no 'Ready.' line ending in CR LF in the raw transcript"]
+    got = transcript[start + len(READY):]
+    want = expected_echo(sent)
+    if got == want:
+        return []
+    at = next((i for i, (a, b) in enumerate(zip(got, want)) if a != b), min(len(got), len(want)))
+    return [
+        f"echo differs at byte {at} after 'Ready.': expected {want[at:at + CONTEXT]!r}, "
+        f"got {got[at:at + CONTEXT]!r} ({len(want)} bytes expected, {len(got)} received)"
+    ]
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("transcript", type=Path)
+    parser.add_argument(
+        "--echo-input", type=Path, metavar="SENT",
+        help="file holding the bytes sent to the console after 'Ready.'; "
+             "TRANSCRIPT must then be the raw serial capture",
+    )
     args = parser.parse_args(argv)
     try:
-        text = args.transcript.read_bytes().decode("ascii")
+        raw = args.transcript.read_bytes()
+        text = raw.decode("ascii")
     except (OSError, UnicodeError) as error:
         print(f"FAIL: cannot read ASCII console transcript: {error}", file=sys.stderr)
         return 1
+    sent = None
+    if args.echo_input is not None:
+        try:
+            sent = args.echo_input.read_bytes()
+            sent.decode("ascii")
+        except (OSError, UnicodeError) as error:
+            print(f"FAIL: cannot read ASCII echo input: {error}", file=sys.stderr)
+            return 1
 
-    missing = check(text)
-    if missing:
-        for item in missing:
-            print(f"FAIL: missing {item}", file=sys.stderr)
+    failures = [f"missing {item}" for item in check(text)]
+    if sent is not None:
+        failures += check_echo(raw, sent)
+    if failures:
+        for item in failures:
+            print(f"FAIL: {item}", file=sys.stderr)
         return 1
     print("PASS: ATX-SPEC-022 EP-A console banner fields present in supplied transcript")
+    if sent is not None:
+        print(f"PASS: console echo of {len(sent)} sent bytes matches, with CR as CR LF")
     return 0
 
 

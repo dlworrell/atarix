@@ -12,6 +12,8 @@ Build the 64 KiB boot ROM with `src/firmware/monitor/build.sh [output-directory]
 
 Milestone M0 implements the reset path, the boot banner, RAM sizing and a console echo loop.
 
+The console transcript validator, `tests/conformance/check_banner.py`, checks the banner and, with `--echo-input`, the echo loop (each CR returned as CR LF). CI tests it against synthetic fixtures only, until the RTL simulation can run the ROM ([ATX-SPEC-022 Conformance](../../../docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md#conformance)).
+
 Initial goals:
 
 ```text
