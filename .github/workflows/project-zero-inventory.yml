@@ -44,8 +44,9 @@ jobs:
             # Only content that changes with the tracked tree goes in the
             # committed summary. A timestamp, commit or run link here made
             # every push propose a new pull request (and a census update in
-            # turn) even when no file was added or removed; those details
-            # are in the run log and the uploaded artifact instead.
+            # turn) even when no file was added or removed. The next step
+            # records those details in PROVENANCE.txt in the uploaded
+            # artifact and in the job summary instead.
             echo "# Atarix Project Zero Inventory Summary"
             echo
             echo "Workflow: ${GITHUB_WORKFLOW}"
@@ -64,14 +65,36 @@ jobs:
           } > project-zero/inventory/current/README.md
 
       - name: Record the source of this inventory
+        # The artifact is staged outside project-zero/inventory/current/,
+        # which is committed, so PROVENANCE.txt is uploaded but never
+        # committed. In the repository, the automation commit's parent is
+        # the inventoried commit: publish_signed_pr.py verifies it.
+        shell: bash
         run: |
-          echo "Inventory of ${GITHUB_SHA}, generated $(date -u +'%Y-%m-%dT%H:%M:%SZ')." >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          staging="${RUNNER_TEMP}/project-zero-inventory"
+          run_url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          generated="$(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          mkdir -p "$staging"
+          cp project-zero/inventory/current/* "$staging/"
+          {
+            echo "Source commit: ${GITHUB_SHA}"
+            echo "Generated: ${generated}"
+            echo "Run: ${run_url}"
+          } > "$staging/PROVENANCE.txt"
+          {
+            echo "### Project Zero inventory provenance"
+            echo
+            echo "- Source commit: \`${GITHUB_SHA}\`"
+            echo "- Generated: ${generated}"
+            echo "- Run: ${run_url}"
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload inventory artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: atarix-project-zero-inventory
-          path: project-zero/inventory/current/
+          path: ${{ runner.temp }}/project-zero-inventory/
           retention-days: 30
 
       - name: Propose inventory update as a verified pull request
