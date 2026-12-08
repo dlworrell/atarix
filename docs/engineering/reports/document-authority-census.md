@@ -34,6 +34,7 @@
 | `docs/adr/ADR-0015-consume-catylist-aes-aems-authority-chain.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-0016-cpu-card-emulation-with-mame.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-00X-capability-evaluation-model.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-00Y-service-oriented-resource-access.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-00Z-core-architectural-doctrines.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
@@ -190,7 +191,6 @@
 | `src/emulator/discovery/README.md` | `src` | `colocated` | `False` | `Atarix` | Component-local README retained beside the implementation it explains. |
 | `src/emulator/fabric/README.md` | `src` | `colocated` | `False` | `Atarix` | Component-local README retained beside the implementation it explains. |
 | `src/emulator/mailbox/README.md` | `src` | `colocated` | `False` | `Atarix` | Component-local README retained beside the implementation it explains. |
-| `src/emulator/mame/README.md` | `src` | `colocated` | `False` | `Atarix` | Component-local README retained beside the implementation it explains. |
 | `src/firmware/monitor/README.md` | `src` | `colocated` | `False` | `Atarix` | Component-local README retained beside the implementation it explains. |
 | `tests/cpu/README.md` | `tests` | `colocated` | `False` | `Atarix` | Component-local README retained beside the implementation it explains. |
 | `tests/reference/README.md` | `tests` | `colocated` | `False` | `Atarix` | Component-local README retained beside the implementation it explains. |

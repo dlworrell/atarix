@@ -10,8 +10,8 @@
 .github/workflows/ci.yml
 .github/workflows/create-engineering-tag.yml
 .github/workflows/document-authority-census.yml
-.github/workflows/emulator-ep-a.yml
 .github/workflows/engineering-gate.yml
+.github/workflows/firmware-monitor.yml
 .github/workflows/integration-branches.yml
 .github/workflows/project-zero-inventory.yml
 .github/workflows/release.yml
@@ -39,6 +39,7 @@ docs/adr/ADR-0014-testing-and-verification-strategy.md
 docs/adr/ADR-0015-consume-catylist-aes-aems-authority-chain.md
 docs/adr/ADR-0016-cpu-card-emulation-with-mame.md
 docs/adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md
+docs/adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md
 docs/adr/ADR-00X-capability-evaluation-model.md
 docs/adr/ADR-00Y-service-oriented-resource-access.md
 docs/adr/ADR-00Z-core-architectural-doctrines.md
@@ -198,7 +199,6 @@ src/README.md
 src/emulator/discovery/README.md
 src/emulator/fabric/README.md
 src/emulator/mailbox/README.md
-src/emulator/mame/README.md
 src/firmware/monitor/README.md
 tests/cpu/README.md
 tests/reference/README.md

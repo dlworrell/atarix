@@ -204,7 +204,7 @@
       "path": "docs/adr/ADR-0016-cpu-card-emulation-with-mame.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 8045,
+      "size_bytes": 8332,
       "violation": false
     },
     {
@@ -214,6 +214,15 @@
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
       "size_bytes": 8186,
+      "violation": false
+    },
+    {
+      "canonical_owner": "Atarix",
+      "location": "docs",
+      "path": "docs/adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md",
+      "placement": "canonical",
+      "reason": "Approved Atarix documentation authority location.",
+      "size_bytes": 3761,
       "violation": false
     },
     {
@@ -492,7 +501,7 @@
       "path": "docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 23256,
+      "size_bytes": 23937,
       "violation": false
     },
     {
@@ -1500,7 +1509,7 @@
       "path": "project-zero/inventory/current/atarix-doc-candidates.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 8070,
+      "size_bytes": 8106,
       "violation": false
     },
     {
@@ -1509,7 +1518,7 @@
       "path": "project-zero/inventory/current/atarix-docs-tree.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 6705,
+      "size_bytes": 6766,
       "violation": false
     },
     {
@@ -1518,7 +1527,7 @@
       "path": "project-zero/inventory/current/atarix-full-tree.txt",
       "placement": "colocated",
       "reason": "Generated operational evidence retained beside its workflow output.",
-      "size_bytes": 12626,
+      "size_bytes": 12565,
       "violation": false
     },
     {
@@ -1623,19 +1632,10 @@
     {
       "canonical_owner": "Atarix",
       "location": "src",
-      "path": "src/emulator/mame/README.md",
-      "placement": "colocated",
-      "reason": "Component-local README retained beside the implementation it explains.",
-      "size_bytes": 2743,
-      "violation": false
-    },
-    {
-      "canonical_owner": "Atarix",
-      "location": "src",
       "path": "src/firmware/monitor/README.md",
       "placement": "colocated",
       "reason": "Component-local README retained beside the implementation it explains.",
-      "size_bytes": 894,
+      "size_bytes": 1020,
       "violation": false
     },
     {
@@ -1665,18 +1665,18 @@
     "locations": {
       ".github": 1,
       "LICENSES": 1,
-      "docs": 160,
+      "docs": 161,
       "include": 1,
       "project-zero": 4,
       "repository-root": 2,
       "rtl": 1,
       "sim": 6,
-      "src": 6,
+      "src": 5,
       "tests": 2
     },
     "placements": {
-      "canonical": 164,
-      "colocated": 20
+      "canonical": 165,
+      "colocated": 19
     },
     "strict_passed": true,
     "violation_count": 0
