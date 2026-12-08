@@ -258,7 +258,7 @@
       "path": "docs/adr/README.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 693,
+      "size_bytes": 2024,
       "violation": false
     },
     {
@@ -294,7 +294,7 @@
       "path": "docs/architecture/ATX-100/chapters/15-lookup-acceleration.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 2895,
+      "size_bytes": 2963,
       "violation": false
     },
     {
@@ -474,7 +474,7 @@
       "path": "docs/architecture/ATX-SPEC-020-Hardware-Mailbox-Integration-Notes.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 8401,
+      "size_bytes": 8463,
       "violation": false
     },
     {
@@ -501,7 +501,7 @@
       "path": "docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 23937,
+      "size_bytes": 24435,
       "violation": false
     },
     {
@@ -1284,7 +1284,7 @@
       "path": "docs/roadmap/atarix-project-zero-inventory.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 2837,
+      "size_bytes": 4315,
       "violation": false
     },
     {
@@ -1635,7 +1635,7 @@
       "path": "src/firmware/monitor/README.md",
       "placement": "colocated",
       "reason": "Component-local README retained beside the implementation it explains.",
-      "size_bytes": 1020,
+      "size_bytes": 1378,
       "violation": false
     },
     {
