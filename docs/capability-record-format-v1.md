@@ -218,6 +218,8 @@ Initial values:
 
 A capability requiring TRUSTED shall not be accepted from a merely IDENTIFIED entity.
 
+Both the issuer and the owner shall meet the Trust Requirement. Neither one's trust stands in for the other's.
+
 A REVOKED entity shall not grant usable capabilities.
 
 Reserved, revoked and undefined values are never a usable trust state. A record that names one as its Trust Requirement is invalid.

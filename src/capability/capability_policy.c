@@ -14,6 +14,12 @@ static int trust_is_usable(atarix_trust_level_t trust) {
     }
 }
 
+static int trust_meets_requirement(
+    atarix_trust_level_t trust,
+    const atarix_capability_record_v1_t *capability) {
+    return trust_is_usable(trust) && (uint32_t)trust >= capability->trust_requirement;
+}
+
 static uint16_t ring_to_wire(atarix_ring_t ring) {
     return atarix_ring_to_wire(ring);
 }
@@ -218,12 +224,12 @@ atarix_policy_status_t atarix_policy_evaluate(
         return result->status;
     }
 
-    if (!trust_is_usable(request->issuer_trust)) {
+    if (!trust_meets_requirement(request->issuer_trust, request->capability)) {
         result->status = ATARIX_POLICY_STATUS_UNTRUSTED_ISSUER;
         return result->status;
     }
 
-    if (!trust_is_usable(request->owner_trust)) {
+    if (!trust_meets_requirement(request->owner_trust, request->capability)) {
         result->status = ATARIX_POLICY_STATUS_UNTRUSTED_OWNER;
         return result->status;
     }
