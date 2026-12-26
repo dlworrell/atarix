@@ -87,6 +87,7 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [ATX-SPEC-009 Resource Model](architecture/ATX-SPEC-009-Resource-Model.md)
 - [ATX-SPEC-010 Audit Model](architecture/ATX-SPEC-010-Audit-Model.md)
 - [ATX-SPEC-011 Error Model](architecture/ATX-SPEC-011-Error-Model.md)
+- [ATX-SPEC-012 Versioning Model](architecture/ATX-SPEC-012-Versioning-Model.md) (proposed)
 - [ATX-SPEC-013 Policy Model](architecture/ATX-SPEC-013-Policy-Model.md)
 - [ATX-SPEC-014 Bootstrap Security Model](architecture/ATX-SPEC-014-Bootstrap-Security-Model.md)
 - [ATX-SPEC-015 POSIX Compatibility Model](architecture/ATX-SPEC-015-POSIX-Compatibility-Model.md)
