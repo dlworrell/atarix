@@ -21,7 +21,13 @@ rtl/atarix/atx_elias_fano_decoder.v
 rtl/atarix/atx_audit_log_window.v
 rtl/atarix/atx_spec_020_accelerator_tb.v
 rtl/atarix/atx_spec_020_modules_tb.v
+rtl/atarix/atx_spec_020_accelerator_ci_tb.v
+rtl/atarix/atx_spec_020_contract_tb.v
+rtl/atarix/atx_spec_020_random_tb.v
+rtl/atarix/atx_spec_020_accelerator_formal.vh
 ```
+
+The accelerator's interface rules are in [ADR-0019](../../docs/adr/ADR-0019-lookup-accelerator-interface-contract.md). To run every simulation, the formal proof and the ECP5 build, see [ATX-SPEC-020 RTL CI](../../docs/verification/ATX-SPEC-020-rtl-ci.md).
 
 ## Purpose
 
@@ -159,17 +165,7 @@ Scalar baseline:
     checks one control byte per cycle until match or lane 15
 ```
 
-Future benchmark work should measure:
-
-```text
-cycles per successful lookup
-cycles per miss
-cycles to authorization denial
-cycles to audit commit
-probe-limit behavior
-scalar baseline cycles
-SIMD probe equivalent cycles
-```
+[ATX-SPEC-020 RTL CI](../../docs/verification/ATX-SPEC-020-rtl-ci.md#measured-cycles) records the measured cycles for hits, misses and denials.
 
 ## Architectural Constraints
 

@@ -5,13 +5,18 @@ on:
     paths:
       - rtl/atarix/**
       - scripts/rtl/**
+      - tests/test_summarize_atx_spec_020.py
       - .github/workflows/rtl-atx-spec-020.yml
   pull_request:
     paths:
       - rtl/atarix/**
       - scripts/rtl/**
+      - tests/test_summarize_atx_spec_020.py
       - .github/workflows/rtl-atx-spec-020.yml
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   rtl-sim:
@@ -30,6 +35,9 @@ jobs:
           iverilog -V | head -n 20
           vvp -V | head -n 20
 
+      - name: Test the coverage summary
+        run: python3 -m unittest discover -s tests -p 'test_summarize_atx_spec_020.py' -v
+
       - name: Run ATX-SPEC-020 simulations
         run: bash scripts/rtl/run_atx_spec_020_sims.sh
 
@@ -38,5 +46,55 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: atx-spec-020-rtl-sim-artifacts
+          path: build/rtl/atx_spec_020/artifacts/**
+          if-no-files-found: warn
+
+  rtl-formal:
+    name: rtl-formal
+    # Pinned: this release packages the tool versions the results are recorded for.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends yosys cvc5 python3
+
+      - name: Prove the accelerator properties
+        run: bash scripts/rtl/run_atx_spec_020_formal.sh
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: atx-spec-020-rtl-formal-artifacts
+          path: build/rtl/atx_spec_020/artifacts/**
+          if-no-files-found: warn
+
+  rtl-synth-ecp5:
+    name: rtl-synth-ecp5
+    # Pinned: this release packages the tool versions the results are recorded for.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends yosys nextpnr-ecp5 python3
+
+      - name: Build for the ECP5 target
+        run: bash scripts/rtl/run_atx_spec_020_synth.sh
+
+      - name: Upload artifacts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: atx-spec-020-rtl-synth-artifacts
           path: build/rtl/atx_spec_020/artifacts/**
           if-no-files-found: warn

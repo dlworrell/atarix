@@ -52,6 +52,11 @@ typedef enum atarix_index_projection_flags {
  * This is a declarative request. The caller names a registry/table and query
  * type; the receiving service chooses the implementation. The payload does
  * not contain raw table_base addresses and does not confer authority.
+ *
+ * expected_generation pins the table generation; zero accepts any, and another
+ * mismatch is answered with ATARIX_MAILBOX_STATUS_GENERATION_MISMATCH.
+ * probe_limit is the greatest number of 16-lane groups compared. Zero compares
+ * none and is answered with ATARIX_MAILBOX_STATUS_SEQUENCE_ERROR.
  */
 typedef struct atarix_payload_index_query_v1 {
     uint32_t registry_id;

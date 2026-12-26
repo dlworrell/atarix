@@ -72,6 +72,10 @@ atarix_policy_status_t atarix_capability_delegation_validate(
     const atarix_capability_record_v1_t *parent,
     const atarix_capability_record_v1_t *child);
 
+/*
+ * The authority decision for one capability. Every operation that needs
+ * authority goes through this function, and only decision ALLOW grants it.
+ */
 atarix_policy_status_t atarix_policy_evaluate(
     const atarix_policy_request_t *request,
     atarix_policy_result_t *result);

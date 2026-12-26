@@ -1,6 +1,18 @@
 `timescale 1ns / 1ps
 /*
  * ATX-SPEC-020 lookup accelerator.
+ *
+ * Interface contract (ADR-0019):
+ *   - A request is accepted on the clock edge where req_valid and req_ready
+ *     are both high. Every req_* field and table_base_resolved_id is sampled
+ *     on that edge only; later changes cannot affect the request.
+ *   - Table inputs are sampled on the edge where probe_valid is high.
+ *     table_lookup_valid low on that edge is a table timeout.
+ *   - req_probe_limit is the greatest number of groups compared. Zero compares
+ *     none and ends in a sequence error.
+ *   - req_expected_generation pins the table generation. Zero accepts any.
+ *   - audit_* and resp_* each transfer on valid && ready and hold still until
+ *     then. The audit entry always transfers before the response is offered.
  */
 
 module atx_spec_020_accelerator (
@@ -63,6 +75,7 @@ module atx_spec_020_accelerator (
     localparam STATUS_POLICY_DENIED  = 8'h0A;
     localparam STATUS_CAP_DENIED     = 8'h0B;
     localparam STATUS_TIMEOUT        = 8'h0E;
+    localparam STATUS_GENERATION_MISMATCH = 8'h0F;
 
     localparam STATE_IDLE        = 4'd0;
     localparam STATE_VALIDATE    = 4'd1;
@@ -78,7 +91,23 @@ module atx_spec_020_accelerator (
     reg [7:0] probe_count;
     reg [6:0] h2_fingerprint;
     reg [31:0] table_mask;
-    reg response_seen;
+
+    /* The accepted request. Nothing downstream reads req_* directly. */
+    reg [31:0] held_sequence;
+    reg [15:0] held_type;
+    reg        held_crc_ok;
+    reg        held_ring_ok;
+    reg        held_capability_ok;
+    reg        held_policy_ok;
+    reg [31:0] held_registry_id;
+    reg [31:0] held_expected_generation;
+    reg [7:0]  held_probe_limit;
+
+    /* The table view returned by the most recent valid lookup. */
+    reg [127:0] held_control_bytes;
+    reg [31:0]  held_generation;
+
+    wire [7:0] groups_compared = probe_count + 1'b1;
 
     wire simd_hit;
     wire [3:0] simd_match_offset;
@@ -99,7 +128,7 @@ module atx_spec_020_accelerator (
     /* verilator lint_on UNUSEDSIGNAL */
 
     atx_simd_probe_core simd_probe_core (
-        .control_bytes(table_control_bytes),
+        .control_bytes(held_control_bytes),
         .target_h2(h2_fingerprint),
         .match_found(simd_hit),
         .match_offset(simd_match_offset),
@@ -137,7 +166,17 @@ module atx_spec_020_accelerator (
             probe_count <= 8'h00;
             h2_fingerprint <= 7'h00;
             table_mask <= 32'hFFFFFFFF;
-            response_seen <= 1'b0;
+            held_sequence <= 32'h00000000;
+            held_type <= 16'h0000;
+            held_crc_ok <= 1'b0;
+            held_ring_ok <= 1'b0;
+            held_capability_ok <= 1'b0;
+            held_policy_ok <= 1'b0;
+            held_registry_id <= 32'h00000000;
+            held_expected_generation <= 32'h00000000;
+            held_probe_limit <= 8'h00;
+            held_control_bytes <= 128'h0;
+            held_generation <= 32'h00000000;
         end else begin
             cycle_counter <= cycle_counter + 1'b1;
 
@@ -148,9 +187,18 @@ module atx_spec_020_accelerator (
                     resp_valid <= 1'b0;
                     audit_valid <= 1'b0;
                     probe_count <= 8'h00;
-                    response_seen <= 1'b0;
-                    if (req_valid) begin
+                    if (req_valid && req_ready) begin
                         req_ready <= 1'b0;
+                        held_sequence <= req_sequence;
+                        held_type <= req_type;
+                        held_crc_ok <= req_crc_ok;
+                        held_ring_ok <= req_ring_ok;
+                        held_capability_ok <= req_capability_ok;
+                        held_policy_ok <= req_policy_ok;
+                        held_registry_id <= req_registry_id;
+                        held_expected_generation <= req_expected_generation;
+                        held_probe_limit <= req_probe_limit;
+                        held_generation <= table_generation;
                         h2_fingerprint <= req_key_hash[6:0];
                         probe_addr <= table_base_resolved_id;
                         table_mask <= 32'hFFFFFFFF;
@@ -168,10 +216,10 @@ module atx_spec_020_accelerator (
                 end
 
                 STATE_VALIDATE: begin
-                    if (req_type != TYPE_INDEX_QUERY) begin
+                    if (held_type != TYPE_INDEX_QUERY) begin
                         resp_status <= STATUS_INVALID_HEADER;
                         state <= STATE_AUDIT;
-                    end else if (!req_crc_ok) begin
+                    end else if (!held_crc_ok) begin
                         resp_status <= STATUS_CRC_MISMATCH;
                         state <= STATE_AUDIT;
                     end else begin
@@ -180,14 +228,17 @@ module atx_spec_020_accelerator (
                 end
 
                 STATE_AUTH: begin
-                    if (!req_ring_ok) begin
+                    if (!held_ring_ok) begin
                         resp_status <= STATUS_RING_DENIED;
                         state <= STATE_AUDIT;
-                    end else if (!req_capability_ok) begin
+                    end else if (!held_capability_ok) begin
                         resp_status <= STATUS_CAP_DENIED;
                         state <= STATE_AUDIT;
-                    end else if (!req_policy_ok) begin
+                    end else if (!held_policy_ok) begin
                         resp_status <= STATUS_POLICY_DENIED;
+                        state <= STATE_AUDIT;
+                    end else if (held_probe_limit == 8'h00) begin
+                        resp_status <= STATUS_SEQUENCE_ERROR;
                         state <= STATE_AUDIT;
                     end else begin
                         probe_valid <= 1'b1;
@@ -197,23 +248,31 @@ module atx_spec_020_accelerator (
 
                 STATE_FETCH: begin
                     probe_valid <= 1'b0;
-                    if (table_lookup_valid) begin
-                        state <= STATE_PROBE;
-                    end else begin
+                    if (!table_lookup_valid) begin
                         resp_status <= STATUS_TIMEOUT;
                         state <= STATE_AUDIT;
+                    end else begin
+                        held_generation <= table_generation;
+                        held_control_bytes <= table_control_bytes;
+                        if (held_expected_generation != 32'h00000000 &&
+                            held_expected_generation != table_generation) begin
+                            resp_status <= STATUS_GENERATION_MISMATCH;
+                            state <= STATE_AUDIT;
+                        end else begin
+                            state <= STATE_PROBE;
+                        end
                     end
                 end
 
                 STATE_PROBE: begin
-                    probe_count <= probe_count + 1'b1;
+                    probe_count <= groups_compared;
                     if (simd_hit) begin
                         resp_status <= STATUS_OK;
                         resp_match_offset <= simd_match_offset;
                         resp_resolved_id <= probe_addr + {28'h0, simd_match_offset};
-                        resp_resolved_generation <= table_generation;
+                        resp_resolved_generation <= held_generation;
                         state <= STATE_AUDIT;
-                    end else if (probe_count >= req_probe_limit) begin
+                    end else if (groups_compared >= held_probe_limit) begin
                         resp_status <= STATUS_SEQUENCE_ERROR;
                         state <= STATE_AUDIT;
                     end else begin
@@ -226,24 +285,25 @@ module atx_spec_020_accelerator (
                     probe_valid <= 1'b1;
 `ifndef SYNTHESIS
                     $display("ATX020 STEP seq=%0d attempt=%0d next_addr=0x%08x offset=%0d",
-                             req_sequence, probe_count, probe_next_addr, krapivin_offset);
+                             held_sequence, probe_count, probe_next_addr, krapivin_offset);
 `endif
                     state <= STATE_FETCH;
                 end
 
                 STATE_AUDIT: begin
                     probe_valid <= 1'b0;
-                    audit_valid <= 1'b1;
-                    audit_sequence <= req_sequence;
-                    audit_status <= resp_status;
-                    audit_registry_id <= req_registry_id;
-                    audit_generation <= table_generation;
-                    audit_probe_count <= probe_count;
-                    audit_match_offset <= resp_match_offset;
-                    if (audit_ready) begin
+                    if (!audit_valid) begin
+                        audit_valid <= 1'b1;
+                        audit_sequence <= held_sequence;
+                        audit_status <= resp_status;
+                        audit_registry_id <= held_registry_id;
+                        audit_generation <= held_generation;
+                        audit_probe_count <= probe_count;
+                        audit_match_offset <= resp_match_offset;
+                    end else if (audit_ready) begin
 `ifndef SYNTHESIS
                         $display("ATX020 AUDIT seq=%0d status=0x%02x registry=0x%08x gen=%0d probes=%0d offset=%0d",
-                                 req_sequence, resp_status, req_registry_id, table_generation,
+                                 held_sequence, resp_status, held_registry_id, held_generation,
                                  probe_count, resp_match_offset);
 `endif
                         audit_valid <= 1'b0;
@@ -252,18 +312,16 @@ module atx_spec_020_accelerator (
                 end
 
                 STATE_RESPOND: begin
-                    resp_valid <= 1'b1;
-                    if (!response_seen) begin
+                    if (!resp_valid) begin
+                        resp_valid <= 1'b1;
                         resp_cycles <= cycle_counter;
-                        response_seen <= 1'b1;
 `ifndef SYNTHESIS
                         $display("ATX020 RESP seq=%0d status=0x%02x resolved=0x%08x gen=%0d cycles=%0d",
-                                 req_sequence, resp_status, resp_resolved_id,
+                                 held_sequence, resp_status, resp_resolved_id,
                                  resp_resolved_generation, cycle_counter);
 `endif
                     end else if (resp_ready) begin
                         resp_valid <= 1'b0;
-                        response_seen <= 1'b0;
                         state <= STATE_IDLE;
                     end
                 end
@@ -275,5 +333,9 @@ module atx_spec_020_accelerator (
             endcase
         end
     end
+
+`ifdef FORMAL
+`include "atx_spec_020_accelerator_formal.vh"
+`endif
 
 endmodule

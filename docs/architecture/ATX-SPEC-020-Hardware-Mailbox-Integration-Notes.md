@@ -170,8 +170,9 @@ Use that header rather than the earlier payload sketch in this note.
 
 The v1 query and reply payloads are each 16 bytes. The reply includes a
 reserved 32-bit field, and the header checks both payload sizes with static
-assertions. The query carries `expected_generation`; carrying that field
-does not establish that the RTL enforces it.
+assertions. The query carries `expected_generation`, which pins the table
+generation; zero accepts any. The accelerator refuses a mismatch with status
+15 ([ADR-0019](../adr/ADR-0019-lookup-accelerator-interface-contract.md)).
 
 The payload names a registry or table. It does not grant authority. The
 receiving service must validate native mailbox, capability, policy,
@@ -186,10 +187,14 @@ implementation and test artifacts, not evidence that every architectural
 requirement is satisfied.
 
 [Architecture Review 004, Finding 006](../reviews/Architecture-Review-004.md#finding-006-atx-spec-020-accelerator-ignores-the-expected-generation)
-identifies an open defect: `req_expected_generation` is accepted but is not
-compared with `table_generation`. The current RTL does not enforce a caller's expected generation. Existing
-simulation coverage does not close this gap. Resolving the status semantics,
-implementing the check, and adding mismatch tests are separate engineering work.
+identified that `req_expected_generation` was accepted but never compared with
+`table_generation`. The RTL now compares them for every group fetched, as
+[ADR-0019](../adr/ADR-0019-lookup-accelerator-interface-contract.md) proposes,
+and the simulations and formal properties cover the mismatch case.
+
+Two requirements in this note are still open in the RTL: confirming a
+fingerprint match against the authoritative key (item 10 below), and storing
+the full audit record rather than one byte per request.
 
 The earlier RTL correction checklist is retained below for traceability.
 Each item needs implementation and test evidence before it can be marked

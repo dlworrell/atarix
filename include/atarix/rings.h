@@ -44,7 +44,8 @@ static inline uint16_t atarix_ring_to_wire(atarix_ring_t ring) {
     case ATARIX_RING_QUARANTINE:
         return ATARIX_RING_WIRE_QUARANTINE;
     default:
-        return ATARIX_RING_WIRE_APPLICATION;
+        /* Not a ring: encode it as the one that has no authority. */
+        return ATARIX_RING_WIRE_QUARANTINE;
     }
 }
 

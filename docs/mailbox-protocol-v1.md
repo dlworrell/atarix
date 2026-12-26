@@ -54,7 +54,13 @@ RESET_REQUEST
 FAULT_REPORT
 DISCOVERY_RECORD_PUSH
 CAPABILITY_EVALUATE
+INDEX_QUERY
+INDEX_MUTATE
+INDEX_RECOVER
+INDEX_STATUS
 ```
+
+The INDEX types belong to the ATX-SPEC-020 lookup service. The mailbox checks and carries them, and `include/atarix/index.h` defines the query and reply payloads. The accelerator RTL answers only INDEX_QUERY. No C service answers any of them yet, and a known type grants no authority.
 
 Unknown or invalid message types are rejected.
 
@@ -160,6 +166,7 @@ Duplicate packet
 Out-of-order packet
 Unknown message type
 Capability failure
+Table generation mismatch
 ```
 
 Silent failure is not acceptable.
