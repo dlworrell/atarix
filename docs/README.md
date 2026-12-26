@@ -92,6 +92,7 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [ATX-SPEC-014 Bootstrap Security Model](architecture/ATX-SPEC-014-Bootstrap-Security-Model.md)
 - [ATX-SPEC-015 POSIX Compatibility Model](architecture/ATX-SPEC-015-POSIX-Compatibility-Model.md)
 - [ATX-SPEC-016 Supervisor Management Fabric](architecture/ATX-SPEC-016-Supervisor-Management-Fabric.md)
+- [ATX-SPEC-017 Storage and Persistence Model](architecture/ATX-SPEC-017-Storage-and-Persistence-Model.md) (proposed)
 - [ATX-SPEC-018 Recovery and Reconciliation Model](architecture/ATX-SPEC-018-Recovery-and-Reconciliation-Model.md)
 - [ATX-SPEC-019 Service Model](architecture/ATX-SPEC-019-Service-Model.md)
 - [ATX-SPEC-020-N1 Hardware Mailbox Integration Notes](architecture/ATX-SPEC-020-Hardware-Mailbox-Integration-Notes.md)
