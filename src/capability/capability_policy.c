@@ -1,7 +1,17 @@
 #include "atarix/capability_policy.h"
+#include "atarix/ring.h"
 
 static int trust_is_usable(atarix_trust_level_t trust) {
-    return trust != ATARIX_TRUST_UNTRUSTED && trust != ATARIX_TRUST_REVOKED;
+    switch (trust) {
+    case ATARIX_TRUST_IDENTIFIED:
+    case ATARIX_TRUST_VALIDATED:
+    case ATARIX_TRUST_TRUSTED:
+    case ATARIX_TRUST_PRIVILEGED:
+        return 1;
+    default:
+        /* Untrusted, revoked, reserved and undefined values. */
+        return 0;
+    }
 }
 
 static uint16_t ring_to_wire(atarix_ring_t ring) {
@@ -24,6 +34,10 @@ static int capability_ring_range_valid(const atarix_capability_record_v1_t *capa
 
 static int ring_in_capability_range(atarix_ring_t caller_ring, const atarix_capability_record_v1_t *capability) {
     uint16_t caller = ring_to_wire(caller_ring);
+
+    if (!atarix_ring_is_valid(caller_ring) || caller_ring == ATARIX_RING_QUARANTINE) {
+        return 0;
+    }
 
     if (capability->minimum_ring == ATARIX_RING_WIRE_SUPERVISOR) {
         return caller == ATARIX_RING_WIRE_SUPERVISOR;
@@ -74,6 +88,10 @@ atarix_policy_status_t atarix_capability_record_validate(
     }
 
     if (!capability_ring_range_valid(capability)) {
+        return ATARIX_POLICY_STATUS_INVALID_CAPABILITY;
+    }
+
+    if (capability->trust_requirement > ATARIX_TRUST_PRIVILEGED) {
         return ATARIX_POLICY_STATUS_INVALID_CAPABILITY;
     }
 

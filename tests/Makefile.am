@@ -11,6 +11,7 @@ TESTS = \
     discovery/test_invalid_length \
     discovery/test_unknown_record \
     capability/test_capability_validation \
+    capability/test_capability_invalid_context \
     capability/test_capability_ownership \
     capability/test_capability_ring_boundary \
     capability/test_capability_delegation \
@@ -70,6 +71,7 @@ discovery_test_invalid_length_SOURCES = discovery/test_invalid_length.c
 discovery_test_unknown_record_SOURCES = discovery/test_unknown_record.c
 
 capability_test_capability_validation_SOURCES = capability/test_capability_validation.c
+capability_test_capability_invalid_context_SOURCES = capability/test_capability_invalid_context.c
 capability_test_capability_ownership_SOURCES = capability/test_capability_ownership.c
 capability_test_capability_ring_boundary_SOURCES = capability/test_capability_ring_boundary.c
 capability_test_capability_delegation_SOURCES = capability/test_capability_delegation.c
