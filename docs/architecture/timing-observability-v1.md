@@ -137,7 +137,7 @@ TIMER_SNAPSHOT  Optional latch / snapshot control
 Multi-byte and multi-register access rules must follow:
 
 ```text
-docs/specifications/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness-v1.md
 docs/specifications/register-map-v1.md
 ```
 

@@ -263,7 +263,7 @@ The platform may reduce effective trust based on policy, signature failure, miss
 
 Manufacture timestamp is a 64-bit unsigned integer.
 
-Recommended representation:
+It holds wall-clock time as the [data model](data-model-and-endianness-v1.md#timestamps) defines it:
 
 ```text
 microseconds since Unix epoch
@@ -339,7 +339,7 @@ Provisioning revision identifies the provisioning schema or process revision.
 
 Provisioning timestamp is a 64-bit unsigned integer.
 
-Recommended representation:
+It holds wall-clock time as the [data model](data-model-and-endianness-v1.md#timestamps) defines it:
 
 ```text
 microseconds since Unix epoch

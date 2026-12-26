@@ -23,7 +23,7 @@ This document defines the larger architectural model that future revisions shoul
 Address-space definitions follow:
 
 ```text
-docs/specifications/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness-v1.md
 ```
 
 All architecture-defined multi-byte fields are little-endian.
