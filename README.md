@@ -398,28 +398,20 @@ docs/architecture/ATX-SPEC-001-Security-Model.md
 
 ## Current Test Coverage
 
-Current CI baseline:
+`make check` runs the C test suite, the programs listed under `TESTS` in `tests/Makefile.am`. All 52 pass:
 
 ```text
-TOTAL: 40
-PASS:  40
-SKIP:  0
-XFAIL: 0
-FAIL:  0
-XPASS: 0
-ERROR: 0
+Discovery tests:               11
+Capability tests:              12
+Mailbox tests:                 11
+Simulation tests:               9
+Ring tests:                     5
+Memory tests:                   1
+Boot Information Block tests:   3
+Total tests:                   52
 ```
 
-Test inventory:
-
-```text
-Discovery tests:   9
-Capability tests:  8
-Mailbox tests:    10
-Simulation tests:  8
-Ring tests:        5
-Total tests:      40
-```
+The boot information capture check that `make check` runs after them, the Python tests, the RTL simulations and proof, and the engineering gate are separate and are not in this count.
 
 Test coverage currently includes:
 
@@ -571,5 +563,3 @@ Upcoming architecture work:
 - ATX-SPEC-015 POSIX Compatibility Model
 
 See [Architecture Backlog](docs/architecture/architecture-backlog.md) for planned specifications and cross-cutting follow-up work.
-
-The current CI baseline is 52/52 tests passing.
