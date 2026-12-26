@@ -35,7 +35,7 @@ Read these in order:
 
 1. [ATX-100](architecture/ATX-100/index.md), the master architecture reference.
 2. [Security doctrine](doctrine/ARC-SEC.md), the rules every part follows.
-3. [Three fabrics](ADR-THREE-FABRIC-ARCHITECTURE.md) and [ring security](ADR-RING-SECURITY-MODEL.md), the two decisions that shape the rest.
+3. [Three fabrics](adr/ADR-THREE-FABRIC-ARCHITECTURE.md) and [ring security](adr/ADR-RING-SECURITY-MODEL.md), the two decisions that shape the rest.
 4. [ATX-SPEC-022](architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md), what software sees on the first CPU card.
 
 Then continue by subject:

@@ -68,8 +68,8 @@ Two records carry ADR-0001 and three carry a placeholder (00X, 00Y, 00Z). They k
 
 Records without a number:
 
-- [ADR: Discoverable, Observable, Testable, Instrumentable, Recoverable](../ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE.md)
-- [ADR: Identity, Trust, and Capability Separation](../ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md)
-- [ADR: Ring Security Model](../ADR-RING-SECURITY-MODEL.md)
-- [ADR: SQLite as the AEMS Engineering Evidence Index](../architecture/ADR-AEMS-SQLite-Evidence-Index.md)
-- [ADR: Three Fabric Architecture](../ADR-THREE-FABRIC-ARCHITECTURE.md)
+- [ADR: Discoverable, Observable, Testable, Instrumentable, Recoverable](ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE.md)
+- [ADR: Identity, Trust, and Capability Separation](ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md)
+- [ADR: Ring Security Model](ADR-RING-SECURITY-MODEL.md)
+- [ADR: SQLite as the AEMS Engineering Evidence Index](ADR-AEMS-SQLite-Evidence-Index.md)
+- [ADR: Three Fabric Architecture](ADR-THREE-FABRIC-ARCHITECTURE.md)
