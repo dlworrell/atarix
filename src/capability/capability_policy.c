@@ -1,6 +1,15 @@
 #include "atarix/capability_policy.h"
 #include "atarix/ring.h"
 
+/* Flags that limit or mark a capability. A delegated copy keeps all of them. */
+#define LIMIT_FLAGS \
+    (ATARIX_CAPABILITY_FLAG_REVOCATION_SUPPORTED | \
+     ATARIX_CAPABILITY_FLAG_TIME_LIMITED | \
+     ATARIX_CAPABILITY_FLAG_DEVELOPMENT_ONLY | \
+     ATARIX_CAPABILITY_FLAG_RECOVERY_ONLY | \
+     ATARIX_CAPABILITY_FLAG_DESTRUCTIVE_OPERATION | \
+     ATARIX_CAPABILITY_FLAG_REQUIRES_SUPERVISOR_APPROVAL)
+
 static int trust_is_usable(atarix_trust_level_t trust) {
     switch (trust) {
     case ATARIX_TRUST_IDENTIFIED:
@@ -174,6 +183,21 @@ atarix_policy_status_t atarix_capability_delegation_validate(
     }
 
     if ((child->flags & ~parent->flags) != 0u) {
+        return ATARIX_POLICY_STATUS_DELEGATION_DENIED;
+    }
+
+    if ((parent->flags & ~child->flags & LIMIT_FLAGS) != 0u) {
+        return ATARIX_POLICY_STATUS_DELEGATION_DENIED;
+    }
+
+    /* Zero is not a valid end for a time-limited record, so it is not "sooner". */
+    if ((parent->flags & ATARIX_CAPABILITY_FLAG_TIME_LIMITED) != 0u &&
+        (child->expiration_or_lifetime == 0u ||
+         child->expiration_or_lifetime > parent->expiration_or_lifetime)) {
+        return ATARIX_POLICY_STATUS_DELEGATION_DENIED;
+    }
+
+    if (child->trust_requirement < parent->trust_requirement) {
         return ATARIX_POLICY_STATUS_DELEGATION_DENIED;
     }
 

@@ -17,6 +17,7 @@ TESTS = \
     capability/test_capability_ownership \
     capability/test_capability_ring_boundary \
     capability/test_capability_delegation \
+    capability/test_delegation_limits \
     capability/test_capability_revocation \
     capability/test_capability_respects_ring_boundary \
     capability/test_delegation_cannot_cross_ring_boundary \
@@ -79,6 +80,7 @@ capability_test_capability_engine_SOURCES = capability/test_capability_engine.c
 capability_test_capability_ownership_SOURCES = capability/test_capability_ownership.c
 capability_test_capability_ring_boundary_SOURCES = capability/test_capability_ring_boundary.c
 capability_test_capability_delegation_SOURCES = capability/test_capability_delegation.c
+capability_test_delegation_limits_SOURCES = capability/test_delegation_limits.c
 capability_test_capability_revocation_SOURCES = capability/test_capability_revocation.c
 capability_test_capability_respects_ring_boundary_SOURCES = capability/test_capability_respects_ring_boundary.c
 capability_test_delegation_cannot_cross_ring_boundary_SOURCES = capability/test_delegation_cannot_cross_ring_boundary.c
