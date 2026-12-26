@@ -428,7 +428,7 @@ Start at the [documentation index](docs/README.md). It says what exists, what is
 
 ## Project Governance
 
-Repository governance and workflow are documented in [GitHub Project Organization v1](docs/github-project-organization-v1.md).
+Repository governance and workflow are documented in [GitHub Project Organization v1](docs/engineering/github-project-organization-v1.md).
 
 Current architecture workflow:
 
@@ -501,4 +501,4 @@ Upcoming architecture work:
 - ATX-SPEC-012 Versioning Model
 - ATX-SPEC-017 Storage and Persistence Model
 
-See [Architecture Backlog](docs/architecture/architecture-backlog.md) for planned specifications and cross-cutting follow-up work.
+See [Architecture Backlog](docs/roadmap/architecture-backlog.md) for planned specifications and cross-cutting follow-up work.

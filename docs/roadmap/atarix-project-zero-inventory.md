@@ -54,7 +54,7 @@ A document can need both a move and another action. `destination` gives the move
 
 ### Review
 
-Every in-scope document has a row, a category and a destination. One document, `docs/test-write.md`, has no project content and goes to `docs/needs-review/` instead of a guessed place. Documents that disagree with each other are marked, not resolved: resolving them is listed in `docs/roadmap/documentation-gaps.md`.
+Every in-scope document has a row, a category and a destination. One document, `docs/needs-review/test-write.md`, has no project content and goes to `docs/needs-review/` instead of a guessed place. Documents that disagree with each other are marked, not resolved: resolving them is listed in `docs/roadmap/documentation-gaps.md`.
 
 ## Generated Listings
 

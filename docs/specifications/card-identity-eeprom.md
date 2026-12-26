@@ -428,7 +428,7 @@ Testing should include:
 See:
 
 ```text
-docs/testing-strategy.md
+docs/verification/testing-strategy.md
 ```
 
 ## Design Principle

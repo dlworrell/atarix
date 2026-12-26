@@ -54,7 +54,7 @@ Key concepts adopted by ATARIX:
 
 ### NuBus Bus Mechanisms (proposed)
 
-Proposed by [ADR-0017](adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md) for multi-CPU systems. Until that ADR is accepted, the summary above (NuBus for discovery only) stands.
+Proposed by [ADR-0017](../adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md) for multi-CPU systems. Until that ADR is accepted, the summary above (NuBus for discovery only) stands.
 
 Atarix stays electrically incompatible with NuBus. Beyond discovery, the fabric would also implement these NuBus mechanisms as behaviour:
 
@@ -69,7 +69,7 @@ Atarix stays electrically incompatible with NuBus. Beyond discovery, the fabric 
 
 The Atarix DIN 41612 pinout must differ from NuBus, so that a NuBus card cannot be fitted by mistake.
 
-Details: [ATX-SPEC-023](architecture/ATX-SPEC-023-Multi-CPU-Card-Architecture.md).
+Details: [ATX-SPEC-023](../architecture/ATX-SPEC-023-Multi-CPU-Card-Architecture.md).
 
 ## UPA Influence
 

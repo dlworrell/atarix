@@ -390,7 +390,7 @@ Trace correlation works across subsystems
 See:
 
 ```text
-docs/testing-strategy.md
+docs/verification/testing-strategy.md
 ```
 
 ## Design Principle

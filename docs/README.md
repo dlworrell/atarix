@@ -25,8 +25,8 @@ Atarix is a design for a modular workstation and its operating system. CPU cards
 
 ## What is planned
 
-- [Roadmap](roadmap.md): the hardware revisions, Rev A to Rev E.
-- [Architecture backlog](architecture/architecture-backlog.md): specifications still to be written.
+- [Roadmap](roadmap/roadmap.md): the hardware revisions, Rev A to Rev E.
+- [Architecture backlog](roadmap/architecture-backlog.md): specifications still to be written.
 - [Issues](https://github.com/dlworrell/atarix/issues): work that is ready to start.
 
 ## Where to start
@@ -44,7 +44,7 @@ Then continue by subject:
 - **Library code:** [Discovery ROM format](specifications/discovery-rom-format-v1.md), [capability records](specifications/capability-record-format-v1.md) and the [mailbox protocol](specifications/mailbox-protocol-v1.md).
 - **FPGA:** [ATX-SPEC-020](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md) and the [RTL checks](verification/ATX-SPEC-020-rtl-ci.md).
 - **Hardware:** [Rev A baseline](hardware/rev-a-hardware-baseline.md) and [CPU card architecture](hardware/cpu-card-architecture-v1.md).
-- **Contributing:** [development principles](engineering/ATARIX-DEV-001-development-principles.md), [engineering gate](engineering/Engineering-Gate.md) and [testing strategy](testing-strategy.md).
+- **Contributing:** [development principles](engineering/ATARIX-DEV-001-development-principles.md), [engineering gate](engineering/Engineering-Gate.md) and [testing strategy](verification/testing-strategy.md).
 
 ## Where a new document belongs
 
@@ -205,9 +205,9 @@ A README that explains one code directory stays beside that code. Do not put doc
 
 `docs/references/`: Background: outside designs that influenced Atarix, and how the design came about.
 
-- [Atarix Design Rationale History v1](design-rationale-history-v1.md)
-- [NuBus and UPA Architectural Influences](nubus-upa-influences-v1.md)
-- [Vega816 Hardware Migration Analysis](vega816-analysis.md)
+- [Atarix Design Rationale History v1](references/design-rationale-history-v1.md)
+- [NuBus and UPA Architectural Influences](references/nubus-upa-influences-v1.md)
+- [Vega816 Hardware Migration Analysis](references/vega816-analysis.md)
 
 ### Engineering
 
@@ -216,26 +216,26 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [AES SEC 001 Waiver Log](engineering/AES-SEC-001-waivers.md)
 - [Atarix-DEV-001: Development Principles](engineering/ATARIX-DEV-001-development-principles.md)
 - [Atarix Closure-Based Development Cycle](engineering/closure-development-cycle.md)
-- [Atarix Development Philosophy](development-philosophy.md) (historical)
+- [Atarix Development Philosophy](engineering/development-philosophy.md) (historical)
 - [Documentation Taxonomy and Style Guide](engineering/Documentation-Taxonomy-and-Style-Guide.md)
 - [Engineering Gate](engineering/Engineering-Gate.md)
 - [Integration branch retention and recovery](engineering/fitment-branch-retention.md)
-- [GitHub Project Organization v1](github-project-organization-v1.md)
-- [GNU Development Tools Setup](gnu-dev-tools-setup.md)
+- [GitHub Project Organization v1](engineering/github-project-organization-v1.md)
+- [GNU Development Tools Setup](engineering/gnu-dev-tools-setup.md)
 - [Document authority census (generated)](engineering/reports/document-authority-census.md)
 - [Generated report pull-request publication: rejection and recovery](engineering/reports/publisher-pr-publication-2026-10-26.md)
 - [Secure C/C++ Profile](engineering/SECURE-C-CXX.md)
-- [Toolchain and Build Strategy v1](toolchain-and-build-strategy-v1.md)
-- [Atarix Toolchain Strategy](toolchain.md)
+- [Toolchain and Build Strategy v1](engineering/toolchain-and-build-strategy-v1.md)
+- [Atarix Toolchain Strategy](engineering/toolchain.md)
 
 ### Verification
 
 `docs/verification/`: How Atarix is tested and what each check covers.
 
 - [ATX-SPEC-020 RTL CI](verification/ATX-SPEC-020-rtl-ci.md)
-- [CPU Test Suite Integration v1](cpu-test-suite-integration-v1.md)
-- [Atarix Ring Security Test Plan](ring-security-test-plan.md)
-- [Atarix Testing Strategy](testing-strategy.md)
+- [CPU Test Suite Integration v1](verification/cpu-test-suite-integration-v1.md)
+- [Atarix Ring Security Test Plan](verification/ring-security-test-plan.md)
+- [Atarix Testing Strategy](verification/testing-strategy.md)
 
 ### Reviews
 
@@ -253,12 +253,12 @@ A README that explains one code directory stays beside that code. Do not put doc
 
 `docs/roadmap/`: Plans, gaps, and records of repository cleanup.
 
-- [Atarix Architecture Backlog](architecture/architecture-backlog.md)
+- [Atarix Architecture Backlog](roadmap/architecture-backlog.md)
 - [Atarix Project Zero Inventory](roadmap/atarix-project-zero-inventory.md)
 - [Atarix Document Authority Migration Audit](roadmap/document-authority-migration-audit.md)
 - [Repository Extraction Plan](roadmap/repository-extraction-plan.md) (historical)
-- [Atarix Roadmap](roadmap.md)
-- [Atarix Specification Roadmap](specification-roadmap.md)
+- [Atarix Roadmap](roadmap/roadmap.md)
+- [Atarix Specification Roadmap](roadmap/specification-roadmap.md)
 
 ### Evidence
 
@@ -270,4 +270,4 @@ A README that explains one code directory stays beside that code. Do not put doc
 
 `docs/needs-review/`: Documents without a settled purpose. Nothing should stay here for long.
 
-- [Unidentified note: test-write.md](test-write.md)
+- [Unidentified note: test-write.md](needs-review/test-write.md)

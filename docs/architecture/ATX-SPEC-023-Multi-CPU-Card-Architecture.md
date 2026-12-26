@@ -17,7 +17,7 @@ builds_on:
   - docs/hardware/bus-architecture.md
   - docs/hardware/backplane-spec.md
   - docs/hardware/clock-reset-spec.md
-  - docs/nubus-upa-influences-v1.md
+  - docs/references/nubus-upa-influences-v1.md
 decided_by:
   - docs/adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md
 ---
@@ -150,7 +150,7 @@ No card ever holds the whole fabric across MLB. **[Proposed]**
 
 ## NuBus mechanisms
 
-Atarix stays electrically its own design ([nubus-upa-influences-v1](../nubus-upa-influences-v1.md)). The fabric implements these NuBus mechanisms as behaviour. **[Proposed]**
+Atarix stays electrically its own design ([nubus-upa-influences-v1](../references/nubus-upa-influences-v1.md)). The fabric implements these NuBus mechanisms as behaviour. **[Proposed]**
 
 | NuBus mechanism | Atarix use |
 | --- | --- |

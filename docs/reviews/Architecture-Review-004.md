@@ -191,7 +191,7 @@ Merged 2026-11-05. Additive only: 158 files.
 - 154 Markdown files gained the three-line SPDX header (copyright, Apache-2.0, Catalyst file ID). All IDs are valid UUIDv4 and none is duplicated in the repository. In the 15 files with YAML front matter, the header follows the front matter, so the metadata still parses.
 - `LICENSES/Apache-2.0.txt` added; the document authority census accepts REUSE licence texts directly under `LICENSES/` and still rejects anything else there. New tests cover both cases and pass; the strict census passes on `main`.
 - Not architectural; no conflict with any specification.
-- Nits: 17 Markdown files still lack headers (code of conduct, reviews, research, `docs/test-write.md`); confirm whether they are intentionally held. The copyright line has no year, unlike other Catylist repositories.
+- Nits: 17 Markdown files still lack headers (code of conduct, reviews, research, `docs/needs-review/test-write.md`); confirm whether they are intentionally held. The copyright line has no year, unlike other Catylist repositories.
 
 Result: PASS.
 

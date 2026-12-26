@@ -28,7 +28,7 @@ Existing drafts already constrain the answer:
 
 - [cpu-card-architecture-v1](../hardware/cpu-card-architecture-v1.md) gives each card up to 16 MiB of local RAM and its own bank zero, and says "future multi-CPU systems must not require every CPU to share the same physical bank zero".
 - ADR-0003 keeps the raw W65C816 bus on the card.
-- [nubus-upa-influences-v1](../nubus-upa-influences-v1.md) says Atarix is "not electrically compatible" with NuBus, and took only discovery from it.
+- [nubus-upa-influences-v1](../references/nubus-upa-influences-v1.md) says Atarix is "not electrically compatible" with NuBus, and took only discovery from it.
 - [interrupt-architecture-v1](../specifications/interrupt-architecture-v1.md) leaves "multi-CPU delivery policy" open, and rules that interrupts notify but do not transfer authority.
 - [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md) proposes node ID `$0100` for the single EP-A CPU card.
 

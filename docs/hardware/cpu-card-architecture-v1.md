@@ -577,7 +577,7 @@ Avoid:
 See:
 
 ```text
-docs/vega816-analysis.md
+docs/references/vega816-analysis.md
 ```
 
 ## Initial Rev A CPU Card Recommendation
