@@ -20,10 +20,12 @@ This page lists the documents Atarix needs and does not have, and the documents 
 |---|---|---|
 | ATX-SPEC-012 Versioning Model | Specification | [Issue 193](https://github.com/dlworrell/atarix/issues/193) |
 | ATX-SPEC-017 Storage and Persistence Model | Specification | [Issue 194](https://github.com/dlworrell/atarix/issues/194) |
-| 65C816 architecture constraints for the kernel | Architecture | [Issue 37](https://github.com/dlworrell/atarix/issues/37) |
-| Fabric subsystem overview | Architecture | [Issue 38](https://github.com/dlworrell/atarix/issues/38). It should build on [Fabric Controller Architecture](../hardware/fabric-controller-architecture-v1.md) |
+| Interrupt handler and system call ABI | Specification | [Issue 200](https://github.com/dlworrell/atarix/issues/200) |
+| CPU card bridge timing and electrical interface | Specification | [Issue 201](https://github.com/dlworrell/atarix/issues/201) |
+| Bridge transactions and fabric memory windows | Specification | [Issue 202](https://github.com/dlworrell/atarix/issues/202) |
+| DMA ownership rule | Specification | [Issue 203](https://github.com/dlworrell/atarix/issues/203) |
 | DMA descriptor format and fabric register map, as separate documents | Specification | Deferred until DMA is implemented. [DMA Engine](../specifications/dma-engine-v1.md) and [Register Map](../specifications/register-map-v1.md) hold the current text |
-| System call and kernel ABI | Specification | Deferred until kernel work starts. [ABI v1](../specifications/abi-v1.md) covers firmware and early C code. Issue 37 lists what it must respect |
+| Kernel ABI beyond system calls, and kernel memory layout | Specification | Deferred until kernel work starts. [ABI v1](../specifications/abi-v1.md) covers firmware and early C code. The [65C816 constraints](../architecture/cpu/65c816-kernel-constraints.md) list what it must respect |
 | Backplane and CPU card pinouts, backplane BIOS, vector pull rewrite | Specification | Deferred until board design starts. The simulated machine of ATX-SPEC-022 does not use them |
 | Registries for audit events, error codes and authority classes | Specification | Deferred until an implementation needs shared values. Architecture Review 002 names them |
 | ATX-100 chapters: 18 of 22 are not written | Architecture | Deferred. A chapter is written when its source specifications are stable, as ATX-100 says |
@@ -37,6 +39,7 @@ This page lists the documents Atarix needs and does not have, and the documents 
 | System philosophy | [Architectural Philosophy](../design/ATX-DESIGN-001-Architectural-Philosophy.md) |
 | Memory model overview | [ATX-SPEC-021](../architecture/ATX-SPEC-021-Memory-and-Data-Movement-Model.md) and [Address Space Architecture](../architecture/address-space-architecture.md) |
 | Boot process overview | [Boot Sequence](../architecture/boot-sequence-v1.md) |
+| 65C816 constraints and fabric overview | [65C816 Constraints on the Kernel](../architecture/cpu/65c816-kernel-constraints.md) and [Fabric Overview](../architecture/fabric/fabric-overview.md) |
 | Toolchain overview | [Toolchain and Build Strategy](../engineering/toolchain-and-build-strategy-v1.md) |
 
 ## Documents that disagree or overlap

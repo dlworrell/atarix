@@ -43,7 +43,8 @@ Then continue by subject:
 
 - **Firmware:** [boot sequence](architecture/boot-sequence-v1.md), [Boot Information Block](specifications/boot-information-block-v1.md) and the [monitor](../src/firmware/monitor/README.md).
 - **Library code:** [Discovery ROM format](specifications/discovery-rom-format-v1.md), [capability records](specifications/capability-record-format-v1.md) and the [mailbox protocol](specifications/mailbox-protocol-v1.md).
-- **FPGA:** [ATX-SPEC-020](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md) and the [RTL checks](verification/ATX-SPEC-020-rtl-ci.md).
+- **Kernel:** [65C816 constraints](architecture/cpu/65c816-kernel-constraints.md) and [Boot Information Block](specifications/boot-information-block-v1.md).
+- **FPGA:** [fabric overview](architecture/fabric/fabric-overview.md), [ATX-SPEC-020](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md) and the [RTL checks](verification/ATX-SPEC-020-rtl-ci.md).
 - **Hardware:** [Rev A baseline](hardware/rev-a-hardware-baseline.md) and [CPU card architecture](hardware/cpu-card-architecture-v1.md).
 - **Contributing:** [development principles](engineering/ATARIX-DEV-001-development-principles.md), [engineering gate](engineering/Engineering-Gate.md) and [testing strategy](verification/testing-strategy.md).
 
@@ -105,6 +106,8 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [Boot Firmware and BIOS Architecture v1](architecture/boot-firmware-architecture-v1.md) (superseded by Boot Sequence v1)
 - [Atarix Boot Sequence v1](architecture/boot-sequence-v1.md)
 - [Atarix Capability Model](architecture/capability-model.md) (superseded by ATX-SPEC-003)
+- [65C816 Constraints on the Kernel](architecture/cpu/65c816-kernel-constraints.md)
+- [Fabric Overview](architecture/fabric/fabric-overview.md)
 - [Atarix Core Doctrines](architecture/core-doctrines.md)
 - [Atarix Design Principles](architecture/design-principles.md)
 - [Atarix Architecture Design Document](architecture/design.md)
