@@ -8,6 +8,8 @@ Catalyst-File-ID: urn:uuid:fa0ae5c7-daa9-4bcc-a6ef-6745fdfe5ac6
 
 ## Status
 
+Superseded by [Discovery ROM Format v1](discovery-rom-format-v1.md), which the code implements. The two formats are not compatible. This document is kept as a record of the first design. The status it had before:
+
 Adopted specification for the ATARIX hybrid discovery format.
 
 This design uses a fixed header followed by typed length-value records. It is intended to be simple enough for W65C816 monitor firmware to parse while remaining extensible enough for later CPU cards, FPGA services, backplane modules, and accelerators.

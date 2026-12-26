@@ -16,7 +16,7 @@ Project Zero is not an implementation phase. Its purpose is to make the reposito
 
 ## Document Inventory
 
-The document inventory is [`project-zero-document-inventory.csv`](project-zero-document-inventory.csv). It has one row for each document and is frozen: it records the repository on 2026-12-26, before any document moved, and is the baseline for the structure in `docs/README.md`. Later documents are not added to it. The document index and its check keep the current state.
+The document inventory is [`project-zero-document-inventory.csv`](project-zero-document-inventory.csv). It has one row for each document and is frozen: it records the repository on 2026-12-26, before any document moved, and is the baseline for the structure in [`docs/README.md`](../README.md). Later documents are not added to it. The document index and its check keep the current state.
 
 ### Scope
 
@@ -54,7 +54,7 @@ A document can need both a move and another action. `destination` gives the move
 
 ### Review
 
-Every in-scope document has a row, a category and a destination. One document, `docs/needs-review/test-write.md`, has no project content and goes to `docs/needs-review/` instead of a guessed place. Documents that disagree with each other are marked, not resolved: resolving them is listed in `docs/roadmap/documentation-gaps.md`.
+Every in-scope document has a row, a category and a destination. One document, `test-write.md`, has no project content and goes to `docs/needs-review/` instead of a guessed place. Documents that disagree with each other are marked, not resolved: resolving them is listed in [Documentation Gaps](documentation-gaps.md).
 
 ## Generated Listings
 

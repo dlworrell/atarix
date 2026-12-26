@@ -64,7 +64,7 @@ Numbered records:
 - [ADR-00Y: Service-Oriented Resource Access](ADR-00Y-service-oriented-resource-access.md)
 - [ADR-00Z: Core Architectural Doctrines](ADR-00Z-core-architectural-doctrines.md)
 
-Two records carry ADR-0001 and three carry a placeholder (00X, 00Y, 00Z). They keep those names until the owner assigns numbers; see `docs/roadmap/documentation-gaps.md`.
+Two records carry ADR-0001 and three carry a placeholder (00X, 00Y, 00Z). They keep those names until the owner assigns numbers; see [Documentation Gaps](../roadmap/documentation-gaps.md).
 
 Records without a number:
 

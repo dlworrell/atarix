@@ -38,6 +38,8 @@ Architecture Review 001 accepted the current foundation with required follow-up.
 
 ## Planned Specifications
 
+Only ATX-SPEC-012 and ATX-SPEC-017 are still to be written. ATX-SPEC-013 to 016, 018 and 019 now exist in [`docs/architecture/`](../README.md#architecture); their entries stay here as the record of what was asked for.
+
 ### ATX-SPEC-012 Versioning Model
 
 Priority: High

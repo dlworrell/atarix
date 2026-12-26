@@ -27,6 +27,7 @@ Atarix is a design for a modular workstation and its operating system. CPU cards
 
 - [Roadmap](roadmap/roadmap.md): the hardware revisions, Rev A to Rev E.
 - [Architecture backlog](roadmap/architecture-backlog.md): specifications still to be written.
+- [Documentation gaps](roadmap/documentation-gaps.md): documents that are missing or disagree.
 - [Issues](https://github.com/dlworrell/atarix/issues): work that is ready to start.
 
 ## Where to start
@@ -255,6 +256,7 @@ A README that explains one code directory stays beside that code. Do not put doc
 
 - [Atarix Architecture Backlog](roadmap/architecture-backlog.md)
 - [Atarix Project Zero Inventory](roadmap/atarix-project-zero-inventory.md)
+- [Documentation Gaps](roadmap/documentation-gaps.md)
 - [Atarix Document Authority Migration Audit](roadmap/document-authority-migration-audit.md)
 - [Repository Extraction Plan](roadmap/repository-extraction-plan.md) (historical)
 - [Atarix Roadmap](roadmap/roadmap.md)
