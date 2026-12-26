@@ -4,7 +4,9 @@ SPDX-License-Identifier: Apache-2.0
 Catalyst-File-ID: urn:uuid:2acb680c-6d39-459f-8cc2-f50056c25d5d
 -->
 
-# ADR-00X: Capability Evaluation Model
+# ADR-0025: Capability Evaluation Model
+
+Formerly `ADR-00X-capability-evaluation-model`. The record received this number on 2026-12-26; its decision is unchanged.
 
 Status: Accepted
 

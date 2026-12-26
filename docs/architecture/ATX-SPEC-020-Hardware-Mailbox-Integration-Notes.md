@@ -4,13 +4,15 @@ SPDX-License-Identifier: Apache-2.0
 Catalyst-File-ID: urn:uuid:2952d22f-c708-4c1a-aea4-68b99ddd4c4e
 -->
 
-# ATX-SPEC-020 Hardware Mailbox Integration Notes
+# ATX-SPEC-020-N1 Hardware Mailbox Integration Notes
 
 ## Status
 
 Adopted v0.1
 
 ## Purpose
+
+This is note 1 to [ATX-SPEC-020](ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md). It was called ATX-SPEC-020 too until 2026-12-26, and its file name still is.
 
 This note records the hardware and mailbox integration decisions for ATX-SPEC-020 Hash Table and Lookup Acceleration Model.
 

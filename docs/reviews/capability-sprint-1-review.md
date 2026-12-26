@@ -157,7 +157,7 @@ Total tests:      14
 The sprint implements the capability evaluation model established by:
 
 ```text
-docs/adr/ADR-00X-capability-evaluation-model.md
+docs/adr/ADR-0025-capability-evaluation-model.md
 ```
 
 Core decisions implemented:

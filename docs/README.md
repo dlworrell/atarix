@@ -36,7 +36,7 @@ Read these in order:
 
 1. [ATX-100](architecture/ATX-100/index.md), the master architecture reference.
 2. [Security doctrine](doctrine/ARC-SEC.md), the rules every part follows.
-3. [Three fabrics](adr/ADR-THREE-FABRIC-ARCHITECTURE.md) and [ring security](adr/ADR-RING-SECURITY-MODEL.md), the two decisions that shape the rest.
+3. [Three fabrics](adr/ADR-0022-three-fabric-architecture.md) and [ring security](adr/ADR-0024-ring-security-model.md), the two decisions that shape the rest.
 4. [ATX-SPEC-022](architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md), what software sees on the first CPU card.
 
 Then continue by subject:
@@ -93,7 +93,7 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [ATX-SPEC-016 Supervisor Management Fabric](architecture/ATX-SPEC-016-Supervisor-Management-Fabric.md)
 - [ATX-SPEC-018 Recovery and Reconciliation Model](architecture/ATX-SPEC-018-Recovery-and-Reconciliation-Model.md)
 - [ATX-SPEC-019 Service Model](architecture/ATX-SPEC-019-Service-Model.md)
-- [ATX-SPEC-020 Hardware Mailbox Integration Notes](architecture/ATX-SPEC-020-Hardware-Mailbox-Integration-Notes.md)
+- [ATX-SPEC-020-N1 Hardware Mailbox Integration Notes](architecture/ATX-SPEC-020-Hardware-Mailbox-Integration-Notes.md)
 - [ATX-SPEC-020 Hash Table and Lookup Acceleration Model](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md)
 - [ATX-SPEC-021 Memory and Data Movement Model](architecture/ATX-SPEC-021-Memory-and-Data-Movement-Model.md)
 - [ATX-SPEC-022 CPU Card Platform Contract (Rev A emulation profile)](architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md)

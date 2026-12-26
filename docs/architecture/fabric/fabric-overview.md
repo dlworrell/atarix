@@ -40,7 +40,7 @@ The documents use several words for related things:
 | Fabric Controller | The FPGA design that implements the fabric ([Fabric Controller Architecture](../../hardware/fabric-controller-architecture-v1.md)) |
 | Fabric Northbridge | The same design, seen from a CPU card |
 | Bridge | The logic on the CPU card that turns bus cycles into fabric transactions ([CPU Card Architecture](../../hardware/cpu-card-architecture-v1.md)) |
-| Management, Enumeration and Transport Fabric | Three responsibilities, not three devices ([decision record](../../adr/ADR-THREE-FABRIC-ARCHITECTURE.md)). The supervisor leads the first. The Fabric Controller carries the other two |
+| Management, Enumeration and Transport Fabric | Three responsibilities, not three devices ([decision record](../../adr/ADR-0022-three-fabric-architecture.md)). The supervisor leads the first. The Fabric Controller carries the other two |
 
 ## A CPU card is a node
 

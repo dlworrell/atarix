@@ -48,12 +48,12 @@ This page lists the documents Atarix needs and does not have, and the documents 
 |---|---|
 | Discovery ROM format | Settled. The code implements [v1](../specifications/discovery-rom-format-v1.md), and the older document says so |
 | Identity EEPROM record | Settled. The header file implements [v1](../specifications/identity-eeprom-v1.md), which now also holds the management objects and the write policy |
-| Order of the driver and service rings | Settled. Every document uses the order of the [ring decision record](../adr/ADR-RING-SECURITY-MODEL.md), as the code does |
+| Order of the driver and service rings | Settled. Every document uses the order of the [ring decision record](../adr/ADR-0024-ring-security-model.md), as the code does |
 | Timestamp unit | Settled. The [data model](../specifications/data-model-and-endianness-v1.md#timestamps) uses microseconds |
 | Rev A memory map | Settled. [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md) gives the map, and the other documents defer to it |
-| Overlapping models marked `merge later` in the inventory | Settled. Each older document names its successor. [Core Doctrines](../architecture/core-doctrines.md) stays as the review checklist for ADR-00Z |
+| Overlapping models marked `merge later` in the inventory | Settled. Each older document names its successor. [Core Doctrines](../architecture/core-doctrines.md) stays as the review checklist for ADR-0027 |
 | Register use at kernel entry | Open. [ABI v1](../specifications/abi-v1.md) and ATX-SPEC-022 differ. It is an [owner question](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md#open-questions-for-the-owner) there |
-| Decision records with duplicate, placeholder or no numbers | [Issue 196](https://github.com/dlworrell/atarix/issues/196) |
+| Decision records with duplicate, placeholder or no numbers | Settled. Each record has its own number, and the [ADR index](../adr/README.md#former-names) lists the former names |
 
 ## Research needed first
 

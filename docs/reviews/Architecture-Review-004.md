@@ -221,3 +221,7 @@ ATX-SPEC-016 says Atarix recognizes "at least two fabric classes", so two classe
 ### Finding 007 status
 
 Addressed by the documentation correction that accompanies this amendment: the integration notes now point to `include/atarix/index.h`, the RTL and its CI, and ATX-100 chapter 15 no longer claims full validation. Finding 006 remains open.
+
+### Finding 005 status
+
+Addressed on 2026-12-26. The decision records have unique numbers, and the integration notes are ATX-SPEC-020-N1. This review keeps the names that were in use when it was written. The [ADR index](../adr/README.md#former-names) gives the number for each.

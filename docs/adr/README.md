@@ -38,15 +38,12 @@ ADR-0000 is the standard local text from Catylist ADR-0000. It is not amended he
 - **Where it stands here.** That workflow has not been published yet. It is not in this repository's workflows or among its required status checks, so nothing on this repository runs it. The pull request template's `ADR:` line supports review but is not a check.
 - **Until it is required.** Code Laws 1, 2 and 6 are upheld on this repository by review only, as the Consequences of Catylist ADR-0000 state. Adding the check to this repository's ruleset is the per-repository change that follow-up item 1 describes. It needs the owner, because rulesets are repository settings.
 
-New records take the next free number after the highest one in the list below. Numbers 0004 to 0008 were never used and stay unused.
+New records take the next free number after the highest one in the list below. Numbers 0004 to 0008 were never used and stay unused. A record keeps its number when it is superseded or rejected.
 
 ## Index
 
-Numbered records:
-
 - [ADR-0000: Catylist Code of Conduct (Ring 0)](ADR-0000-catylist-code-of-conduct.md)
 - [ADR-0001 Fabric-Centric Architecture](ADR-0001-fabric-centric-architecture.md)
-- [ADR-0001: ULX3S LFE5U-85F Selection](ADR-0001-ulx3s-selection.md)
 - [ADR-0002: RP2350 Supervisor Selection](ADR-0002-rp2350-selection.md)
 - [ADR-0003: Local CPU Bus](ADR-0003-local-cpu-bus.md)
 - [ADR-0009: Observability First](ADR-0009-observability-first.md)
@@ -60,16 +57,28 @@ Numbered records:
 - [ADR-0017: Multi-CPU Cards with Private Memory, Using NuBus Bus Mechanisms](ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md)
 - [ADR-0018: Retire MAME and QEMU; Simulate the Hardware as RTL](ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md)
 - [ADR-0019: Lookup Accelerator Interface Contract](ADR-0019-lookup-accelerator-interface-contract.md)
-- [ADR-00X: Capability Evaluation Model](ADR-00X-capability-evaluation-model.md)
-- [ADR-00Y: Service-Oriented Resource Access](ADR-00Y-service-oriented-resource-access.md)
-- [ADR-00Z: Core Architectural Doctrines](ADR-00Z-core-architectural-doctrines.md)
+- [ADR-0020: ULX3S LFE5U-85F Selection](ADR-0020-ulx3s-selection.md)
+- [ADR-0021: Identity, Trust, and Capability Separation](ADR-0021-identity-trust-capability-separation.md)
+- [ADR-0022: Three Fabric Architecture](ADR-0022-three-fabric-architecture.md)
+- [ADR-0023: Discoverable, Observable, Testable, Instrumentable, Recoverable](ADR-0023-discoverable-observable-testable-instrumentable-recoverable.md)
+- [ADR-0024: Ring Security Model](ADR-0024-ring-security-model.md)
+- [ADR-0025: Capability Evaluation Model](ADR-0025-capability-evaluation-model.md)
+- [ADR-0026: Service-Oriented Resource Access](ADR-0026-service-oriented-resource-access.md)
+- [ADR-0027: Core Architectural Doctrines](ADR-0027-core-architectural-doctrines.md)
+- [ADR-0028: SQLite as the AEMS Engineering Evidence Index](ADR-0028-aems-sqlite-evidence-index.md)
 
-Two records carry ADR-0001 and three carry a placeholder (00X, 00Y, 00Z). They keep those names until the owner assigns numbers; see [Documentation Gaps](../roadmap/documentation-gaps.md).
+## Former names
 
-Records without a number:
+On 2026-12-26 nine records received a number, in date order. Before that, two records used ADR-0001, three used a placeholder and five had no number. Fabric-Centric Architecture keeps ADR-0001. Older reviews and commits use the names on the left. The later numbers do not mean that these decisions are recent.
 
-- [ADR: Discoverable, Observable, Testable, Instrumentable, Recoverable](ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE.md)
-- [ADR: Identity, Trust, and Capability Separation](ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md)
-- [ADR: Ring Security Model](ADR-RING-SECURITY-MODEL.md)
-- [ADR: SQLite as the AEMS Engineering Evidence Index](ADR-AEMS-SQLite-Evidence-Index.md)
-- [ADR: Three Fabric Architecture](ADR-THREE-FABRIC-ARCHITECTURE.md)
+| Former name | Now |
+|---|---|
+| `ADR-0001-ulx3s-selection` | [ADR-0020](ADR-0020-ulx3s-selection.md) |
+| `ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION` | [ADR-0021](ADR-0021-identity-trust-capability-separation.md) |
+| `ADR-THREE-FABRIC-ARCHITECTURE` | [ADR-0022](ADR-0022-three-fabric-architecture.md) |
+| `ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE` | [ADR-0023](ADR-0023-discoverable-observable-testable-instrumentable-recoverable.md) |
+| `ADR-RING-SECURITY-MODEL` | [ADR-0024](ADR-0024-ring-security-model.md) |
+| `ADR-00X-capability-evaluation-model` | [ADR-0025](ADR-0025-capability-evaluation-model.md) |
+| `ADR-00Y-service-oriented-resource-access` | [ADR-0026](ADR-0026-service-oriented-resource-access.md) |
+| `ADR-00Z-core-architectural-doctrines` | [ADR-0027](ADR-0027-core-architectural-doctrines.md) |
+| `ADR-AEMS-SQLite-Evidence-Index` | [ADR-0028](ADR-0028-aems-sqlite-evidence-index.md) |

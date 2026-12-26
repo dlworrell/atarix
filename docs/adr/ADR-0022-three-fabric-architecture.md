@@ -4,7 +4,9 @@ SPDX-License-Identifier: Apache-2.0
 Catalyst-File-ID: urn:uuid:57fba463-8736-461d-8044-2bb820cf6903
 -->
 
-# ADR: Three Fabric Architecture
+# ADR-0022: Three Fabric Architecture
+
+Formerly `ADR-THREE-FABRIC-ARCHITECTURE`. The record received this number on 2026-12-26; its decision is unchanged.
 
 Status: Accepted
 
@@ -232,7 +234,7 @@ The platform exposes services and resources through enumeration and transport ab
 
 ## Related ADRs
 
-- ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md
+- ADR-0021-identity-trust-capability-separation.md
 
 ## Related Specifications
 

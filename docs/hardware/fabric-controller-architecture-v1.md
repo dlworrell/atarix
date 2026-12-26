@@ -222,7 +222,7 @@ Every register, mailbox, interrupt route and DMA mechanism in the FPGA is descri
 
 ## Why the ECP5
 
-The ULX3S and its ECP5 have open-source tools, strong community support, enough logic and long-term availability. [ADR-0001](../adr/ADR-0001-ulx3s-selection.md) records the choice.
+The ULX3S and its ECP5 have open-source tools, strong community support, enough logic and long-term availability. [ADR-0020](../adr/ADR-0020-ulx3s-selection.md) records the choice.
 
 ## Design Goals
 

@@ -44,7 +44,7 @@ Both are required for a complete security model.
 
 ## Privilege Ring Model
 
-ATARIX defines its rings in the [ring security decision](../adr/ADR-RING-SECURITY-MODEL.md), and `include/atarix/rings.h` gives their values. Software runs in Ring 0 to Ring 3, described below. Ring -2 (supervisor) and Ring -1 (fabric and platform firmware) sit above the kernel, and Ring 4 is quarantine, which has no authority.
+ATARIX defines its rings in the [ring security decision](../adr/ADR-0024-ring-security-model.md), and `include/atarix/rings.h` gives their values. Software runs in Ring 0 to Ring 3, described below. Ring -2 (supervisor) and Ring -1 (fabric and platform firmware) sit above the kernel, and Ring 4 is quarantine, which has no authority.
 
 These rings are inspired by conventional Ring 0 through Ring 3 operating-system models, but they must be adapted to the W65C816 and FPGA-fabric environment.
 

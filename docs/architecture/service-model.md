@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:e1263728-64a2-4bcd-b1d9-732e4aa3dbd7
 
 ## Status
 
-Superseded by [ATX-SPEC-019 Service Model](ATX-SPEC-019-Service-Model.md) for services, and by [ADR-00Y](../adr/ADR-00Y-service-oriented-resource-access.md) for the access path. This document is kept for its examples. The status it had before: Baseline.
+Superseded by [ATX-SPEC-019 Service Model](ATX-SPEC-019-Service-Model.md) for services, and by [ADR-0026](../adr/ADR-0026-service-oriented-resource-access.md) for the access path. This document is kept for its examples. The status it had before: Baseline.
 
 ## Purpose
 

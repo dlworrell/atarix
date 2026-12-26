@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:58ac45fc-3a1d-4ebf-8fb3-cf4dde095d6b
 
 Status: Baseline
 
-[ADR-00Z](../adr/ADR-00Z-core-architectural-doctrines.md) is the decision that adopts the core doctrines. This page is the review checklist: it repeats the ones a reviewer checks most often, and adds observable failures, transport independence, immediate revocation, least privilege, the simulator rule and ring security. If the two ever differ, the decision record applies.
+[ADR-0027](../adr/ADR-0027-core-architectural-doctrines.md) is the decision that adopts the core doctrines. This page is the review checklist: it repeats the ones a reviewer checks most often, and adds observable failures, transport independence, immediate revocation, least privilege, the simulator rule and ring security. If the two ever differ, the decision record applies.
 
 ## Purpose
 
@@ -140,7 +140,7 @@ Failure at any step denies the operation.
 
 ## Ring Model
 
-The [ring security decision](../adr/ADR-RING-SECURITY-MODEL.md) defines the rings, and `include/atarix/rings.h` gives their values:
+The [ring security decision](../adr/ADR-0024-ring-security-model.md) defines the rings, and `include/atarix/rings.h` gives their values:
 
 ```text
 Ring -2: Supervisor / Hardware Safety

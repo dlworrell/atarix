@@ -46,7 +46,7 @@ Failure at any step denies the operation.
 
 ## Baseline Ring Model
 
-The rings are those of the [ring security decision](../adr/ADR-RING-SECURITY-MODEL.md) and `include/atarix/rings.h`:
+The rings are those of the [ring security decision](../adr/ADR-0024-ring-security-model.md) and `include/atarix/rings.h`:
 
 ```text
 Ring -2: Supervisor / Hardware Safety

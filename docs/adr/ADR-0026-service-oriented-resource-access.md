@@ -4,7 +4,9 @@ SPDX-License-Identifier: Apache-2.0
 Catalyst-File-ID: urn:uuid:33f65459-ec4b-42a9-8105-b55d85cc0673
 -->
 
-# ADR-00Y: Service-Oriented Resource Access
+# ADR-0026: Service-Oriented Resource Access
+
+Formerly `ADR-00Y-service-oriented-resource-access`. The record received this number on 2026-12-26; its decision is unchanged.
 
 Status: Accepted
 
