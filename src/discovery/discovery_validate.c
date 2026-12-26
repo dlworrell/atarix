@@ -1,13 +1,12 @@
+#include <stddef.h>
 #include <stdint.h>
-#include <string.h>
 #include "atarix/discovery_parser.h"
 
 static int atarix_offset_aligned8(size_t offset) {
     return (offset & 7u) == 0u;
 }
 
-static uint32_t atarix_crc32_iso_hdlc(const uint8_t *data, size_t length) {
-    uint32_t crc = 0xFFFFFFFFu;
+static uint32_t crc32_update(uint32_t crc, const uint8_t *data, size_t length) {
     size_t i;
 
     for (i = 0; i < length; ++i) {
@@ -19,45 +18,33 @@ static uint32_t atarix_crc32_iso_hdlc(const uint8_t *data, size_t length) {
         }
     }
 
+    return crc;
+}
+
+/*
+ * CRC-32/ISO-HDLC over length bytes, reading the bytes from zero_from up to
+ * the end of the header as zero. The CRC fields are the header's last bytes.
+ */
+static uint32_t crc32_with_zeroed_fields(const uint8_t *image, size_t zero_from, size_t length) {
+    static const uint8_t zeros[2u * sizeof(uint32_t)] = {0};
+    uint32_t crc = crc32_update(0xFFFFFFFFu, image, zero_from);
+
+    crc = crc32_update(crc, zeros, ATARIX_DISCOVERY_HEADER_SIZE_V1 - zero_from);
+    crc = crc32_update(crc, image + ATARIX_DISCOVERY_HEADER_SIZE_V1,
+                       length - ATARIX_DISCOVERY_HEADER_SIZE_V1);
     return ~crc;
 }
 
-static int atarix_discovery_crc_valid(const void *image, size_t image_size) {
-    uint8_t header_copy[ATARIX_DISCOVERY_HEADER_SIZE_V1];
-    uint8_t image_copy_stack[512];
-    uint8_t *image_copy;
-    const atarix_discovery_header_v1_t *header;
-    atarix_discovery_header_v1_t *mutable_header;
-    uint32_t expected_header_crc;
-    uint32_t expected_image_crc;
-    uint32_t actual_header_crc;
-    uint32_t actual_image_crc;
+/* The caller has checked that total_length covers the header and fits the buffer. */
+static int atarix_discovery_crc_valid(const atarix_discovery_header_v1_t *header) {
+    const uint8_t *image = (const uint8_t *)header;
 
-    header = (const atarix_discovery_header_v1_t *)image;
-    expected_header_crc = header->header_crc32;
-    expected_image_crc = header->image_crc32;
-
-    memcpy(header_copy, image, ATARIX_DISCOVERY_HEADER_SIZE_V1); /* aes-sec-001: allow fixed-size header copy after caller verified minimum image size */
-    mutable_header = (atarix_discovery_header_v1_t *)header_copy;
-    mutable_header->header_crc32 = 0;
-    mutable_header->image_crc32 = 0;
-    actual_header_crc = atarix_crc32_iso_hdlc(header_copy, ATARIX_DISCOVERY_HEADER_SIZE_V1);
-
-    if (actual_header_crc != expected_header_crc) {
-        return 0;
-    }
-
-    if (image_size > sizeof(image_copy_stack)) {
-        return 1;
-    }
-
-    image_copy = image_copy_stack;
-    memcpy(image_copy, image, image_size); /* aes-sec-001: allow bounded stack copy; image_size is checked against image_copy_stack above */
-    mutable_header = (atarix_discovery_header_v1_t *)image_copy;
-    mutable_header->image_crc32 = 0;
-    actual_image_crc = atarix_crc32_iso_hdlc(image_copy, header->total_length);
-
-    return actual_image_crc == expected_image_crc;
+    return crc32_with_zeroed_fields(image,
+                                    offsetof(atarix_discovery_header_v1_t, header_crc32),
+                                    ATARIX_DISCOVERY_HEADER_SIZE_V1) == header->header_crc32 &&
+           crc32_with_zeroed_fields(image,
+                                    offsetof(atarix_discovery_header_v1_t, image_crc32),
+                                    header->total_length) == header->image_crc32;
 }
 
 int atarix_discovery_validate(const void *image, size_t image_size) {
@@ -93,7 +80,7 @@ int atarix_discovery_validate(const void *image, size_t image_size) {
         return ATARIX_DISCOVERY_ERROR_BAD_LENGTH;
     }
 
-    if (!atarix_discovery_crc_valid(image, image_size)) {
+    if (!atarix_discovery_crc_valid(header)) {
         return ATARIX_DISCOVERY_ERROR_BAD_CRC;
     }
 

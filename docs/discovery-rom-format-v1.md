@@ -195,11 +195,13 @@ Bits 6-31 reserved
 
 ### Header CRC32
 
-Header CRC32 covers bytes 0x00 through 0x1F of the Discovery Header with the Header CRC32 field treated as zero during calculation.
+Header CRC32 covers bytes 0x00 through 0x1F of the Discovery Header with both the Header CRC32 and Image CRC32 fields treated as zero during calculation.
+
+The Image CRC32 covers the finished Header CRC32, so it cannot also be an input to it. A generator computes the Header CRC32 first and the Image CRC32 last.
 
 ### Image CRC32
 
-Image CRC32 covers the entire Discovery ROM image with the Image CRC32 field treated as zero during calculation.
+Image CRC32 covers the entire Discovery ROM image, which is every byte up to Total Length, with the Image CRC32 field treated as zero during calculation. A reader checks it for an image of any size.
 
 CRC algorithm:
 

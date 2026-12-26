@@ -1,6 +1,7 @@
 TESTS = \
     discovery/test_discovery_header \
     discovery/test_discovery_crc \
+    discovery/test_discovery_image_crc \
     discovery/test_discovery_records \
     discovery/test_discovery_iteration \
     discovery/test_discovery_parser_minimal \
@@ -57,6 +58,7 @@ EXTRA_DIST = bib/test_bib_emulator_evidence.sh
 
 discovery_test_discovery_header_SOURCES = discovery/test_discovery_header.c
 discovery_test_discovery_crc_SOURCES = discovery/test_discovery_crc.c
+discovery_test_discovery_image_crc_SOURCES = discovery/test_discovery_image_crc.c
 discovery_test_discovery_records_SOURCES = discovery/test_discovery_records.c
 discovery_test_discovery_iteration_SOURCES = discovery/test_discovery_iteration.c
 discovery_test_discovery_parser_minimal_SOURCES = discovery/test_discovery_parser_minimal.c
