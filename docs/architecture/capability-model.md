@@ -441,13 +441,13 @@ Both are required.
 Example:
 
 ```text
-Ring 1 service + valid storage capability
+Ring 2 service + valid storage capability
     -> may operate assigned storage resource
 
 Ring 3 program + no capability
     -> denied
 
-Ring 2 driver + expired DMA capability
+Ring 1 driver + expired DMA capability
     -> denied
 ```
 

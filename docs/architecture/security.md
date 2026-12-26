@@ -44,7 +44,7 @@ Both are required for a complete security model.
 
 ## Privilege Ring Model
 
-ATARIX should define four logical privilege rings.
+ATARIX defines its rings in the [ring security decision](../adr/ADR-RING-SECURITY-MODEL.md), and `include/atarix/rings.h` gives their values. Software runs in Ring 0 to Ring 3, described below. Ring -2 (supervisor) and Ring -1 (fabric and platform firmware) sit above the kernel, and Ring 4 is quarantine, which has no authority.
 
 These rings are inspired by conventional Ring 0 through Ring 3 operating-system models, but they must be adapted to the W65C816 and FPGA-fabric environment.
 
@@ -68,9 +68,24 @@ Ring 0 may request privileged fabric operations, but it should still use explici
 
 Ring 0 does not replace the supervisor management plane.
 
-## Ring 1 - System Services and Trusted Drivers
+## Ring 1 - Drivers and Privileged Runtime Services
 
-Ring 1 contains trusted but separable system services.
+Ring 1 contains the code that operates hardware on behalf of the kernel.
+
+Examples:
+
+- Device drivers, including block-device drivers.
+- Kernel-adjacent services, such as the memory-service manager.
+- Hardware-facing software services.
+- Accelerator runtime services that operate the device.
+
+Ring 1 components receive narrow capabilities tied to specific devices, buffers, mailboxes, and interrupts. They do not receive unrestricted access by default.
+
+A Ring 1 driver should be restartable where practical, and its failure should not normally crash the whole machine.
+
+## Ring 2 - User-Space Services
+
+Ring 2 contains trusted but separable services that reach hardware only through Ring 1 or the fabric.
 
 Examples:
 
@@ -78,28 +93,11 @@ Examples:
 - Network service.
 - Storage service.
 - Console service.
-- Trusted block-device drivers.
-- Memory-service manager.
-
-Ring 1 code may receive broad capabilities, but it should not receive unrestricted access by default.
-
-Ring 1 services should be restartable where practical.
-
-## Ring 2 - Device Services and Semi-Trusted Runtime Components
-
-Ring 2 contains semi-trusted services and device-facing components.
-
-Examples:
-
-- Specific hardware drivers.
-- Accelerator runtime services.
 - Protocol workers.
 - Debug agents.
 - User-session support services.
 
-Ring 2 components should receive narrow capabilities tied to specific devices, buffers, mailboxes, and interrupts.
-
-A Ring 2 failure should not normally crash the whole machine.
+Ring 2 components operate with explicit service capabilities. Ring 2 services should be restartable where practical.
 
 ## Ring 3 - User Programs and Untrusted Code
 
@@ -116,9 +114,9 @@ Ring 3 code should not directly access:
 
 Ring 3 code must request services through system calls, mailboxes, or mediated service APIs.
 
-## Supervisor Plane - Outside the Ring Model
+## Supervisor Plane - Ring -2
 
-The supervisor controller is outside the normal Ring 0 through Ring 3 execution model.
+The supervisor controller is outside the Ring 0 through Ring 3 execution model. The ring model gives it Ring -2, above the fabric and the kernel.
 
 The supervisor is a management and recovery authority, not an application execution ring.
 
@@ -160,7 +158,7 @@ Capabilities describe:
 
 Capabilities prevent the ring model from becoming too coarse.
 
-For example, two Ring 1 services may both be trusted services, but only the storage service should receive access to storage-controller DMA buffers.
+For example, two Ring 2 services may both be trusted services, but only the storage service should receive access to the storage resource.
 
 See:
 
@@ -320,7 +318,7 @@ Rev A should establish the policy structure and make violations visible.
 Recommended Rev A behavior:
 
 - Define Rings 0-3 in software architecture.
-- Keep supervisor outside the ring model.
+- Keep the supervisor in Ring -2, outside the rings that software runs in.
 - Require capabilities in firmware interfaces where practical.
 - Prevent unrestricted DMA.
 - Log denied or invalid accesses.

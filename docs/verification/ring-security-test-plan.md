@@ -46,14 +46,16 @@ Failure at any step denies the operation.
 
 ## Baseline Ring Model
 
-Initial rings:
+The rings are those of the [ring security decision](../adr/ADR-RING-SECURITY-MODEL.md) and `include/atarix/rings.h`:
 
 ```text
-Ring 0: Supervisor / Root Authority
-Ring 1: Fabric Management / Trusted System Services
-Ring 2: Device Services / Card Firmware
-Ring 3: Applications / User Workloads
-Ring 4: Untrusted or Quarantined Nodes
+Ring -2: Supervisor / Hardware Safety
+Ring -1: Fabric / Platform Firmware
+Ring  0: Kernel / Executive
+Ring  1: Drivers / Privileged Runtime Services
+Ring  2: User-Space Services
+Ring  3: Applications
+Ring  4: Quarantined Nodes, no authority
 ```
 
 The exact ring set may evolve by ADR. The existence of ring boundaries is mandatory.
@@ -100,8 +102,8 @@ Proves lower-trust rings cannot directly command, inspect, mutate, bypass, or im
 Expected behavior:
 
 ```text
-Ring 3 -> Ring 0: denied
-Ring 2 -> Ring 0: denied unless explicitly modeled as a supervised request path
+Ring 3 -> Ring -2: denied
+Ring 1 -> Ring -1: denied unless explicitly modeled as a supervised request path
 Ring 4 -> any trusted ring: denied
 ```
 
@@ -112,9 +114,9 @@ Proves higher-trust rings may supervise, constrain, or revoke authority from low
 Expected behavior:
 
 ```text
-Ring 0 -> Ring 1: allowed for Supervisor operations
-Ring 0 -> Ring 2: allowed for Supervisor operations
-Ring 1 -> Ring 2: allowed for Fabric-management operations
+Ring -2 -> Ring -1: allowed for Supervisor operations
+Ring -2 -> Ring 1: allowed for Supervisor operations
+Ring -1 -> Ring 1: allowed for Fabric operations other than manage, quarantine and recover
 ```
 
 ### test_ring_quarantine_denied
@@ -124,23 +126,25 @@ Proves quarantined nodes cannot reach trusted services or other normal nodes.
 Expected behavior:
 
 ```text
+Ring 4 -> Ring -2: denied
+Ring 4 -> Ring -1: denied
 Ring 4 -> Ring 0: denied
 Ring 4 -> Ring 1: denied
 Ring 4 -> Ring 2: denied
-Ring 4 -> Ring 3: denied unless explicit quarantine-service policy allows it
+Ring 4 -> Ring 3: denied
 ```
 
 ### test_ring_supervisor_override
 
-Proves Ring 0 can perform recovery, revocation, and quarantine actions that lower rings cannot perform.
+Proves Ring -2 can perform recovery, revocation, and quarantine actions that lower rings cannot perform.
 
 Expected behavior:
 
 ```text
-Ring 0 may quarantine lower rings.
-Ring 0 may revoke lower-ring authority.
-Ring 0 may inspect Supervisor-owned tables.
-Lower rings may not override Ring 0 policy.
+Ring -2 may quarantine lower-trust rings.
+Ring -2 may revoke lower-trust ring authority.
+Ring -2 may inspect Supervisor-owned tables.
+Other rings may not override Ring -2 policy.
 ```
 
 ## Capability/Ring Interaction Tests
@@ -171,9 +175,9 @@ Proves delegation cannot increase authority across a prohibited ring boundary.
 Example:
 
 ```text
-Ring 2 device service delegates to Ring 3 application.
+Ring 1 driver delegates to Ring 3 application.
 Delegated capability may only reduce authority.
-Delegation cannot grant Ring 3 direct access to Ring 1 or Ring 0 internals.
+Delegation cannot grant Ring 3 direct access to Ring 0 or Ring 1 internals.
 ```
 
 ### test_revoked_capability_still_denied_after_ring_check
@@ -183,7 +187,7 @@ Proves revocation remains effective even when ring policy would otherwise allow 
 Example:
 
 ```text
-Ring 3 -> Ring 2 permitted by ring policy.
+Ring 1 -> Ring 3 permitted by ring policy.
 Capability exists but is revoked.
 Operation is denied.
 ```
@@ -236,7 +240,7 @@ Proves the Supervisor can quarantine a node and the fabric prevents normal traff
 
 ### test_fabric_supervisor_visibility
 
-Proves Ring 0 can observe fabric topology while lower rings see only what service policy exposes.
+Proves Ring -2 can observe fabric topology while lower rings see only what service policy exposes.
 
 ## Suggested Test Count Milestones
 

@@ -136,19 +136,21 @@ Deny by default
 
 Failure at any step denies the operation.
 
-## Suggested Ring Model
+## Ring Model
 
-The initial ATARIX ring model is:
+The [ring security decision](../adr/ADR-RING-SECURITY-MODEL.md) defines the rings, and `include/atarix/rings.h` gives their values:
 
 ```text
-Ring 0: Supervisor / Root Authority
-Ring 1: Fabric Management / Trusted System Services
-Ring 2: Device Services / Card Firmware
-Ring 3: Applications / User Workloads
-Ring 4: Untrusted or Quarantined Nodes
+Ring -2: Supervisor / Hardware Safety
+Ring -1: Fabric / Platform Firmware
+Ring  0: Kernel / Executive
+Ring  1: Drivers / Privileged Runtime Services
+Ring  2: User-Space Services
+Ring  3: Applications
+Ring  4: Quarantined Nodes, no authority
 ```
 
-The exact ring count and names may evolve by ADR, but the existence of ring boundaries is mandatory.
+The rings may change by ADR, but the existence of ring boundaries is mandatory.
 
 ## Review Rule
 
