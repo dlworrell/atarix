@@ -6,6 +6,10 @@ Catalyst-File-ID: urn:uuid:ceba6153-6a03-4180-9609-bf7c0317897a
 
 # Fabric Service Model v1
 
+## Status
+
+Superseded by [ATX-SPEC-019 Service Model](ATX-SPEC-019-Service-Model.md). The service descriptor below is also replaced: [Discovery ROM Format v1](../specifications/discovery-rom-format-v1.md) and [Service Directory Format v1](../specifications/service-directory-format-v1.md) define the service records, and the [Service ID Registry](../specifications/service-id-registry-v1.md) defines the classes. This document is kept as a record of the first draft.
+
 ## Purpose
 
 This document defines the service-oriented architecture used by ATARIX.

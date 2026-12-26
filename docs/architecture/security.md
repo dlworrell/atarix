@@ -163,7 +163,7 @@ For example, two Ring 2 services may both be trusted services, but only the stor
 See:
 
 ```text
-docs/architecture/capability-model.md
+docs/architecture/ATX-SPEC-003-Capability-Model.md
 ```
 
 ## Ring and Capability Interaction
@@ -235,7 +235,7 @@ Device discovery should describe:
 See:
 
 ```text
-docs/specifications/discovery-rom-format.md
+docs/specifications/discovery-rom-format-v1.md
 ```
 
 ## Fabric Security

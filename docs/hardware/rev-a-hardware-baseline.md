@@ -122,7 +122,7 @@ These objects should function independently from the card's main processing logi
 See:
 
 ```text
-docs/specifications/card-identity-eeprom.md
+docs/specifications/identity-eeprom-v1.md
 ```
 
 ## CPU-Card Memory Target
@@ -250,7 +250,7 @@ docs/hardware/cpu-card-architecture-v1.md
 docs/hardware/clock-reset-spec.md
 docs/specifications/netboot-ntp-v1.md
 docs/specifications/diagnostic-access-v1.md
-docs/specifications/card-identity-eeprom.md
+docs/specifications/identity-eeprom-v1.md
 ```
 
 ## Open Questions

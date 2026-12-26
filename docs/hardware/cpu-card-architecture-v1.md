@@ -503,7 +503,7 @@ See:
 
 ```text
 docs/specifications/dma-engine-v1.md
-docs/architecture/capability-model.md
+docs/architecture/ATX-SPEC-003-Capability-Model.md
 ```
 
 ## Discovery Record
@@ -527,7 +527,7 @@ Diagnostic capability flags
 See:
 
 ```text
-docs/specifications/discovery-rom-format.md
+docs/specifications/discovery-rom-format-v1.md
 ```
 
 ## Management Plane
@@ -549,7 +549,7 @@ This management interface must remain useful even when the main CPU is not booti
 See:
 
 ```text
-docs/specifications/card-identity-eeprom.md
+docs/specifications/identity-eeprom-v1.md
 ```
 
 ## Relationship to Vega816

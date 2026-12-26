@@ -73,6 +73,63 @@ Rationale:
 - large enough for future metadata
 - adequate for provisioning records, signatures, and service history extensions
 
+The supervisor must be able to tell cards apart by slot and read each EEPROM before the card starts. Rev A uses the simplest electrically reliable way to do that: a slot-specific I2C multiplexer, slot address pins, or a supervisor-controlled enable for each slot.
+
+## Management Objects
+
+Every card has a small management group that the supervisor can read before it trusts the card. These objects work without the card's main logic wherever practical, so a failed CPU, FPGA function or service engine does not hide the card's identity, power, temperature or fault state. A card that cannot report its identity and basic health is not given normal operating authority. The [card health model](card-health-model-v1.md) defines the health states built from these readings.
+
+Every card provides:
+
+```text
+Identity EEPROM
+Temperature sensor
+Voltage monitor
+Current monitor
+Status / control register
+```
+
+The status / control register shows at least:
+
+```text
+READY
+FAULT
+DEGRADED
+SERVICE_REQUEST
+SELFTEST_PASS
+SELFTEST_FAIL
+WRITE_PROTECT_STATUS
+LAST_RESET_REASON
+```
+
+| Object | When |
+|---|---|
+| Fan tachometer, fan controller | Recommended on most cards. Mandatory, with thermal sensing, on a card that dissipates significant power |
+| More ADC channels, environmental sensors | Recommended on most cards |
+| Secure element, calibration EEPROM, management MCU | Optional, for cards that need high reliability |
+
+Each object fails independently where practical:
+
+- The identity EEPROM is readable while the main logic is held in reset.
+- Temperature and power monitors are readable before the card is enabled.
+- The status / control register can report FAULT while the data plane is off.
+- Write-protect state is visible without starting the card.
+- Calibration data is readable in maintenance or recovery mode.
+
+Sensor readings are advisory until policy validates them. A secure element may strengthen identity, but it does not replace capability authorization.
+
+## Write Policy
+
+The identity record is written when the card is made and is normally read-only in the system. The operating system does not rewrite it.
+
+| Region | Who may write it |
+|---|---|
+| Manufacturing | Nobody after programming. It is write-protected |
+| System: cached discovery data, board configuration, calibration and field-service data, last-known-good pointer | Only a process the supervisor has authorized |
+| Recovery | Only in an explicit maintenance mode |
+
+The supervisor logs an identity mismatch, and may quarantine a card whose identity data is invalid or inconsistent.
+
 ## Endianness and Data Model
 
 All numeric fields are little-endian and follow `docs/specifications/data-model-and-endianness-v1.md`.
@@ -552,6 +609,8 @@ Recommended command:
 ```text
 show identity
 ```
+
+The supervisor and the monitor should also list all slots, show the raw record, verify a slot, refresh the cached record, and show health, sensor, power, fan and calibration readings for a slot.
 
 Example output:
 

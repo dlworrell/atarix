@@ -6,6 +6,10 @@ Catalyst-File-ID: urn:uuid:96135e77-79f7-417e-b355-54d62e8b65e3
 
 # Atarix Directory Service Architecture
 
+## Status
+
+Superseded by [ATX-SPEC-008 Directory Service Model](ATX-SPEC-008-Directory-Service-Model.md). This document is kept as a record of the first draft.
+
 ## Purpose
 
 The Directory Service provides name-to-object resolution for Atarix.

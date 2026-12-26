@@ -40,7 +40,7 @@ Every specification should eventually produce:
 
 ## Identity EEPROM v1
 
-Status: Planned
+Status: Written. The header exists; the monitor and emulator readers do not. See [identity-eeprom-v1.md](../specifications/identity-eeprom-v1.md)
 
 Outputs:
 
@@ -57,7 +57,7 @@ Defines:
 
 ## Discovery ROM Format v1
 
-Status: Planned
+Status: Implemented. See [discovery-rom-format-v1.md](../specifications/discovery-rom-format-v1.md)
 
 Outputs:
 
@@ -72,7 +72,7 @@ Defines:
 
 ## Capability Record Format v1
 
-Status: Planned
+Status: Implemented. See [capability-record-format-v1.md](../specifications/capability-record-format-v1.md)
 
 Outputs:
 
@@ -91,7 +91,7 @@ Defines:
 
 ## Service Directory Format v1
 
-Status: Planned
+Status: Adopted. The header exists; nothing builds a directory yet. See [service-directory-format-v1.md](../specifications/service-directory-format-v1.md)
 
 Outputs:
 
@@ -106,7 +106,7 @@ Defines:
 
 ## Boot Information Block v1
 
-Status: Planned
+Status: Implemented in the library, not yet produced by a booted machine. See [boot-information-block-v1.md](../specifications/boot-information-block-v1.md)
 
 Outputs:
 
@@ -126,7 +126,7 @@ Defines:
 
 ## Mailbox Protocol v1
 
-Status: Planned
+Status: Implemented in the library and simulator. See [mailbox-protocol-v1.md](../specifications/mailbox-protocol-v1.md)
 
 Outputs:
 
@@ -142,7 +142,7 @@ Defines:
 
 ## DMA Descriptor Format v1
 
-Status: Planned
+Status: Deferred until DMA is implemented. [DMA Engine v1](../specifications/dma-engine-v1.md) holds the current text
 
 Outputs:
 
@@ -157,7 +157,7 @@ Defines:
 
 ## Fabric CSR Map v1
 
-Status: Planned
+Status: Deferred. [Register Map v1](../specifications/register-map-v1.md) and [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md) hold the current registers
 
 Outputs:
 

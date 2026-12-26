@@ -8,6 +8,8 @@ Catalyst-File-ID: urn:uuid:1913f61f-9ad6-4381-a514-682b24fb6d33
 
 ## Status
 
+Superseded by [ATX-SPEC-003 Capability Model](ATX-SPEC-003-Capability-Model.md), which now holds the capability classes, and by [Capability Record Format v1](../specifications/capability-record-format-v1.md), which the code implements. The 72-byte record below is not compatible with it. This document is kept as a record of the first design. The status it had before:
+
 Adopted security architecture specification.
 
 This document defines the capability system used to control access to memory, DMA, mailboxes, devices, FPGA services, future 32-bit / 64-bit CPU cards, memory services, storage services, and accelerators.
