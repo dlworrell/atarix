@@ -245,6 +245,8 @@ struct discovery_record_header {
 
 Unknown record types shall be skipped using `length`.
 
+A record of a known type shall be at least as long as its layout in this document. A longer record is valid, and a reader ignores the fields it does not know. A Provider Record's name shall fit inside the record.
+
 ## Record Type Registry
 
 ```text
@@ -470,6 +472,8 @@ Version = 0x0001
 Length  = 8
 ```
 
+END shall be the last record. An image whose Total Length extends past END is invalid.
+
 ## Forbidden Contents
 
 Discovery records shall not expose:
@@ -520,6 +524,8 @@ Skip unknown record types where possible
 Continue enumeration where practical
 Avoid trusting discovery data until identity validation succeeds
 ```
+
+An image that fails validation or parsing contributes no entries to the discovery database.
 
 ## Future Extensions
 

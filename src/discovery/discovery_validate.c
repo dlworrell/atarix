@@ -47,6 +47,36 @@ static int atarix_discovery_crc_valid(const atarix_discovery_header_v1_t *header
                                     header->total_length) == header->image_crc32;
 }
 
+/*
+ * A record of a known type must hold every field its v1 layout defines. It may
+ * be longer, because a later minor version may add fields. Unknown types are
+ * skipped by length, so only the common header is required of them.
+ */
+static int record_length_valid(const atarix_discovery_record_header_v1_t *record) {
+    const atarix_discovery_provider_record_fixed_v1_t *provider;
+
+    switch (record->type) {
+    case ATARIX_DISCOVERY_RECORD_RESOURCE:
+        return record->length >= sizeof(atarix_discovery_resource_record_v1_t);
+    case ATARIX_DISCOVERY_RECORD_SERVICE:
+        return record->length >= sizeof(atarix_discovery_service_record_v1_t);
+    case ATARIX_DISCOVERY_RECORD_DEPENDENCY:
+        return record->length >= sizeof(atarix_discovery_dependency_record_v1_t);
+    case ATARIX_DISCOVERY_RECORD_INSTRUMENTATION:
+        return record->length >= sizeof(atarix_discovery_instrumentation_record_v1_t);
+    case ATARIX_DISCOVERY_RECORD_PROVIDER:
+        if (record->length < sizeof(*provider)) {
+            return 0;
+        }
+        provider = (const atarix_discovery_provider_record_fixed_v1_t *)record;
+        return provider->name_length <= record->length - sizeof(*provider);
+    case ATARIX_DISCOVERY_RECORD_END:
+        return record->length == ATARIX_DISCOVERY_RECORD_HEADER_SIZE_V1;
+    default:
+        return 1;
+    }
+}
+
 int atarix_discovery_validate(const void *image, size_t image_size) {
     const atarix_discovery_header_v1_t *header;
     const atarix_discovery_record_header_v1_t *record;
@@ -108,9 +138,17 @@ int atarix_discovery_validate(const void *image, size_t image_size) {
             return ATARIX_DISCOVERY_ERROR_TRUNCATED_RECORD;
         }
 
+        if (!record_length_valid(record)) {
+            return ATARIX_DISCOVERY_ERROR_BAD_LENGTH;
+        }
+
         ++records_seen;
 
         if (record->type == ATARIX_DISCOVERY_RECORD_END) {
+            /* Nothing may follow END inside the declared length. */
+            if (offset + record->length != header->total_length) {
+                return ATARIX_DISCOVERY_ERROR_BAD_LENGTH;
+            }
             saw_end = 1;
             break;
         }

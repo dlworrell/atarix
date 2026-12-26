@@ -82,22 +82,13 @@ static int add_instrumentation(
     return ATARIX_DISCOVERY_OK;
 }
 
-int atarix_discovery_parse(
+static int parse_records(
     const void *image,
     size_t image_size,
     atarix_discovery_database_t *db) {
     const atarix_discovery_header_v1_t *header;
     const atarix_discovery_record_header_v1_t *record;
     int result;
-
-    if (!db) {
-        return ATARIX_DISCOVERY_ERROR_NULL;
-    }
-
-    result = atarix_discovery_validate(image, image_size);
-    if (result != ATARIX_DISCOVERY_OK) {
-        return result;
-    }
 
     header = (const atarix_discovery_header_v1_t *)image;
     record = atarix_discovery_first_record(header, image_size);
@@ -133,4 +124,40 @@ int atarix_discovery_parse(
     }
 
     return ATARIX_DISCOVERY_ERROR_MISSING_END;
+}
+
+int atarix_discovery_parse(
+    const void *image,
+    size_t image_size,
+    atarix_discovery_database_t *db) {
+    size_t resource_count;
+    size_t service_count;
+    size_t dependency_count;
+    size_t instrumentation_count;
+    int result;
+
+    if (!db) {
+        return ATARIX_DISCOVERY_ERROR_NULL;
+    }
+
+    result = atarix_discovery_validate(image, image_size);
+    if (result != ATARIX_DISCOVERY_OK) {
+        return result;
+    }
+
+    resource_count = db->resource_count;
+    service_count = db->service_count;
+    dependency_count = db->dependency_count;
+    instrumentation_count = db->instrumentation_count;
+
+    result = parse_records(image, image_size, db);
+    if (result != ATARIX_DISCOVERY_OK) {
+        /* A rejected image contributes nothing, not even its first records. */
+        db->resource_count = resource_count;
+        db->service_count = service_count;
+        db->dependency_count = dependency_count;
+        db->instrumentation_count = instrumentation_count;
+    }
+
+    return result;
 }
