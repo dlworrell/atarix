@@ -422,64 +422,9 @@ Test coverage currently includes:
 - Simulation node, ping-pong, version, invalid-message, and fabric tests
 - Ring self-access, upward denial, downward allowance, quarantine denial, and supervisor override tests
 
-## Architecture Specifications
+## Documentation
 
-Numbered architecture specifications:
-
-- [ATX-SPEC-001 Security Model](docs/architecture/ATX-SPEC-001-Security-Model.md)
-- [ATX-SPEC-002 Authority Model](docs/architecture/ATX-SPEC-002-Authority-Model.md)
-- [ATX-SPEC-003 Capability Model](docs/architecture/ATX-SPEC-003-Capability-Model.md)
-- [ATX-SPEC-004 Lifecycle Model](docs/architecture/ATX-SPEC-004-Lifecycle-Model.md)
-- [ATX-SPEC-005 Mailbox Model](docs/architecture/ATX-SPEC-005-Mailbox-Model.md)
-- [ATX-SPEC-006 Object Model](docs/architecture/ATX-SPEC-006-Object-Model.md)
-- [ATX-SPEC-007 Namespace Model](docs/architecture/ATX-SPEC-007-Namespace-Model.md)
-- [ATX-SPEC-008 Directory Service Model](docs/architecture/ATX-SPEC-008-Directory-Service-Model.md)
-- [ATX-SPEC-009 Resource Model](docs/architecture/ATX-SPEC-009-Resource-Model.md)
-- [ATX-SPEC-010 Audit Model](docs/architecture/ATX-SPEC-010-Audit-Model.md)
-- [ATX-SPEC-011 Error Model](docs/architecture/ATX-SPEC-011-Error-Model.md)
-
-Architecture foundation drafts:
-
-- [Architectural Pillars](docs/architecture/pillars.md)
-- [Design Principles](docs/architecture/design-principles.md)
-- [Object Model](docs/architecture/object-model.md)
-- [Namespace Model](docs/architecture/namespace-model.md)
-- [Directory Service Architecture](docs/architecture/directory-service.md)
-- [Architecture Review Checklist](docs/architecture/architecture-review-checklist.md)
-- [Architecture Backlog](docs/architecture/architecture-backlog.md)
-
-Doctrine and review process:
-
-- [Security Doctrine](docs/doctrine/ARC-SEC.md)
-- [Architecture Review Doctrine](docs/doctrine/ARC-REVIEW.md)
-- [Architecture Review Template](docs/reviews/architecture-review-template.md)
-- [Architecture Review 001](docs/reviews/architecture-review-001.md)
-
-## Documentation Index
-
-### System Overview
-
-- [System Specification v1](docs/system-spec-v1.md)
-- [Architecture Design Document](docs/design.md)
-- [Hardware Architecture](docs/hardware.md)
-- [Software Architecture](docs/software.md)
-- [Project Roadmap](docs/roadmap.md)
-- [Development Philosophy](docs/development-philosophy.md)
-- [Architecture Decision Records](docs/adr/README.md)
-- [GitHub Project Organization](docs/github-project-organization-v1.md)
-- [Capability Sprint 1 Review](docs/reviews/capability-sprint-1-review.md)
-- [Architecture Review 001](docs/reviews/architecture-review-001.md)
-
-### Hardware Architecture
-
-- [Rev A Hardware Baseline](docs/rev-a-hardware-baseline.md)
-- [CPU Card Architecture v1](docs/cpu-card-architecture-v1.md)
-- [Supervisor Card Architecture v1](docs/supervisor-card-v1.md)
-- [Fabric Northbridge Architecture v1](docs/fabric-controller-architecture-v1.md)
-- [Boot Firmware and BIOS Architecture v1](docs/boot-firmware-architecture-v1.md)
-- [NuBus and UPA Architectural Influences](docs/nubus-upa-influences-v1.md)
-- [Fabric Service Model v1](docs/fabric-service-model-v1.md)
-- [ATX-SPEC-022 CPU Card Platform Contract (Rev A emulation profile)](docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md)
+Start at the [documentation index](docs/README.md). It says what exists, what is planned, what to read first, and where a new document belongs, and it lists every document by subject.
 
 ## Project Governance
 
@@ -554,12 +499,6 @@ Architecture Phase 2: Core System Semantics
 Upcoming architecture work:
 
 - ATX-SPEC-012 Versioning Model
-- ATX-SPEC-013 Policy Model
-- ATX-SPEC-014 Bootstrap Security Model
-- ATX-SPEC-016 Supervisor Management Fabric
 - ATX-SPEC-017 Storage and Persistence Model
-- ATX-SPEC-018 Recovery and Reconciliation Model
-- ATX-SPEC-019 Service Model
-- ATX-SPEC-015 POSIX Compatibility Model
 
 See [Architecture Backlog](docs/architecture/architecture-backlog.md) for planned specifications and cross-cutting follow-up work.

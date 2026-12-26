@@ -31,6 +31,10 @@ Atarix uses these document classes:
 - ATX-ENG: Engineering process, gate, tooling, and release documentation.
 - Archive: Historical frozen documents retained for traceability.
 
+## Location
+
+The [documentation index](../README.md#where-a-new-document-belongs) says which directory a document belongs in. Every document is listed in that index or in the [ADR index](../adr/README.md).
+
 ## Lifecycle States
 
 Documents may use these lifecycle states:
