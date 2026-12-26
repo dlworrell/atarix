@@ -195,11 +195,13 @@ Bits 6-31 reserved
 
 ### Header CRC32
 
-Header CRC32 covers bytes 0x00 through 0x1F of the Discovery Header with the Header CRC32 field treated as zero during calculation.
+Header CRC32 covers bytes 0x00 through 0x1F of the Discovery Header with both the Header CRC32 and Image CRC32 fields treated as zero during calculation.
+
+The Image CRC32 covers the finished Header CRC32, so it cannot also be an input to it. A generator computes the Header CRC32 first and the Image CRC32 last.
 
 ### Image CRC32
 
-Image CRC32 covers the entire Discovery ROM image with the Image CRC32 field treated as zero during calculation.
+Image CRC32 covers the entire Discovery ROM image, which is every byte up to Total Length, with the Image CRC32 field treated as zero during calculation. A reader checks it for an image of any size.
 
 CRC algorithm:
 
@@ -242,6 +244,8 @@ struct discovery_record_header {
 ```
 
 Unknown record types shall be skipped using `length`.
+
+A record of a known type shall be at least as long as its layout in this document. A longer record is valid, and a reader ignores the fields it does not know. A Provider Record's name shall fit inside the record.
 
 ## Record Type Registry
 
@@ -468,6 +472,8 @@ Version = 0x0001
 Length  = 8
 ```
 
+END shall be the last record. An image whose Total Length extends past END is invalid.
+
 ## Forbidden Contents
 
 Discovery records shall not expose:
@@ -518,6 +524,8 @@ Skip unknown record types where possible
 Continue enumeration where practical
 Avoid trusting discovery data until identity validation succeeds
 ```
+
+An image that fails validation or parsing contributes no entries to the discovery database.
 
 ## Future Extensions
 

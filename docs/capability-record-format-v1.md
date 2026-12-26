@@ -182,6 +182,12 @@ Delegation Mask describes which lower rings, if any, may receive delegated acces
 
 A zero mask means no delegation.
 
+A delegated capability shall not exceed the one it came from:
+
+- It keeps every limit flag of its parent (bits 4 to 9), and adds no right.
+- If the parent is time limited, it ends no later than the parent.
+- Its Trust Requirement is at least the parent's.
+
 ## Expiration / Lifetime
 
 Expiration may represent:
@@ -192,6 +198,8 @@ Expiration may represent:
 - provisioning epoch
 
 Exact interpretation is policy-defined.
+
+When the Time limited flag is set, the capability is valid up to and including the recorded time, and a value of zero is treated as already expired.
 
 ## Issuer Handle
 
@@ -218,7 +226,11 @@ Initial values:
 
 A capability requiring TRUSTED shall not be accepted from a merely IDENTIFIED entity.
 
+Both the issuer and the owner shall meet the Trust Requirement. Neither one's trust stands in for the other's.
+
 A REVOKED entity shall not grant usable capabilities.
+
+Reserved, revoked and undefined values are never a usable trust state. A record that names one as its Trust Requirement is invalid.
 
 ## Security Rules
 

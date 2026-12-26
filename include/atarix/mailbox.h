@@ -34,7 +34,8 @@ typedef enum atarix_mailbox_status {
     ATARIX_MAILBOX_STATUS_CAPABILITY_DENIED = 11,
     ATARIX_MAILBOX_STATUS_QUARANTINED = 12,
     ATARIX_MAILBOX_STATUS_BUSY = 13,
-    ATARIX_MAILBOX_STATUS_TIMEOUT = 14
+    ATARIX_MAILBOX_STATUS_TIMEOUT = 14,
+    ATARIX_MAILBOX_STATUS_GENERATION_MISMATCH = 15
 } atarix_mailbox_status_t;
 
 typedef enum atarix_mailbox_message_type {
