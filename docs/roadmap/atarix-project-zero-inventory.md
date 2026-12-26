@@ -14,7 +14,49 @@ Project Zero is the cleanup, organization, and normalization phase for the Atari
 
 Project Zero is not an implementation phase. Its purpose is to make the repository coherent enough for sustained engineering development.
 
-## Inventory Outputs
+## Document Inventory
+
+The document inventory is [`project-zero-document-inventory.csv`](project-zero-document-inventory.csv). It has one row for each document and is frozen: it records the repository on 2026-12-26, before any document moved, and is the baseline for the structure in `docs/README.md`. Later documents are not added to it. The document index and its check keep the current state.
+
+### Scope
+
+In scope:
+
+- every tracked Markdown, text, reStructuredText, AsciiDoc, HTML and PDF file, wherever it is;
+- README files beside code, which stay beside that code;
+- license text and captured text evidence.
+
+Out of scope:
+
+- comments in source code;
+- generated listings and reports: `project-zero/inventory/current/` and the document authority census;
+- machine-read data such as JSON, YAML and CSV;
+- documents in other repositories.
+
+On the baseline date the repository had no PDF, HTML, AsciiDoc or reStructuredText documents and no image or diagram files.
+
+### Fields
+
+| Field | Meaning |
+|---|---|
+| `path` | Path on the baseline date |
+| `filename` | File name |
+| `title` | First heading |
+| `purpose` | What the document is for, from its own text where it says so |
+| `category` | `architecture`, `specification`, `research`, `reference`, `ADR`, `process` or `unknown` |
+| `status` | The status the document gives itself, or `not stated` |
+| `flag` | `none`, or why it needs attention: `duplicate`, `overlap`, `conflict`, `superseded`, `superseded in part`, `stale`, `orphan`, `duplicate number`, `placeholder number` |
+| `next_action` | `keep`, `move later`, `merge later`, `retire later` or `needs human review` |
+| `destination` | Recommended path. It is the same as `path` when the document stays |
+| `notes` | What was found |
+
+A document can need both a move and another action. `destination` gives the move and `next_action` gives what remains after it.
+
+### Review
+
+Every in-scope document has a row, a category and a destination. One document, `docs/test-write.md`, has no project content and goes to `docs/needs-review/` instead of a guessed place. Documents that disagree with each other are marked, not resolved: resolving them is listed in `docs/roadmap/documentation-gaps.md`.
+
+## Generated Listings
 
 The Project Zero inventory workflow generates a tracked inventory under:
 
