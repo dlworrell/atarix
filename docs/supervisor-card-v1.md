@@ -89,7 +89,7 @@ NTP may correct the RTC at boot, but NTP does not replace the RTC.
 See:
 
 ```text
-docs/netboot-ntp-v1.md
+docs/specifications/netboot-ntp-v1.md
 ```
 
 ### Fault Log Storage
@@ -367,7 +367,7 @@ Management Activity
 See:
 
 ```text
-docs/diagnostic-access-v1.md
+docs/specifications/diagnostic-access-v1.md
 ```
 
 ## Security and Authority

@@ -144,8 +144,8 @@ Near-duplicates remain as drafts beside their successors, without supersession m
 ```text
 docs/core-doctrines.md            ~ ADR-00Z (same text, different status)
 docs/capability-model.md          ~ ATX-SPEC-003
-docs/data-model-and-endianness.md ~ data-model-and-endianness-v1.md
-docs/discovery-rom-format.md      ~ discovery-rom-format-v1.md
+docs/specifications/data-model-and-endianness.md ~ data-model-and-endianness-v1.md
+docs/specifications/discovery-rom-format.md      ~ discovery-rom-format-v1.md
 ```
 
 Recommendation: renumber the second ADR-0001, number ADR-00X/Y/Z, give the ATX-SPEC-020 notes a sub-identifier (for example ATX-SPEC-020-N1), and mark the older drafts superseded with a pointer, per the ATX-100 migration model (reduce or archive, do not delete).

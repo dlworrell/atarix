@@ -216,7 +216,7 @@ No device should receive unrestricted DMA access to system memory.
 See:
 
 ```text
-docs/dma-engine-v1.md
+docs/specifications/dma-engine-v1.md
 ```
 
 ## Device Trust Model
@@ -237,7 +237,7 @@ Device discovery should describe:
 See:
 
 ```text
-docs/discovery-rom-format.md
+docs/specifications/discovery-rom-format.md
 ```
 
 ## Fabric Security

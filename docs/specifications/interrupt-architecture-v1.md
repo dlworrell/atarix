@@ -76,14 +76,14 @@ Class 10 Debug / Monitor
 9 Debug Request
 ```
 
-These source numbers extend the initial interrupt list in `docs/register-map-v1.md` and should be treated as the preferred v1 source list.
+These source numbers extend the initial interrupt list in `docs/specifications/register-map-v1.md` and should be treated as the preferred v1 source list.
 
 ## Interrupt Controller Register Block
 
 See:
 
 ```text
-docs/register-map-v1.md
+docs/specifications/register-map-v1.md
 ```
 
 Base:
@@ -219,7 +219,7 @@ Mailbox handlers should read mailbox status before reading payload data.
 See:
 
 ```text
-docs/mailbox-protocol-v1.md
+docs/specifications/mailbox-protocol-v1.md
 ```
 
 ## DMA Interrupts
@@ -234,7 +234,7 @@ DMA interrupts indicate:
 See:
 
 ```text
-docs/dma-engine-v1.md
+docs/specifications/dma-engine-v1.md
 ```
 
 ## Timer Interrupts

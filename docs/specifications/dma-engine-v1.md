@@ -25,7 +25,7 @@ DMA operations require authorization.
 DMA descriptors follow:
 
 ```text
-docs/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness.md
 ```
 
 All multi-byte fields are little-endian.
@@ -250,7 +250,7 @@ Interrupt or mailbox completion is generated if requested.
 See:
 
 ```text
-docs/register-map-v1.md
+docs/specifications/register-map-v1.md
 ```
 
 DMA block base:
@@ -278,7 +278,7 @@ Minimal native-register interface:
 
 Future revisions may use descriptor queues instead of direct registers.
 
-Register blocks exposing 32-bit or 64-bit fields must define snapshot and commit semantics in `docs/register-map-v1.md`.
+Register blocks exposing 32-bit or 64-bit fields must define snapshot and commit semantics in `docs/specifications/register-map-v1.md`.
 
 ## Status Codes
 

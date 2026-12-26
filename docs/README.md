@@ -40,8 +40,8 @@ Read these in order:
 
 Then continue by subject:
 
-- **Firmware:** [boot sequence](boot-sequence-v1.md), [Boot Information Block](boot-information-block-v1.md) and the [monitor](../src/firmware/monitor/README.md).
-- **Library code:** [Discovery ROM format](discovery-rom-format-v1.md), [capability records](capability-record-format-v1.md) and the [mailbox protocol](mailbox-protocol-v1.md).
+- **Firmware:** [boot sequence](boot-sequence-v1.md), [Boot Information Block](specifications/boot-information-block-v1.md) and the [monitor](../src/firmware/monitor/README.md).
+- **Library code:** [Discovery ROM format](specifications/discovery-rom-format-v1.md), [capability records](specifications/capability-record-format-v1.md) and the [mailbox protocol](specifications/mailbox-protocol-v1.md).
 - **FPGA:** [ATX-SPEC-020](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md) and the [RTL checks](verification/ATX-SPEC-020-rtl-ci.md).
 - **Hardware:** [Rev A baseline](rev-a-hardware-baseline.md) and [CPU card architecture](cpu-card-architecture-v1.md).
 - **Contributing:** [development principles](engineering/ATARIX-DEV-001-development-principles.md), [engineering gate](engineering/Engineering-Gate.md) and [testing strategy](testing-strategy.md).
@@ -126,32 +126,32 @@ A README that explains one code directory stays beside that code. Do not put doc
 
 `docs/specifications/`: Exact formats, registers, identifiers and protocols that code or hardware must match.
 
-- [Atarix ABI v1](abi-v1.md)
-- [BIOS API v1](bios-api-v1.md)
-- [Atarix Boot Information Block v1](boot-information-block-v1.md)
-- [Capability Record Format v1](capability-record-format-v1.md)
-- [Card Health Model v1](card-health-model-v1.md)
-- [Atarix Card Identity EEPROM](card-identity-eeprom.md) (record layout superseded by Identity EEPROM v1)
-- [CPU Observability Contract v1](cpu-observability-contract-v1.md)
-- [Data Model and Endianness v1](data-model-and-endianness-v1.md)
-- [Atarix Data Model and Endianness](data-model-and-endianness.md)
-- [Atarix Diagnostic Access v1](diagnostic-access-v1.md)
-- [Discovery ROM Format v1](discovery-rom-format-v1.md)
-- [Atarix Discovery ROM Format](discovery-rom-format.md) (superseded by Discovery ROM Format v1)
-- [Atarix DMA Engine v1](dma-engine-v1.md)
-- [Identity EEPROM v1](identity-eeprom-v1.md)
-- [Atarix Interrupt Architecture v1](interrupt-architecture-v1.md)
-- [Atarix Mailbox Protocol v1](mailbox-protocol-v1.md)
-- [Atarix Memory Map](memory-map.md)
-- [Atarix Netboot and NTP Boot Services v1](netboot-ntp-v1.md)
-- [Operation ID Registry v1](operation-id-registry-v1.md)
-- [Atarix Register Map v1](register-map-v1.md)
-- [Resource Type Registry v1](resource-type-registry-v1.md)
-- [Service Directory Format v1](service-directory-format-v1.md)
-- [Service ID Registry v1](service-id-registry-v1.md)
-- [Supervisor Observability Contract v1](supervisor-observability-contract-v1.md)
-- [Atarix System Specification v1](system-spec-v1.md)
-- [Trust Model v1](trust-model-v1.md)
+- [Atarix ABI v1](specifications/abi-v1.md)
+- [BIOS API v1](specifications/bios-api-v1.md)
+- [Atarix Boot Information Block v1](specifications/boot-information-block-v1.md)
+- [Capability Record Format v1](specifications/capability-record-format-v1.md)
+- [Card Health Model v1](specifications/card-health-model-v1.md)
+- [Atarix Card Identity EEPROM](specifications/card-identity-eeprom.md) (record layout superseded by Identity EEPROM v1)
+- [CPU Observability Contract v1](specifications/cpu-observability-contract-v1.md)
+- [Data Model and Endianness v1](specifications/data-model-and-endianness-v1.md)
+- [Atarix Data Model and Endianness](specifications/data-model-and-endianness.md)
+- [Atarix Diagnostic Access v1](specifications/diagnostic-access-v1.md)
+- [Discovery ROM Format v1](specifications/discovery-rom-format-v1.md)
+- [Atarix Discovery ROM Format](specifications/discovery-rom-format.md) (superseded by Discovery ROM Format v1)
+- [Atarix DMA Engine v1](specifications/dma-engine-v1.md)
+- [Identity EEPROM v1](specifications/identity-eeprom-v1.md)
+- [Atarix Interrupt Architecture v1](specifications/interrupt-architecture-v1.md)
+- [Atarix Mailbox Protocol v1](specifications/mailbox-protocol-v1.md)
+- [Atarix Memory Map](specifications/memory-map.md)
+- [Atarix Netboot and NTP Boot Services v1](specifications/netboot-ntp-v1.md)
+- [Operation ID Registry v1](specifications/operation-id-registry-v1.md)
+- [Atarix Register Map v1](specifications/register-map-v1.md)
+- [Resource Type Registry v1](specifications/resource-type-registry-v1.md)
+- [Service Directory Format v1](specifications/service-directory-format-v1.md)
+- [Service ID Registry v1](specifications/service-id-registry-v1.md)
+- [Supervisor Observability Contract v1](specifications/supervisor-observability-contract-v1.md)
+- [Atarix System Specification v1](specifications/system-spec-v1.md)
+- [Trust Model v1](specifications/trust-model-v1.md)
 
 ### Hardware
 

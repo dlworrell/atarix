@@ -75,7 +75,7 @@ Rationale:
 
 ## Endianness and Data Model
 
-All numeric fields are little-endian and follow `docs/data-model-and-endianness-v1.md`.
+All numeric fields are little-endian and follow `docs/specifications/data-model-and-endianness-v1.md`.
 
 Unqualified addresses are forbidden in this specification.
 

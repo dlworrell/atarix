@@ -222,7 +222,7 @@ The normal operating system should not freely rewrite identity EEPROM contents.
 All multi-byte fields are little-endian and follow:
 
 ```text
-docs/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness.md
 ```
 
 Recommended fixed header:

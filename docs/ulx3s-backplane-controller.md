@@ -100,9 +100,9 @@ docs/fpga-fabric.md
 docs/bus-architecture.md
 docs/backplane-spec.md
 docs/clock-reset-spec.md
-docs/interrupt-architecture-v1.md
-docs/mailbox-protocol-v1.md
-docs/dma-engine-v1.md
+docs/specifications/interrupt-architecture-v1.md
+docs/specifications/mailbox-protocol-v1.md
+docs/specifications/dma-engine-v1.md
 ```
 
 ## Design Rule

@@ -12,7 +12,7 @@ related:
   - ATX-SPEC-022
 builds_on:
   - docs/cpu-card-architecture-v1.md
-  - docs/interrupt-architecture-v1.md
+  - docs/specifications/interrupt-architecture-v1.md
   - docs/cpu-local-dma-memory-v1.md
   - docs/bus-architecture.md
   - docs/backplane-spec.md

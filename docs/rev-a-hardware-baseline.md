@@ -122,7 +122,7 @@ These objects should function independently from the card's main processing logi
 See:
 
 ```text
-docs/card-identity-eeprom.md
+docs/specifications/card-identity-eeprom.md
 ```
 
 ## CPU-Card Memory Target
@@ -181,7 +181,7 @@ Networking may move to a service card in later revisions, but Rev A must define 
 See:
 
 ```text
-docs/netboot-ntp-v1.md
+docs/specifications/netboot-ntp-v1.md
 ```
 
 ## Flash Device
@@ -248,9 +248,9 @@ docs/ulx3s-backplane-controller.md
 docs/supervisor-card-v1.md
 docs/cpu-card-architecture-v1.md
 docs/clock-reset-spec.md
-docs/netboot-ntp-v1.md
-docs/diagnostic-access-v1.md
-docs/card-identity-eeprom.md
+docs/specifications/netboot-ntp-v1.md
+docs/specifications/diagnostic-access-v1.md
+docs/specifications/card-identity-eeprom.md
 ```
 
 ## Open Questions

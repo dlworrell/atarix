@@ -47,7 +47,7 @@ Relevant ideas:
 ATARIX discovery is defined separately in:
 
 ```text
-docs/discovery-rom-format.md
+docs/specifications/discovery-rom-format.md
 ```
 
 ## Hybrid ATARIX Approach
@@ -283,7 +283,7 @@ See:
 
 ```text
 docs/capability-model.md
-docs/dma-engine-v1.md
+docs/specifications/dma-engine-v1.md
 ```
 
 ## Development Phasing

@@ -297,10 +297,10 @@ Deny-by-default behavior
 ## Related Documents
 
 ```text
-docs/trust-model-v1.md
-docs/capability-record-format-v1.md
-docs/operation-id-registry-v1.md
-docs/service-directory-format-v1.md
+docs/specifications/trust-model-v1.md
+docs/specifications/capability-record-format-v1.md
+docs/specifications/operation-id-registry-v1.md
+docs/specifications/service-directory-format-v1.md
 include/atarix/rings.h
 include/atarix/capability.h
 ```
