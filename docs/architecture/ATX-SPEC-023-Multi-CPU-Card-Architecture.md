@@ -11,13 +11,13 @@ related:
   - ATX-SPEC-021
   - ATX-SPEC-022
 builds_on:
-  - docs/cpu-card-architecture-v1.md
-  - docs/interrupt-architecture-v1.md
-  - docs/cpu-local-dma-memory-v1.md
-  - docs/bus-architecture.md
-  - docs/backplane-spec.md
-  - docs/clock-reset-spec.md
-  - docs/nubus-upa-influences-v1.md
+  - docs/hardware/cpu-card-architecture-v1.md
+  - docs/specifications/interrupt-architecture-v1.md
+  - docs/hardware/cpu-local-dma-memory-v1.md
+  - docs/hardware/bus-architecture.md
+  - docs/hardware/backplane-spec.md
+  - docs/hardware/clock-reset-spec.md
+  - docs/references/nubus-upa-influences-v1.md
 decided_by:
   - docs/adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md
 ---
@@ -37,7 +37,7 @@ Values use the tags defined in [ATX-SPEC-022](ATX-SPEC-022-CPU-Card-Platform-Con
 
 ## Purpose
 
-This spec defines how several W65C816 CPU cards share one Atarix machine: memory, caching, identity, interprocessor interrupts, interrupt routing, locks, bus mechanisms and start-up. It targets Rev D in [bus-architecture](../bus-architecture.md) ("multi-CPU and mediated resource experiments").
+This spec defines how several W65C816 CPU cards share one Atarix machine: memory, caching, identity, interprocessor interrupts, interrupt routing, locks, bus mechanisms and start-up. It targets Rev D in [bus-architecture](../hardware/bus-architecture.md) ("multi-CPU and mediated resource experiments").
 
 ## Scope and doctrine
 
@@ -85,7 +85,7 @@ Reason: the W65C816 has no cache and uses the bus on nearly every cycle, so CPUs
 
 - **What it caches.** Only the card's own SDRAM, to hide row-miss latency. It may be built from ECP5 block RAM in the bridge. **[Proposed]**
 - **What it never caches.** The I/O aperture, the fabric and service windows (`$F00000-$F7FFFF`), the backplane BIOS aperture, and CPU-local DMA buffers. **[Proposed]**
-- **Coherency.** None across cards. DMA buffers use explicit flush and invalidate, as [cpu-local-dma-memory-v1](../cpu-local-dma-memory-v1.md) requires ("no implicit coherency"). **[Source]**
+- **Coherency.** None across cards. DMA buffers use explicit flush and invalidate, as [cpu-local-dma-memory-v1](../hardware/cpu-local-dma-memory-v1.md) requires ("no implicit coherency"). **[Source]**
 - **Optional.** A card may omit the cache. Software must not depend on it except for speed. **[Proposed]**
 
 ## CPU identity
@@ -150,7 +150,7 @@ No card ever holds the whole fabric across MLB. **[Proposed]**
 
 ## NuBus mechanisms
 
-Atarix stays electrically its own design ([nubus-upa-influences-v1](../nubus-upa-influences-v1.md)). The fabric implements these NuBus mechanisms as behaviour. **[Proposed]**
+Atarix stays electrically its own design ([nubus-upa-influences-v1](../references/nubus-upa-influences-v1.md)). The fabric implements these NuBus mechanisms as behaviour. **[Proposed]**
 
 | NuBus mechanism | Atarix use |
 | --- | --- |

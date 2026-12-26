@@ -92,6 +92,27 @@ static int compare_with_policy(void) {
     return failures;
 }
 
+/* A record for the fabric ring is for that ring alone. */
+static int fabric_ring_is_not_open_to_the_supervisor(void) {
+    atarix_capability_evaluation_t evaluation;
+    int failures = 0;
+
+    reset_case();
+    capability.minimum_ring = ATARIX_RING_WIRE_FABRIC;
+    capability.maximum_ring = ATARIX_RING_WIRE_FABRIC;
+    request.requester_ring = ATARIX_RING_SUPERVISOR;
+    failures += expect("supervisor on a fabric record", ATARIX_DECISION_DENY);
+    if (atarix_capability_evaluate(&capability, 1u, &request, &evaluation) != 0 ||
+        evaluation.reason_code != ATARIX_CAPABILITY_REASON_RING) {
+        puts("supervisor on a fabric record: the ring is not given as the reason");
+        failures++;
+    }
+
+    request.requester_ring = ATARIX_RING_FABRIC;
+    failures += expect("fabric on a fabric record", ATARIX_DECISION_ALLOW);
+    return failures;
+}
+
 int main(void) {
     static const int bad_rings[] = {-100, -3, ATARIX_RING_QUARANTINE, 5, 99};
     static const int bad_trust[] = {0, 5, 6, 7, 8, 99};
@@ -134,6 +155,7 @@ int main(void) {
     request.target_handle++;
     failures += expect("no matching record", ATARIX_DECISION_DENY);
 
+    failures += fabric_ring_is_not_open_to_the_supervisor();
     failures += compare_with_policy();
     return failures ? 1 : 0;
 }

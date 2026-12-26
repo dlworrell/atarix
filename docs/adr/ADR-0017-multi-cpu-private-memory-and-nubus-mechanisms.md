@@ -15,7 +15,7 @@ Provenance: drafted by Claude (Anthropic) at the owner's request, 2026-12-02. Ac
 
 ## Context
 
-The owner wants several W65C816 CPU cards in one Atarix machine (Rev D in [bus-architecture](../bus-architecture.md)). The owner's starting list, modelled on 1990s PC multiprocessing, is:
+The owner wants several W65C816 CPU cards in one Atarix machine (Rev D in [bus-architecture](../hardware/bus-architecture.md)). The owner's starting list, modelled on 1990s PC multiprocessing, is:
 
 - each card with its own SDRAM, as much as one CPU can address;
 - a cache on each card;
@@ -26,16 +26,16 @@ The owner wants several W65C816 CPU cards in one Atarix machine (Rev D in [bus-a
 
 Existing drafts already constrain the answer:
 
-- [cpu-card-architecture-v1](../cpu-card-architecture-v1.md) gives each card up to 16 MiB of local RAM and its own bank zero, and says "future multi-CPU systems must not require every CPU to share the same physical bank zero".
+- [cpu-card-architecture-v1](../hardware/cpu-card-architecture-v1.md) gives each card up to 16 MiB of local RAM and its own bank zero, and says "future multi-CPU systems must not require every CPU to share the same physical bank zero".
 - ADR-0003 keeps the raw W65C816 bus on the card.
-- [nubus-upa-influences-v1](../nubus-upa-influences-v1.md) says Atarix is "not electrically compatible" with NuBus, and took only discovery from it.
-- [interrupt-architecture-v1](../interrupt-architecture-v1.md) leaves "multi-CPU delivery policy" open, and rules that interrupts notify but do not transfer authority.
+- [nubus-upa-influences-v1](../references/nubus-upa-influences-v1.md) says Atarix is "not electrically compatible" with NuBus, and took only discovery from it.
+- [interrupt-architecture-v1](../specifications/interrupt-architecture-v1.md) leaves "multi-CPU delivery policy" open, and rules that interrupts notify but do not transfer authority.
 - [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md) proposes node ID `$0100` for the single EP-A CPU card.
 
 ## Decision
 
 1. **Private memory, no shared-memory SMP.** Each CPU card keeps its execution memory private. CPUs cooperate through mailboxes, fabric memory services and DMA, not through a shared memory bus. The machine is a multicomputer on a backplane. The operating system may still schedule symmetrically, with one kernel instance per CPU.
-2. **No hardware cache coherency across the backplane.** A card's cache serves only its own local memory. Fabric windows are uncached. DMA buffers are flushed and invalidated explicitly, as [cpu-local-dma-memory-v1](../cpu-local-dma-memory-v1.md) already requires.
+2. **No hardware cache coherency across the backplane.** A card's cache serves only its own local memory. Fabric windows are uncached. DMA buffers are flushed and invalidated explicitly, as [cpu-local-dma-memory-v1](../hardware/cpu-local-dma-memory-v1.md) already requires.
 3. **Borrow NuBus bus mechanisms as semantics, not electrically.** The ECP5 fabric implements these NuBus ideas: geographic slot IDs, fair arbitration by slot ID, a fixed address window per slot, interrupts sent as writes, resource locking for indivisible read-modify-write, and block transfers. The backplane stays electrically Atarix. Its DIN 41612 pinout must not match NuBus, so a NuBus card cannot be plugged in by mistake.
 4. **The APIC roles map onto fabric blocks.**
    - The Fabric Northbridge routing table takes the IOAPIC role: it maps each device source to a target node or broadcast. The card-local `$00D100` controller's Route Target register stays reserved, as in EP-A. See [ATX-SPEC-023 device interrupt routing](../architecture/ATX-SPEC-023-Multi-CPU-Card-Architecture.md#device-interrupt-routing).

@@ -11,13 +11,13 @@ related:
   - ATX-SPEC-016
   - ATX-SPEC-021
 consolidates:
-  - docs/memory-map.md
-  - docs/register-map-v1.md
-  - docs/interrupt-architecture-v1.md
-  - docs/boot-sequence-v1.md
-  - docs/boot-firmware-architecture-v1.md
-  - docs/cpu-card-architecture-v1.md
-  - docs/clock-reset-spec.md
+  - docs/specifications/memory-map.md
+  - docs/specifications/register-map-v1.md
+  - docs/specifications/interrupt-architecture-v1.md
+  - docs/architecture/boot-sequence-v1.md
+  - docs/architecture/boot-firmware-architecture-v1.md
+  - docs/hardware/cpu-card-architecture-v1.md
+  - docs/hardware/clock-reset-spec.md
 implements:
   - include/atarix/bib.h
   - include/atarix/discovery.h
@@ -61,7 +61,7 @@ This spec defines one profile, **EP-A** (emulation profile, Rev A). It covers on
 - **This is a CPU-card contract.** It describes the CPU card's local view, below the public architecture.
   - Capability, authority, mailbox semantics and service models stay with ATX-SPEC-001 to ATX-SPEC-021.
   - No address or register in this document grants authority.
-  - The interrupt design rule applies ([interrupt-architecture-v1](../interrupt-architecture-v1.md)): interrupts notify; they do not transfer ownership, grant authority or imply trust.
+  - The interrupt design rule applies ([interrupt-architecture-v1](../specifications/interrupt-architecture-v1.md)): interrupts notify; they do not transfer ownership, grant authority or imply trust.
 - **The OS must not depend on emulator-only behaviour.** Anything only an emulator provides is marked **[Emulator only]**, and the OS must not rely on it.
 - **Out of scope:** the backplane pinout, multiple CPUs, DMA descriptor operation, network hardware (W5500), RP2350 firmware internals and ECP5 RTL structure. EP-A reserves addresses for some of these but defines no behaviour.
 
@@ -220,7 +220,7 @@ Additions: **[Proposed]**
 | +07 | Staged image status |
 
 - **Fault Status bits.** 0 unassigned access, 1 mailbox frame rejected, 2 discovery read out of range. Writing 1 to a bit clears it. Any set bit raises interrupt source 8.
-- **DMA.** Control bit 2 cannot be set in EP-A. It reads as 0, because DMA stays disabled until the capability model authorises a transfer ([boot-sequence-v1](../boot-sequence-v1.md), phase 7).
+- **DMA.** Control bit 2 cannot be set in EP-A. It reads as 0, because DMA stays disabled until the capability model authorises a transfer ([boot-sequence-v1](boot-sequence-v1.md), phase 7).
 - **Staged image status (+07).** Bit 0 means a boot image is staged in RAM. The emulator sets it when an image is quickloaded (see [Boot and hand-off](#boot-and-hand-off)). On hardware, netboot staging sets it. **[Proposed]**
 
 ### Interrupt controller `$00D100`
