@@ -282,7 +282,7 @@ Because the backplane is not a raw shared CPU bus, ATARIX can enforce stronger r
 See:
 
 ```text
-docs/capability-model.md
+docs/architecture/capability-model.md
 docs/specifications/dma-engine-v1.md
 ```
 

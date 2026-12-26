@@ -14,8 +14,8 @@ consolidates:
   - docs/specifications/memory-map.md
   - docs/specifications/register-map-v1.md
   - docs/specifications/interrupt-architecture-v1.md
-  - docs/boot-sequence-v1.md
-  - docs/boot-firmware-architecture-v1.md
+  - docs/architecture/boot-sequence-v1.md
+  - docs/architecture/boot-firmware-architecture-v1.md
   - docs/hardware/cpu-card-architecture-v1.md
   - docs/hardware/clock-reset-spec.md
 implements:
@@ -220,7 +220,7 @@ Additions: **[Proposed]**
 | +07 | Staged image status |
 
 - **Fault Status bits.** 0 unassigned access, 1 mailbox frame rejected, 2 discovery read out of range. Writing 1 to a bit clears it. Any set bit raises interrupt source 8.
-- **DMA.** Control bit 2 cannot be set in EP-A. It reads as 0, because DMA stays disabled until the capability model authorises a transfer ([boot-sequence-v1](../boot-sequence-v1.md), phase 7).
+- **DMA.** Control bit 2 cannot be set in EP-A. It reads as 0, because DMA stays disabled until the capability model authorises a transfer ([boot-sequence-v1](boot-sequence-v1.md), phase 7).
 - **Staged image status (+07).** Bit 0 means a boot image is staged in RAM. The emulator sets it when an image is quickloaded (see [Boot and hand-off](#boot-and-hand-off)). On hardware, netboot staging sets it. **[Proposed]**
 
 ### Interrupt controller `$00D100`

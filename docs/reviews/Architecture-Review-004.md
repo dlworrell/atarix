@@ -142,8 +142,8 @@ ADR-00X/Y/Z     Accepted, but not numbered
 Near-duplicates remain as drafts beside their successors, without supersession metadata:
 
 ```text
-docs/core-doctrines.md            ~ ADR-00Z (same text, different status)
-docs/capability-model.md          ~ ATX-SPEC-003
+docs/architecture/core-doctrines.md            ~ ADR-00Z (same text, different status)
+docs/architecture/capability-model.md          ~ ATX-SPEC-003
 docs/specifications/data-model-and-endianness.md ~ data-model-and-endianness-v1.md
 docs/specifications/discovery-rom-format.md      ~ discovery-rom-format-v1.md
 ```

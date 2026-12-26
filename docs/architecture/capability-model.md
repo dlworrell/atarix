@@ -454,7 +454,7 @@ Ring 2 driver + expired DMA capability
 See:
 
 ```text
-docs/security.md
+docs/architecture/security.md
 ```
 
 ## Design Rule

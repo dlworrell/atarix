@@ -321,7 +321,7 @@ See:
 
 ```text
 docs/specifications/memory-map.md
-docs/address-space-architecture.md
+docs/architecture/address-space-architecture.md
 docs/backplane-bios-v1.md
 ```
 
@@ -503,7 +503,7 @@ See:
 
 ```text
 docs/specifications/dma-engine-v1.md
-docs/capability-model.md
+docs/architecture/capability-model.md
 ```
 
 ## Discovery Record

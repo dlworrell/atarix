@@ -141,7 +141,7 @@ See:
 
 ```text
 docs/hardware/supervisor-card-v1.md
-docs/management-anomaly-detection-v1.md
+docs/architecture/management-anomaly-detection-v1.md
 ```
 
 ## Capability Model
@@ -165,7 +165,7 @@ For example, two Ring 1 services may both be trusted services, but only the stor
 See:
 
 ```text
-docs/capability-model.md
+docs/architecture/capability-model.md
 ```
 
 ## Ring and Capability Interaction

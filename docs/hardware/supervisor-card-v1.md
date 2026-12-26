@@ -329,7 +329,7 @@ Boot monitored by heartbeat
 See:
 
 ```text
-docs/boot-sequence-v1.md
+docs/architecture/boot-sequence-v1.md
 docs/hardware/clock-reset-spec.md
 ```
 

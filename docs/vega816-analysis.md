@@ -103,7 +103,7 @@ See:
 
 ```text
 docs/specifications/dma-engine-v1.md
-docs/capability-model.md
+docs/architecture/capability-model.md
 ```
 
 ### Vector Pull Rewrite

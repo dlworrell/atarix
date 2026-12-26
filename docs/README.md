@@ -21,7 +21,7 @@ Atarix is a design for a modular workstation and its operating system. CPU cards
 | ROM monitor for the W65C816 | First milestone builds; it has not run on hardware or in RTL simulation yet | [Monitor](../src/firmware/monitor/README.md) |
 | Lookup accelerator RTL (ATX-SPEC-020) | Simulated, checked by a proof and built for the ECP5; not tested on a board | [RTL checks](verification/ATX-SPEC-020-rtl-ci.md) |
 | Boards and cards | Not built | [Bench validation plan](hardware/bench-validation-plan-v1.md) |
-| Kernel and operating system | Not started | [Operating system architecture](os-architecture.md) |
+| Kernel and operating system | Not started | [Operating system architecture](architecture/os-architecture.md) |
 
 ## What is planned
 
@@ -40,7 +40,7 @@ Read these in order:
 
 Then continue by subject:
 
-- **Firmware:** [boot sequence](boot-sequence-v1.md), [Boot Information Block](specifications/boot-information-block-v1.md) and the [monitor](../src/firmware/monitor/README.md).
+- **Firmware:** [boot sequence](architecture/boot-sequence-v1.md), [Boot Information Block](specifications/boot-information-block-v1.md) and the [monitor](../src/firmware/monitor/README.md).
 - **Library code:** [Discovery ROM format](specifications/discovery-rom-format-v1.md), [capability records](specifications/capability-record-format-v1.md) and the [mailbox protocol](specifications/mailbox-protocol-v1.md).
 - **FPGA:** [ATX-SPEC-020](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md) and the [RTL checks](verification/ATX-SPEC-020-rtl-ci.md).
 - **Hardware:** [Rev A baseline](hardware/rev-a-hardware-baseline.md) and [CPU card architecture](hardware/cpu-card-architecture-v1.md).
@@ -99,28 +99,28 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [ATX-SPEC-090: Atarix Engineering Management System](architecture/ATX-SPEC-090-Atarix-Engineering-Management-System.md)
 - [ATX-SPEC-091: Requirements and Traceability Model](architecture/ATX-SPEC-091-Requirements-and-Traceability-Model.md)
 - [ATX-SPEC-092: Engineering Release and Configuration Management](architecture/ATX-SPEC-092-Engineering-Release-and-Configuration-Management.md)
-- [Atarix Address Space Architecture](address-space-architecture.md)
+- [Atarix Address Space Architecture](architecture/address-space-architecture.md)
 - [Atarix Architecture Review Checklist](architecture/architecture-review-checklist.md)
-- [Boot Firmware and BIOS Architecture v1](boot-firmware-architecture-v1.md)
-- [Atarix Boot Sequence v1](boot-sequence-v1.md)
-- [Atarix Capability Model](capability-model.md)
-- [Atarix Core Doctrines](core-doctrines.md)
+- [Boot Firmware and BIOS Architecture v1](architecture/boot-firmware-architecture-v1.md)
+- [Atarix Boot Sequence v1](architecture/boot-sequence-v1.md)
+- [Atarix Capability Model](architecture/capability-model.md)
+- [Atarix Core Doctrines](architecture/core-doctrines.md)
 - [Atarix Design Principles](architecture/design-principles.md)
-- [Atarix Architecture Design Document](design.md)
+- [Atarix Architecture Design Document](architecture/design.md)
 - [Atarix Directory Service Architecture](architecture/directory-service.md)
-- [Discovery ROM and Slot Architecture v1](discovery-rom-and-slot-architecture-v1.md)
-- [Fabric Service Model v1](fabric-service-model-v1.md)
-- [FPGA Instrumentation and Testbench Services v1](fpga-instrumentation-testbench-services-v1.md)
-- [Atarix Management Anomaly Detection v1](management-anomaly-detection-v1.md)
+- [Discovery ROM and Slot Architecture v1](architecture/discovery-rom-and-slot-architecture-v1.md)
+- [Fabric Service Model v1](architecture/fabric-service-model-v1.md)
+- [FPGA Instrumentation and Testbench Services v1](architecture/fpga-instrumentation-testbench-services-v1.md)
+- [Atarix Management Anomaly Detection v1](architecture/management-anomaly-detection-v1.md)
 - [Atarix Namespace Model](architecture/namespace-model.md)
 - [Atarix Object Model](architecture/object-model.md)
-- [Atarix Operating System Architecture](os-architecture.md)
+- [Atarix Operating System Architecture](architecture/os-architecture.md)
 - [Atarix Architectural Pillars](architecture/pillars.md)
-- [Atarix Routing and Message Transport Design Notes](routing-design-notes.md)
-- [Atarix Security Architecture](security.md)
-- [Atarix Service Model](service-model.md)
-- [Atarix Software Architecture](software.md)
-- [Atarix Timing and Observability Architecture v1](timing-observability-v1.md)
+- [Atarix Routing and Message Transport Design Notes](architecture/routing-design-notes.md)
+- [Atarix Security Architecture](architecture/security.md)
+- [Atarix Service Model](architecture/service-model.md)
+- [Atarix Software Architecture](architecture/software.md)
+- [Atarix Timing and Observability Architecture v1](architecture/timing-observability-v1.md)
 
 ### Specifications
 
