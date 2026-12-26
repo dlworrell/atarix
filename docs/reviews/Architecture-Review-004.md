@@ -158,6 +158,8 @@ The specifications rely on generation pinning: ATX-SPEC-007 and ATX-SPEC-008 tel
 
 Recommendation: add a generation-mismatch status (or define 0 as "any generation" and reject other mismatches), and add a mismatch case to `atx_spec_020_accelerator_ci_tb.v`.
 
+Follow-up, 2026-12-26: both parts are implemented. Zero means any generation, and another mismatch returns status 15. See [ADR-0019](../adr/ADR-0019-lookup-accelerator-interface-contract.md).
+
 ### Finding 007: ATX-SPEC-020 Notes Contradict ATX-100 Chapter 15
 
 ATX-100 chapter 15 states that the RTL simulations validate correctness and a scalar-versus-SIMD gain proxy, and the ATX-SPEC-020 RTL CI passes. The ATX-SPEC-020 Hardware Mailbox Integration Notes still say that "the RTL sketches discussed so far are not yet a verified implementation" and that `include/atarix/index.h` was "not found", although it now exists.

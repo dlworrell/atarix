@@ -14,6 +14,8 @@ implements:
 verified_by:
   - atx_spec_020_accelerator_ci_tb
   - atx_spec_020_modules_tb
+  - atx_spec_020_contract_tb
+  - atx_spec_020_random_tb
 ---
 <!--
 SPDX-FileCopyrightText: Donovan Worrell
@@ -83,9 +85,11 @@ gain proxy. They do not establish full ATX-SPEC-020 conformance or physical
 hardware performance.
 
 [Architecture Review 004, Finding 006](../../../reviews/Architecture-Review-004.md#finding-006-atx-spec-020-accelerator-ignores-the-expected-generation)
-records an implementation gap: the accelerator accepts an expected
-generation without checking it against the table generation. Generation
-mismatch handling remains open. See the
+recorded that the accelerator accepted an expected generation without checking
+it. It now refuses a query whose pinned generation differs from the table's, as
+[ADR-0019](../../../adr/ADR-0019-lookup-accelerator-interface-contract.md)
+proposes. A fingerprint match is still only a candidate: confirming it against
+the authoritative key is not implemented. See the
 [hardware mailbox integration notes](../../ATX-SPEC-020-Hardware-Mailbox-Integration-Notes.md)
 for the implementation references and retained review checklist.
 

@@ -73,9 +73,26 @@ grep -q 'ATX020 MODULES RESULT PASS' "${MODULE_LOG}" || { printf '%s\n' 'ERROR: 
 [ ! -f atx_spec_020_modules_tb.vcd ] || mv -f atx_spec_020_modules_tb.vcd "${ARTIFACT_DIR}/"
 
 printf '%s\n' '------------------------------------------------------------'
+printf '%s\n' 'Interface contract simulation (system wrapper)'
+CONTRACT_BIN="${BUILD_DIR}/atx_spec_020_contract_tb"
+CONTRACT_LOG="${LOG_DIR}/atx_spec_020_contract_tb.log"
+iverilog -g2012 -o "${CONTRACT_BIN}" \
+    rtl/atarix/atx_audit_log_window.v \
+    rtl/atarix/atx_simd_probe_core.v \
+    rtl/atarix/atx_krapivin_stepper.v \
+    rtl/atarix/atx_spec_020_accelerator.v \
+    rtl/atarix/atx_spec_020_system_wrapper.v \
+    rtl/atarix/atx_spec_020_contract_tb.v
+"${TIMEOUT_CMD[@]}" vvp "${CONTRACT_BIN}" > "${CONTRACT_LOG}"
+cp -f "${CONTRACT_LOG}" "${ARTIFACT_DIR}/"
+grep -E '^(PASS|FAIL) |CONTRACT' "${CONTRACT_LOG}" || true
+grep -q 'ATX020 CONTRACT RESULT PASS' "${CONTRACT_LOG}" || { printf '%s\n' 'ERROR: interface contract simulation failed.' >&2; exit 1; }
+
+printf '%s\n' '------------------------------------------------------------'
 printf '%s\n' 'Step 5: Compile seeded randomized regression'
 iverilog -g2012 -o "${RANDOM_BIN}" \
     rtl/atarix/atx_simd_probe_core.v \
+    rtl/atarix/atx_scalar_probe_core.v \
     rtl/atarix/atx_krapivin_stepper.v \
     rtl/atarix/atx_spec_020_accelerator.v \
     rtl/atarix/atx_spec_020_random_tb.v
@@ -85,7 +102,8 @@ printf '%s\n' 'Step 6: Run seeded randomized regression'
 for seed in ${RANDOM_SEEDS}; do
     seed_log="${LOG_DIR}/atx_spec_020_random_seed_${seed}.log"
     printf 'Random regression seed=%s\n' "${seed}" | tee -a "${RANDOM_COMBINED_LOG}"
-    "${TIMEOUT_CMD[@]}" vvp "${RANDOM_BIN}" +SEED="${seed}" | tee "${seed_log}"
+    "${TIMEOUT_CMD[@]}" vvp "${RANDOM_BIN}" +SEED="${seed}" > "${seed_log}"
+    grep -E '^FAIL |ATX020 RANDOM' "${seed_log}" || true
     cat "${seed_log}" >> "${RANDOM_COMBINED_LOG}"
     cp -f "${seed_log}" "${ARTIFACT_DIR}/"
     cp -f "${RANDOM_COMBINED_LOG}" "${ARTIFACT_DIR}/"
@@ -94,6 +112,11 @@ for seed in ${RANDOM_SEEDS}; do
         exit 1
     }
 done
+
+printf '%s\n' '------------------------------------------------------------'
+printf '%s\n' 'Coverage and measurement summary'
+COVERAGE_LOG="${ARTIFACT_DIR}/coverage.txt"
+python3 scripts/rtl/summarize_atx_spec_020.py "${RANDOM_COMBINED_LOG}" "${ARTIFACT_DIR}" | tee "${COVERAGE_LOG}"
 
 printf '%s\n' '------------------------------------------------------------'
 printf '%s\n' 'Step 7: Generate simulation summary'
@@ -109,6 +132,9 @@ printf '%s\n' 'Step 7: Generate simulation summary'
     grep 'PASS ' "${MODULE_LOG}" || true
     printf '\nRandom regression summaries:\n'
     grep 'ATX020 RANDOM SUMMARY' "${RANDOM_COMBINED_LOG}" || true
+    printf '\nInterface contract simulation: PASS\n'
+    printf '\nCoverage and measurements:\n'
+    cat "${COVERAGE_LOG}"
     printf '\nScalar-vs-SIMD gain proxy lines:\n'
     grep -E 'gain proxy|scalar_cycles|Expected gain proxy' "${ACCEL_LOG}" "${MODULE_LOG}" || true
 } > "${SUMMARY_FILE}"
