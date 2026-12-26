@@ -137,8 +137,8 @@ TIMER_SNAPSHOT  Optional latch / snapshot control
 Multi-byte and multi-register access rules must follow:
 
 ```text
-docs/data-model-and-endianness.md
-docs/register-map-v1.md
+docs/specifications/data-model-and-endianness.md
+docs/specifications/register-map-v1.md
 ```
 
 64-bit reads should support snapshot semantics so software can read a stable value on an 8/16-bit CPU.
@@ -390,7 +390,7 @@ Trace correlation works across subsystems
 See:
 
 ```text
-docs/testing-strategy.md
+docs/verification/testing-strategy.md
 ```
 
 ## Design Principle

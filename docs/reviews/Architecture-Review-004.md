@@ -142,10 +142,10 @@ ADR-00X/Y/Z     Accepted, but not numbered
 Near-duplicates remain as drafts beside their successors, without supersession metadata:
 
 ```text
-docs/core-doctrines.md            ~ ADR-00Z (same text, different status)
-docs/capability-model.md          ~ ATX-SPEC-003
-docs/data-model-and-endianness.md ~ data-model-and-endianness-v1.md
-docs/discovery-rom-format.md      ~ discovery-rom-format-v1.md
+docs/architecture/core-doctrines.md            ~ ADR-00Z (same text, different status)
+docs/architecture/capability-model.md          ~ ATX-SPEC-003
+docs/specifications/data-model-and-endianness.md ~ data-model-and-endianness-v1.md
+docs/specifications/discovery-rom-format.md      ~ discovery-rom-format-v1.md
 ```
 
 Recommendation: renumber the second ADR-0001, number ADR-00X/Y/Z, give the ATX-SPEC-020 notes a sub-identifier (for example ATX-SPEC-020-N1), and mark the older drafts superseded with a pointer, per the ATX-100 migration model (reduce or archive, do not delete).
@@ -191,7 +191,7 @@ Merged 2026-11-05. Additive only: 158 files.
 - 154 Markdown files gained the three-line SPDX header (copyright, Apache-2.0, Catalyst file ID). All IDs are valid UUIDv4 and none is duplicated in the repository. In the 15 files with YAML front matter, the header follows the front matter, so the metadata still parses.
 - `LICENSES/Apache-2.0.txt` added; the document authority census accepts REUSE licence texts directly under `LICENSES/` and still rejects anything else there. New tests cover both cases and pass; the strict census passes on `main`.
 - Not architectural; no conflict with any specification.
-- Nits: 17 Markdown files still lack headers (code of conduct, reviews, research, `docs/test-write.md`); confirm whether they are intentionally held. The copyright line has no year, unlike other Catylist repositories.
+- Nits: 17 Markdown files still lack headers (code of conduct, reviews, research, `docs/needs-review/test-write.md`); confirm whether they are intentionally held. The copyright line has no year, unlike other Catylist repositories.
 
 Result: PASS.
 

@@ -47,7 +47,7 @@ Relevant ideas:
 ATARIX discovery is defined separately in:
 
 ```text
-docs/discovery-rom-format.md
+docs/specifications/discovery-rom-format.md
 ```
 
 ## Hybrid ATARIX Approach
@@ -282,8 +282,8 @@ Because the backplane is not a raw shared CPU bus, ATARIX can enforce stronger r
 See:
 
 ```text
-docs/capability-model.md
-docs/dma-engine-v1.md
+docs/architecture/capability-model.md
+docs/specifications/dma-engine-v1.md
 ```
 
 ## Development Phasing

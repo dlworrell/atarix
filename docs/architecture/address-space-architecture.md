@@ -23,7 +23,7 @@ This document defines the larger architectural model that future revisions shoul
 Address-space definitions follow:
 
 ```text
-docs/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness.md
 ```
 
 All architecture-defined multi-byte fields are little-endian.
@@ -254,7 +254,7 @@ Discovery information should be readable without enabling advanced services.
 See:
 
 ```text
-docs/discovery-rom-format.md
+docs/specifications/discovery-rom-format.md
 ```
 
 ## Region 6 - Accelerator Windows
@@ -411,7 +411,7 @@ Mailbox ownership remains governed by mailbox and capability rules.
 See:
 
 ```text
-docs/mailbox-protocol-v1.md
+docs/specifications/mailbox-protocol-v1.md
 ```
 
 ## DMA Visibility
@@ -430,7 +430,7 @@ DMA may operate on CPU-local addresses or fabric resources depending on descript
 See:
 
 ```text
-docs/dma-engine-v1.md
+docs/specifications/dma-engine-v1.md
 ```
 
 ## Future MMU Experiments
@@ -466,7 +466,7 @@ Storage Service Objects
 See:
 
 ```text
-docs/discovery-rom-format.md
+docs/specifications/discovery-rom-format.md
 ```
 
 ## Design Rules Summary

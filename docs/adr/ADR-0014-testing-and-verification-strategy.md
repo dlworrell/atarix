@@ -25,7 +25,7 @@ All major architectural interfaces should have documented tests, validation proc
 The project testing authority is:
 
 ```text
-docs/testing-strategy.md
+docs/verification/testing-strategy.md
 ```
 
 ## Principles

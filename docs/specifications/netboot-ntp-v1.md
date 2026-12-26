@@ -88,7 +88,7 @@ Fallback to local boot or monitor
 See:
 
 ```text
-docs/boot-sequence-v1.md
+docs/architecture/boot-sequence-v1.md
 ```
 
 ## Time Initialization Policy

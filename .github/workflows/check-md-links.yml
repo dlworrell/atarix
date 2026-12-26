@@ -20,3 +20,9 @@ jobs:
 
       - name: Check local Markdown links
         run: python tools/check-md-links.py
+
+      - name: Test the document index check
+        run: python -m unittest discover -s tests -p 'test_check_doc_index.py' -v
+
+      - name: Check that every document has a directory and is indexed
+        run: python tools/check-doc-index.py

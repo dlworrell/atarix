@@ -44,7 +44,7 @@ Status: Planned
 
 Outputs:
 
-- docs/identity-eeprom-v1.md
+- docs/specifications/identity-eeprom-v1.md
 - include/atarix/identity_eeprom.h
 
 Defines:
@@ -61,7 +61,7 @@ Status: Planned
 
 Outputs:
 
-- docs/discovery-rom-format-v1.md
+- docs/specifications/discovery-rom-format-v1.md
 - include/atarix/discovery.h
 
 Defines:
@@ -76,7 +76,7 @@ Status: Planned
 
 Outputs:
 
-- docs/capability-record-format-v1.md
+- docs/specifications/capability-record-format-v1.md
 - include/atarix/capability.h
 
 Defines:
@@ -95,7 +95,7 @@ Status: Planned
 
 Outputs:
 
-- docs/service-directory-format-v1.md
+- docs/specifications/service-directory-format-v1.md
 - include/atarix/service.h
 
 Defines:
@@ -110,7 +110,7 @@ Status: Planned
 
 Outputs:
 
-- docs/boot-information-block-v1.md
+- docs/specifications/boot-information-block-v1.md
 - include/atarix/bib.h
 
 Defines:
@@ -130,7 +130,7 @@ Status: Planned
 
 Outputs:
 
-- docs/mailbox-protocol-v1.md
+- docs/specifications/mailbox-protocol-v1.md
 - include/atarix/mailbox.h
 
 Defines:

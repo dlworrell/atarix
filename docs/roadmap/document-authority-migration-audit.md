@@ -33,13 +33,13 @@ Catylist → AES → AEMS → governed repositories
 
 | ATARIX path | Classification | Canonical destination | Action |
 |---|---|---|---|
-| `docs/development-philosophy.md` | General engineering principles | `dlworrell/AES/standards/AES-DEV-001-development-principles-and-check-in-discipline.md` | Marked superseded; retained as migration history |
+| `docs/engineering/development-philosophy.md` | General engineering principles | `dlworrell/AES/standards/AES-DEV-001-development-principles-and-check-in-discipline.md` | Marked superseded; retained as migration history |
 | `docs/engineering/ATARIX-DEV-001-development-principles.md` | ATARIX-specific development profile | Atarix | Retain; this is the local AES-DEV-001 extension |
 | `docs/engineering/SECURE-C-CXX.md` | Local secure-coding profile | Atarix | Retain; this is required local adoption evidence for AES-SEC-001 |
 | `docs/engineering/AES-SEC-001-waivers.md` | Local waiver record | Atarix | Retain; waivers must remain with the affected codebase |
 | `docs/roadmap/repository-extraction-plan.md` | Transitional program/repository governance | Catylist | Marked superseded and rewritten as a historical pointer to canonical governance |
-| `docs/diagnostic-access-v1.md` | ATARIX system interface specification | Atarix | Retain; project-specific architecture contract |
-| `docs/cpu-observability-contract-v1.md` | ATARIX CPU/system observability interface | Atarix | Retain; project-specific versioned contract |
+| `docs/specifications/diagnostic-access-v1.md` | ATARIX system interface specification | Atarix | Retain; project-specific architecture contract |
+| `docs/specifications/cpu-observability-contract-v1.md` | ATARIX CPU/system observability interface | Atarix | Retain; project-specific versioned contract |
 | `project-zero/README.md` | Obsolete duplicate Project Zero entry point | `docs/roadmap/atarix-project-zero-inventory.md` | Removed after migration |
 | `rtl/atarix/ATX-SPEC-020-CI.md` | Misplaced verification specification | `docs/verification/ATX-SPEC-020-rtl-ci.md` | Moved to canonical documentation tree |
 | `tools/aems/README.md` | AEMS-owned project documentation | `dlworrell/AEMS` | Removed from Atarix after extraction |

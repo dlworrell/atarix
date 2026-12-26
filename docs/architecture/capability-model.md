@@ -25,7 +25,7 @@ Instead, access is granted through explicit capabilities.
 Capability records follow:
 
 ```text
-docs/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness.md
 ```
 
 All multi-byte fields are little-endian.
@@ -350,7 +350,7 @@ The DMA engine should reject requests lacking proper authorization.
 See:
 
 ```text
-docs/dma-engine-v1.md
+docs/specifications/dma-engine-v1.md
 ```
 
 ## Mailbox Grants
@@ -371,7 +371,7 @@ Mailbox messages that reference capabilities should use u64 Capability IDs.
 See:
 
 ```text
-docs/mailbox-protocol-v1.md
+docs/specifications/mailbox-protocol-v1.md
 ```
 
 ## Accelerator Grants
@@ -401,7 +401,7 @@ Discovery records may advertise:
 See:
 
 ```text
-docs/discovery-rom-format.md
+docs/specifications/discovery-rom-format.md
 ```
 
 ## Audit Events
@@ -454,7 +454,7 @@ Ring 2 driver + expired DMA capability
 See:
 
 ```text
-docs/security.md
+docs/architecture/security.md
 ```
 
 ## Design Rule

@@ -140,8 +140,8 @@ The supervisor may reset or quarantine Ring 0 failures, fabric failures, CPU-car
 See:
 
 ```text
-docs/supervisor-card-v1.md
-docs/management-anomaly-detection-v1.md
+docs/hardware/supervisor-card-v1.md
+docs/architecture/management-anomaly-detection-v1.md
 ```
 
 ## Capability Model
@@ -165,7 +165,7 @@ For example, two Ring 1 services may both be trusted services, but only the stor
 See:
 
 ```text
-docs/capability-model.md
+docs/architecture/capability-model.md
 ```
 
 ## Ring and Capability Interaction
@@ -216,7 +216,7 @@ No device should receive unrestricted DMA access to system memory.
 See:
 
 ```text
-docs/dma-engine-v1.md
+docs/specifications/dma-engine-v1.md
 ```
 
 ## Device Trust Model
@@ -237,7 +237,7 @@ Device discovery should describe:
 See:
 
 ```text
-docs/discovery-rom-format.md
+docs/specifications/discovery-rom-format.md
 ```
 
 ## Fabric Security

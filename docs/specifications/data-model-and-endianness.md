@@ -327,13 +327,13 @@ Do not force all structures into 64-bit fields when a small local structure woul
 ## Related Documents
 
 ```text
-docs/discovery-rom-format.md
-docs/mailbox-protocol-v1.md
-docs/dma-engine-v1.md
-docs/capability-model.md
-docs/netboot-ntp-v1.md
-docs/supervisor-card-v1.md
-docs/address-space-architecture.md
+docs/specifications/discovery-rom-format.md
+docs/specifications/mailbox-protocol-v1.md
+docs/specifications/dma-engine-v1.md
+docs/architecture/capability-model.md
+docs/specifications/netboot-ntp-v1.md
+docs/hardware/supervisor-card-v1.md
+docs/architecture/address-space-architecture.md
 ```
 
 ## Open Questions

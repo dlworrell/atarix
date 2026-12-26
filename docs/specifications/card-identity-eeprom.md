@@ -8,6 +8,8 @@ Catalyst-File-ID: urn:uuid:c8199925-9c8a-4d0c-aeba-cbf4d48033b0
 
 ## Status
 
+The record layout below is superseded by [Identity EEPROM v1](identity-eeprom-v1.md), which `include/atarix/identity_eeprom.h` implements. The two layouts are not compatible. The minimum management objects and the write policy are still current. The status it had before:
+
 Adopted architecture specification.
 
 This document defines the small nonvolatile identity device that should be present on each ATARIX card, and the minimum independent management objects expected on every card.
@@ -222,7 +224,7 @@ The normal operating system should not freely rewrite identity EEPROM contents.
 All multi-byte fields are little-endian and follow:
 
 ```text
-docs/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness.md
 ```
 
 Recommended fixed header:
@@ -428,7 +430,7 @@ Testing should include:
 See:
 
 ```text
-docs/testing-strategy.md
+docs/verification/testing-strategy.md
 ```
 
 ## Design Principle

@@ -210,7 +210,7 @@ The monitor must:
 See:
 
 ```text
-docs/discovery-rom-format.md
+docs/specifications/discovery-rom-format.md
 ```
 
 ---

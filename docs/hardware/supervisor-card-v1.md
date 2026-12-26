@@ -89,7 +89,7 @@ NTP may correct the RTC at boot, but NTP does not replace the RTC.
 See:
 
 ```text
-docs/netboot-ntp-v1.md
+docs/specifications/netboot-ntp-v1.md
 ```
 
 ### Fault Log Storage
@@ -329,8 +329,8 @@ Boot monitored by heartbeat
 See:
 
 ```text
-docs/boot-sequence-v1.md
-docs/clock-reset-spec.md
+docs/architecture/boot-sequence-v1.md
+docs/hardware/clock-reset-spec.md
 ```
 
 ## Diagnostic Requirements
@@ -367,7 +367,7 @@ Management Activity
 See:
 
 ```text
-docs/diagnostic-access-v1.md
+docs/specifications/diagnostic-access-v1.md
 ```
 
 ## Security and Authority
@@ -397,8 +397,8 @@ The supervisor may reset or configure the fabric controller, but it should not r
 See:
 
 ```text
-docs/ulx3s-backplane-controller.md
-docs/fpga-fabric.md
+docs/hardware/ulx3s-backplane-controller.md
+docs/hardware/fpga-fabric.md
 ```
 
 ## Initial Rev A Supervisor Recommendation

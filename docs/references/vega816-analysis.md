@@ -102,8 +102,8 @@ The direct shared-DMA wiring model should be replaced by fabric-mediated DMA and
 See:
 
 ```text
-docs/dma-engine-v1.md
-docs/capability-model.md
+docs/specifications/dma-engine-v1.md
+docs/architecture/capability-model.md
 ```
 
 ### Vector Pull Rewrite
@@ -124,7 +124,7 @@ It should be integrated with the ATARIX interrupt architecture rather than treat
 See:
 
 ```text
-docs/interrupt-architecture-v1.md
+docs/specifications/interrupt-architecture-v1.md
 ```
 
 ### Sysctrl Registers
@@ -142,7 +142,7 @@ The concept is compatible with the ATARIX register map, but the register definit
 See:
 
 ```text
-docs/register-map-v1.md
+docs/specifications/register-map-v1.md
 ```
 
 ## Keep

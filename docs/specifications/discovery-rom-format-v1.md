@@ -245,7 +245,7 @@ struct discovery_record_header {
 
 Unknown record types shall be skipped using `length`.
 
-A record of a known type shall be at least as long as its layout in this document. A longer record is valid, and a reader ignores the fields it does not know. A Provider Record's name shall fit inside the record.
+A record of a known type shall be at least as long as its layout in this document. A longer record is valid, and a reader ignores the fields it does not know. A Provider Record's name shall fit inside the record. END is the exception: it has no payload to extend, so it shall be exactly 8 bytes long.
 
 ## Record Type Registry
 
@@ -472,7 +472,7 @@ Version = 0x0001
 Length  = 8
 ```
 
-END shall be the last record. An image whose Total Length extends past END is invalid.
+END shall be the last record and shall be exactly 8 bytes long. An image whose Total Length extends past END is invalid.
 
 ## Forbidden Contents
 

@@ -320,8 +320,8 @@ Fabric windows and backplane BIOS windows may be remapped or bank-selected by th
 See:
 
 ```text
-docs/memory-map.md
-docs/address-space-architecture.md
+docs/specifications/memory-map.md
+docs/architecture/address-space-architecture.md
 docs/backplane-bios-v1.md
 ```
 
@@ -392,7 +392,7 @@ Later revisions may move networking to a service card, but Rev A must provide a 
 See:
 
 ```text
-docs/netboot-ntp-v1.md
+docs/specifications/netboot-ntp-v1.md
 ```
 
 ## Diagnostic Requirements
@@ -440,7 +440,7 @@ Backplane BIOS handoff LED or status bit
 See:
 
 ```text
-docs/diagnostic-access-v1.md
+docs/specifications/diagnostic-access-v1.md
 ```
 
 ## Reset and Clocking
@@ -471,7 +471,7 @@ Single-Step or Gated Debug Clock
 See:
 
 ```text
-docs/clock-reset-spec.md
+docs/hardware/clock-reset-spec.md
 ```
 
 ## Interrupt Model
@@ -488,7 +488,7 @@ Expected behavior:
 See:
 
 ```text
-docs/interrupt-architecture-v1.md
+docs/specifications/interrupt-architecture-v1.md
 ```
 
 ## DMA Model
@@ -502,8 +502,8 @@ CPU-card-local DMA concepts from Vega816 may be useful, but long-term ATARIX DMA
 See:
 
 ```text
-docs/dma-engine-v1.md
-docs/capability-model.md
+docs/specifications/dma-engine-v1.md
+docs/architecture/capability-model.md
 ```
 
 ## Discovery Record
@@ -527,7 +527,7 @@ Diagnostic capability flags
 See:
 
 ```text
-docs/discovery-rom-format.md
+docs/specifications/discovery-rom-format.md
 ```
 
 ## Management Plane
@@ -549,7 +549,7 @@ This management interface must remain useful even when the main CPU is not booti
 See:
 
 ```text
-docs/card-identity-eeprom.md
+docs/specifications/card-identity-eeprom.md
 ```
 
 ## Relationship to Vega816
@@ -577,7 +577,7 @@ Avoid:
 See:
 
 ```text
-docs/vega816-analysis.md
+docs/references/vega816-analysis.md
 ```
 
 ## Initial Rev A CPU Card Recommendation
