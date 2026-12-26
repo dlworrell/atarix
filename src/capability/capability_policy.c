@@ -1,7 +1,32 @@
 #include "atarix/capability_policy.h"
+#include "atarix/ring.h"
+
+/* Flags that limit or mark a capability. A delegated copy keeps all of them. */
+#define LIMIT_FLAGS \
+    (ATARIX_CAPABILITY_FLAG_REVOCATION_SUPPORTED | \
+     ATARIX_CAPABILITY_FLAG_TIME_LIMITED | \
+     ATARIX_CAPABILITY_FLAG_DEVELOPMENT_ONLY | \
+     ATARIX_CAPABILITY_FLAG_RECOVERY_ONLY | \
+     ATARIX_CAPABILITY_FLAG_DESTRUCTIVE_OPERATION | \
+     ATARIX_CAPABILITY_FLAG_REQUIRES_SUPERVISOR_APPROVAL)
 
 static int trust_is_usable(atarix_trust_level_t trust) {
-    return trust != ATARIX_TRUST_UNTRUSTED && trust != ATARIX_TRUST_REVOKED;
+    switch (trust) {
+    case ATARIX_TRUST_IDENTIFIED:
+    case ATARIX_TRUST_VALIDATED:
+    case ATARIX_TRUST_TRUSTED:
+    case ATARIX_TRUST_PRIVILEGED:
+        return 1;
+    default:
+        /* Untrusted, revoked, reserved and undefined values. */
+        return 0;
+    }
+}
+
+static int trust_meets_requirement(
+    atarix_trust_level_t trust,
+    const atarix_capability_record_v1_t *capability) {
+    return trust_is_usable(trust) && (uint32_t)trust >= capability->trust_requirement;
 }
 
 static uint16_t ring_to_wire(atarix_ring_t ring) {
@@ -24,6 +49,10 @@ static int capability_ring_range_valid(const atarix_capability_record_v1_t *capa
 
 static int ring_in_capability_range(atarix_ring_t caller_ring, const atarix_capability_record_v1_t *capability) {
     uint16_t caller = ring_to_wire(caller_ring);
+
+    if (!atarix_ring_is_valid(caller_ring) || caller_ring == ATARIX_RING_QUARANTINE) {
+        return 0;
+    }
 
     if (capability->minimum_ring == ATARIX_RING_WIRE_SUPERVISOR) {
         return caller == ATARIX_RING_WIRE_SUPERVISOR;
@@ -74,6 +103,10 @@ atarix_policy_status_t atarix_capability_record_validate(
     }
 
     if (!capability_ring_range_valid(capability)) {
+        return ATARIX_POLICY_STATUS_INVALID_CAPABILITY;
+    }
+
+    if (capability->trust_requirement > ATARIX_TRUST_PRIVILEGED) {
         return ATARIX_POLICY_STATUS_INVALID_CAPABILITY;
     }
 
@@ -153,6 +186,21 @@ atarix_policy_status_t atarix_capability_delegation_validate(
         return ATARIX_POLICY_STATUS_DELEGATION_DENIED;
     }
 
+    if ((parent->flags & ~child->flags & LIMIT_FLAGS) != 0u) {
+        return ATARIX_POLICY_STATUS_DELEGATION_DENIED;
+    }
+
+    /* Zero is not a valid end for a time-limited record, so it is not "sooner". */
+    if ((parent->flags & ATARIX_CAPABILITY_FLAG_TIME_LIMITED) != 0u &&
+        (child->expiration_or_lifetime == 0u ||
+         child->expiration_or_lifetime > parent->expiration_or_lifetime)) {
+        return ATARIX_POLICY_STATUS_DELEGATION_DENIED;
+    }
+
+    if (child->trust_requirement < parent->trust_requirement) {
+        return ATARIX_POLICY_STATUS_DELEGATION_DENIED;
+    }
+
     if (child->minimum_ring < parent->minimum_ring || child->maximum_ring < parent->minimum_ring) {
         return ATARIX_POLICY_STATUS_DELEGATION_DENIED;
     }
@@ -200,12 +248,12 @@ atarix_policy_status_t atarix_policy_evaluate(
         return result->status;
     }
 
-    if (!trust_is_usable(request->issuer_trust)) {
+    if (!trust_meets_requirement(request->issuer_trust, request->capability)) {
         result->status = ATARIX_POLICY_STATUS_UNTRUSTED_ISSUER;
         return result->status;
     }
 
-    if (!trust_is_usable(request->owner_trust)) {
+    if (!trust_meets_requirement(request->owner_trust, request->capability)) {
         result->status = ATARIX_POLICY_STATUS_UNTRUSTED_OWNER;
         return result->status;
     }

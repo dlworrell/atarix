@@ -302,7 +302,10 @@ module atx_spec_020_accelerator_ci_tb;
         run_case(10, "table_timeout", 8'h0e, 32'hffffffff, 32'h00000000, 4'd0, 8'd0, 0, 0);
 
         clear_inputs(); req_key_hash = 32'h0000003b; set_lane(5, 7'h2a);
-        run_case(11, "miss_sequence_error", 8'h05, 32'hffffffff, 32'h00000000, 4'd0, 8'd5, 0, 0);
+        run_case(11, "miss_sequence_error", 8'h05, 32'hffffffff, 32'h00000000, 4'd0, 8'd4, 0, 0);
+
+        clear_inputs(); set_lane(5, 7'h2a); table_generation = 32'h00000006;
+        run_case(12, "generation_mismatch", 8'h0f, 32'hffffffff, 32'h00000000, 4'd0, 8'd0, 0, 0);
 
         check_idle_reset("idle_reset_contract");
 

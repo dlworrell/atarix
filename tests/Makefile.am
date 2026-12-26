@@ -1,7 +1,9 @@
 TESTS = \
     discovery/test_discovery_header \
     discovery/test_discovery_crc \
+    discovery/test_discovery_image_crc \
     discovery/test_discovery_records \
+    discovery/test_discovery_record_bounds \
     discovery/test_discovery_iteration \
     discovery/test_discovery_parser_minimal \
     discovery/test_duplicate_handle \
@@ -9,9 +11,13 @@ TESTS = \
     discovery/test_invalid_length \
     discovery/test_unknown_record \
     capability/test_capability_validation \
+    capability/test_capability_invalid_context \
+    capability/test_capability_trust_requirement \
+    capability/test_capability_engine \
     capability/test_capability_ownership \
     capability/test_capability_ring_boundary \
     capability/test_capability_delegation \
+    capability/test_delegation_limits \
     capability/test_capability_revocation \
     capability/test_capability_respects_ring_boundary \
     capability/test_delegation_cannot_cross_ring_boundary \
@@ -22,6 +28,7 @@ TESTS = \
     mailbox/test_mailbox_duplicate \
     mailbox/test_mailbox_out_of_order \
     mailbox/test_mailbox_unknown_type \
+    mailbox/test_mailbox_index_messages \
     mailbox/test_mailbox_max_payload \
     mailbox/test_mailbox_ring_restricted \
     mailbox/test_mailbox_supervisor_endpoint_denied \
@@ -57,7 +64,9 @@ EXTRA_DIST = bib/test_bib_emulator_evidence.sh
 
 discovery_test_discovery_header_SOURCES = discovery/test_discovery_header.c
 discovery_test_discovery_crc_SOURCES = discovery/test_discovery_crc.c
+discovery_test_discovery_image_crc_SOURCES = discovery/test_discovery_image_crc.c
 discovery_test_discovery_records_SOURCES = discovery/test_discovery_records.c
+discovery_test_discovery_record_bounds_SOURCES = discovery/test_discovery_record_bounds.c
 discovery_test_discovery_iteration_SOURCES = discovery/test_discovery_iteration.c
 discovery_test_discovery_parser_minimal_SOURCES = discovery/test_discovery_parser_minimal.c
 discovery_test_duplicate_handle_SOURCES = discovery/test_duplicate_handle.c
@@ -66,9 +75,13 @@ discovery_test_invalid_length_SOURCES = discovery/test_invalid_length.c
 discovery_test_unknown_record_SOURCES = discovery/test_unknown_record.c
 
 capability_test_capability_validation_SOURCES = capability/test_capability_validation.c
+capability_test_capability_invalid_context_SOURCES = capability/test_capability_invalid_context.c
+capability_test_capability_trust_requirement_SOURCES = capability/test_capability_trust_requirement.c
+capability_test_capability_engine_SOURCES = capability/test_capability_engine.c
 capability_test_capability_ownership_SOURCES = capability/test_capability_ownership.c
 capability_test_capability_ring_boundary_SOURCES = capability/test_capability_ring_boundary.c
 capability_test_capability_delegation_SOURCES = capability/test_capability_delegation.c
+capability_test_delegation_limits_SOURCES = capability/test_delegation_limits.c
 capability_test_capability_revocation_SOURCES = capability/test_capability_revocation.c
 capability_test_capability_respects_ring_boundary_SOURCES = capability/test_capability_respects_ring_boundary.c
 capability_test_delegation_cannot_cross_ring_boundary_SOURCES = capability/test_delegation_cannot_cross_ring_boundary.c
@@ -80,6 +93,7 @@ mailbox_test_mailbox_validation_SOURCES = mailbox/test_mailbox_validation.c
 mailbox_test_mailbox_duplicate_SOURCES = mailbox/test_mailbox_duplicate.c
 mailbox_test_mailbox_out_of_order_SOURCES = mailbox/test_mailbox_out_of_order.c
 mailbox_test_mailbox_unknown_type_SOURCES = mailbox/test_mailbox_unknown_type.c
+mailbox_test_mailbox_index_messages_SOURCES = mailbox/test_mailbox_index_messages.c
 mailbox_test_mailbox_max_payload_SOURCES = mailbox/test_mailbox_max_payload.c
 mailbox_test_mailbox_ring_restricted_SOURCES = mailbox/test_mailbox_ring_restricted.c
 mailbox_test_mailbox_supervisor_endpoint_denied_SOURCES = mailbox/test_mailbox_supervisor_endpoint_denied.c

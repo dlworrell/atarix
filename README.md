@@ -572,4 +572,4 @@ Upcoming architecture work:
 
 See [Architecture Backlog](docs/architecture/architecture-backlog.md) for planned specifications and cross-cutting follow-up work.
 
-The current CI baseline is 40/40 tests passing.
+The current CI baseline is 52/52 tests passing.
