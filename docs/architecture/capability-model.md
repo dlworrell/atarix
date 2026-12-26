@@ -27,7 +27,7 @@ Instead, access is granted through explicit capabilities.
 Capability records follow:
 
 ```text
-docs/specifications/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness-v1.md
 ```
 
 All multi-byte fields are little-endian.
@@ -403,7 +403,7 @@ Discovery records may advertise:
 See:
 
 ```text
-docs/specifications/discovery-rom-format.md
+docs/specifications/discovery-rom-format-v1.md
 ```
 
 ## Audit Events

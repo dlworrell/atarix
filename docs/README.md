@@ -56,7 +56,7 @@ Take the first line that fits:
 2. Code or hardware must match it bit for bit, such as a format, register, identifier or protocol: `docs/specifications/`.
 3. It describes a board, card, clock or connector: `docs/hardware/`.
 4. It describes how parts of the system fit together, or is a numbered ATX-SPEC model: `docs/architecture/`.
-5. It explores a question that is not settled: `docs/research/`.
+5. It explores a question that is not settled: `docs/research/`. Notes from the `idea-refine` agent skill go here too, not in the `docs/ideas/` folder that the skill suggests.
 6. It explains an outside design or past reasoning: `docs/references/`.
 7. It says how something is tested, or what a check covers: `docs/verification/`.
 8. It says how work is done: `docs/engineering/`.

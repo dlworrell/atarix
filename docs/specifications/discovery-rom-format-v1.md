@@ -472,7 +472,7 @@ Version = 0x0001
 Length  = 8
 ```
 
-END shall be the last record and shall be exactly 8 bytes long. An image whose Total Length extends past END is invalid.
+END shall be the last record and shall be exactly 8 bytes long. An image whose Total Length extends past END is invalid. `tests/discovery/test_discovery_record_bounds.c` checks both rules.
 
 ## Forbidden Contents
 

@@ -322,8 +322,9 @@ See:
 ```text
 docs/specifications/memory-map.md
 docs/architecture/address-space-architecture.md
-docs/backplane-bios-v1.md
 ```
+
+The backplane BIOS has no document yet. See [Documentation Gaps](../roadmap/documentation-gaps.md).
 
 ## Fabric Interface
 
