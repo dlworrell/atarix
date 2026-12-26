@@ -56,7 +56,7 @@ closure_unit:
   intent:
     authority: normative
     sources:
-      - docs/mailbox-protocol-v1.md
+      - docs/specifications/mailbox-protocol-v1.md
   realizations:
     public_header: required
     firmware: required

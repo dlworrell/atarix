@@ -30,7 +30,9 @@ DOCUMENT_NAMES = {
     "HISTORY", "LICENSE", "NOTICE", "README", "RELEASE_NOTES", "SECURITY",
 }
 
+# .agents holds copied agent skills, not project documentation (Catylist ADR-0023).
 EXCLUDED_DIRECTORIES = {
+    ".agents",
     ".git", ".hg", ".svn", ".idea", ".vscode", "__pycache__", "build",
     "dist", "node_modules", "out", "target", "third_party", "third-party", "vendor",
 }

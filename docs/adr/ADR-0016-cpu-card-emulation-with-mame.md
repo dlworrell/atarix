@@ -19,7 +19,7 @@ The repository has some emulation pieces, but none that runs W65C816 code:
 
 - **C simulator.** `src/sim/` models two mailbox nodes: the supervisor (`$0000`) and the fabric (`$0001`).
 - **Emulator plan.** `src/emulator/{fabric,discovery,mailbox}` has READMEs only.
-- **CPU tests.** [cpu-test-suite-integration-v1](../cpu-test-suite-integration-v1.md) plans to validate an "emulator CPU core" against JSON tests from the `65x02` suite.
+- **CPU tests.** [cpu-test-suite-integration-v1](../verification/cpu-test-suite-integration-v1.md) plans to validate an "emulator CPU core" against JSON tests from the `65x02` suite.
 
 The CPU-visible machine was also undefined: the address map, registers, reset and kernel hand-off were spread across several draft documents that partly disagree. [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md) now defines that machine as the EP-A profile. This ADR chooses what runs it.
 

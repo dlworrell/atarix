@@ -117,6 +117,7 @@ printf '%s\n' '------------------------------------------------------------'
 printf '%s\n' 'Coverage and measurement summary'
 COVERAGE_LOG="${ARTIFACT_DIR}/coverage.txt"
 python3 scripts/rtl/summarize_atx_spec_020.py "${RANDOM_COMBINED_LOG}" "${ARTIFACT_DIR}" | tee "${COVERAGE_LOG}"
+grep -q 'ATX020 COVERAGE RESULT PASS' "${COVERAGE_LOG}" || { printf '%s\n' 'ERROR: coverage incomplete.' >&2; exit 1; }
 
 printf '%s\n' '------------------------------------------------------------'
 printf '%s\n' 'Step 7: Generate simulation summary'
