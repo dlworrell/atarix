@@ -28,6 +28,7 @@ TESTS = \
     mailbox/test_mailbox_duplicate \
     mailbox/test_mailbox_out_of_order \
     mailbox/test_mailbox_unknown_type \
+    mailbox/test_mailbox_index_messages \
     mailbox/test_mailbox_max_payload \
     mailbox/test_mailbox_ring_restricted \
     mailbox/test_mailbox_supervisor_endpoint_denied \
@@ -92,6 +93,7 @@ mailbox_test_mailbox_validation_SOURCES = mailbox/test_mailbox_validation.c
 mailbox_test_mailbox_duplicate_SOURCES = mailbox/test_mailbox_duplicate.c
 mailbox_test_mailbox_out_of_order_SOURCES = mailbox/test_mailbox_out_of_order.c
 mailbox_test_mailbox_unknown_type_SOURCES = mailbox/test_mailbox_unknown_type.c
+mailbox_test_mailbox_index_messages_SOURCES = mailbox/test_mailbox_index_messages.c
 mailbox_test_mailbox_max_payload_SOURCES = mailbox/test_mailbox_max_payload.c
 mailbox_test_mailbox_ring_restricted_SOURCES = mailbox/test_mailbox_ring_restricted.c
 mailbox_test_mailbox_supervisor_endpoint_denied_SOURCES = mailbox/test_mailbox_supervisor_endpoint_denied.c
