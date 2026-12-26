@@ -43,7 +43,7 @@ Then continue by subject:
 - **Firmware:** [boot sequence](boot-sequence-v1.md), [Boot Information Block](specifications/boot-information-block-v1.md) and the [monitor](../src/firmware/monitor/README.md).
 - **Library code:** [Discovery ROM format](specifications/discovery-rom-format-v1.md), [capability records](specifications/capability-record-format-v1.md) and the [mailbox protocol](specifications/mailbox-protocol-v1.md).
 - **FPGA:** [ATX-SPEC-020](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md) and the [RTL checks](verification/ATX-SPEC-020-rtl-ci.md).
-- **Hardware:** [Rev A baseline](rev-a-hardware-baseline.md) and [CPU card architecture](cpu-card-architecture-v1.md).
+- **Hardware:** [Rev A baseline](hardware/rev-a-hardware-baseline.md) and [CPU card architecture](hardware/cpu-card-architecture-v1.md).
 - **Contributing:** [development principles](engineering/ATARIX-DEV-001-development-principles.md), [engineering gate](engineering/Engineering-Gate.md) and [testing strategy](testing-strategy.md).
 
 ## Where a new document belongs
@@ -157,19 +157,19 @@ A README that explains one code directory stays beside that code. Do not put doc
 
 `docs/hardware/`: Cards, backplane, clocks, the FPGA fabric and bench validation.
 
-- [Atarix Backplane Specification](backplane-spec.md)
+- [Atarix Backplane Specification](hardware/backplane-spec.md)
 - [Hardware Bench Validation Plan v1](hardware/bench-validation-plan-v1.md)
-- [Atarix Bus Architecture](bus-architecture.md)
-- [Atarix Clock and Reset Specification](clock-reset-spec.md)
-- [Atarix CPU Card Architecture v1](cpu-card-architecture-v1.md)
-- [Atarix CPU Card Specification](cpu-card-spec.md)
-- [CPU-Local DMA Memory Architecture v1](cpu-local-dma-memory-v1.md)
-- [Fabric Controller Architecture v1](fabric-controller-architecture-v1.md)
-- [Atarix FPGA Fabric Architecture](fpga-fabric.md)
-- [Atarix Hardware Architecture](hardware.md)
-- [Atarix Rev A Hardware Baseline](rev-a-hardware-baseline.md)
-- [Atarix Supervisor Card Architecture v1](supervisor-card-v1.md)
-- [ULX3S Backplane Fabric Controller](ulx3s-backplane-controller.md)
+- [Atarix Bus Architecture](hardware/bus-architecture.md)
+- [Atarix Clock and Reset Specification](hardware/clock-reset-spec.md)
+- [Atarix CPU Card Architecture v1](hardware/cpu-card-architecture-v1.md)
+- [Atarix CPU Card Specification](hardware/cpu-card-spec.md)
+- [CPU-Local DMA Memory Architecture v1](hardware/cpu-local-dma-memory-v1.md)
+- [Fabric Controller Architecture v1](hardware/fabric-controller-architecture-v1.md)
+- [Atarix FPGA Fabric Architecture](hardware/fpga-fabric.md)
+- [Atarix Hardware Architecture](hardware/hardware.md)
+- [Atarix Rev A Hardware Baseline](hardware/rev-a-hardware-baseline.md)
+- [Atarix Supervisor Card Architecture v1](hardware/supervisor-card-v1.md)
+- [ULX3S Backplane Fabric Controller](hardware/ulx3s-backplane-controller.md)
 
 ### Design
 

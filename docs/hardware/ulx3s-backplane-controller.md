@@ -96,10 +96,10 @@ Using ULX3S early provides:
 This design note connects to:
 
 ```text
-docs/fpga-fabric.md
-docs/bus-architecture.md
-docs/backplane-spec.md
-docs/clock-reset-spec.md
+docs/hardware/fpga-fabric.md
+docs/hardware/bus-architecture.md
+docs/hardware/backplane-spec.md
+docs/hardware/clock-reset-spec.md
 docs/specifications/interrupt-architecture-v1.md
 docs/specifications/mailbox-protocol-v1.md
 docs/specifications/dma-engine-v1.md

@@ -332,7 +332,7 @@ docs/specifications/mailbox-protocol-v1.md
 docs/specifications/dma-engine-v1.md
 docs/capability-model.md
 docs/specifications/netboot-ntp-v1.md
-docs/supervisor-card-v1.md
+docs/hardware/supervisor-card-v1.md
 docs/address-space-architecture.md
 ```
 

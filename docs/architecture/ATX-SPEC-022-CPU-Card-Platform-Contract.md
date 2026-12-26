@@ -16,8 +16,8 @@ consolidates:
   - docs/specifications/interrupt-architecture-v1.md
   - docs/boot-sequence-v1.md
   - docs/boot-firmware-architecture-v1.md
-  - docs/cpu-card-architecture-v1.md
-  - docs/clock-reset-spec.md
+  - docs/hardware/cpu-card-architecture-v1.md
+  - docs/hardware/clock-reset-spec.md
 implements:
   - include/atarix/bib.h
   - include/atarix/discovery.h

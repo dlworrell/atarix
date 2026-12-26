@@ -244,10 +244,10 @@ These selections imply:
 ## Related Documents
 
 ```text
-docs/ulx3s-backplane-controller.md
-docs/supervisor-card-v1.md
-docs/cpu-card-architecture-v1.md
-docs/clock-reset-spec.md
+docs/hardware/ulx3s-backplane-controller.md
+docs/hardware/supervisor-card-v1.md
+docs/hardware/cpu-card-architecture-v1.md
+docs/hardware/clock-reset-spec.md
 docs/specifications/netboot-ntp-v1.md
 docs/specifications/diagnostic-access-v1.md
 docs/specifications/card-identity-eeprom.md

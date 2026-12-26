@@ -330,7 +330,7 @@ See:
 
 ```text
 docs/boot-sequence-v1.md
-docs/clock-reset-spec.md
+docs/hardware/clock-reset-spec.md
 ```
 
 ## Diagnostic Requirements
@@ -397,8 +397,8 @@ The supervisor may reset or configure the fabric controller, but it should not r
 See:
 
 ```text
-docs/ulx3s-backplane-controller.md
-docs/fpga-fabric.md
+docs/hardware/ulx3s-backplane-controller.md
+docs/hardware/fpga-fabric.md
 ```
 
 ## Initial Rev A Supervisor Recommendation

@@ -254,7 +254,7 @@ Current Rev A baseline selections:
 - **Networking:** early netboot and NTP support, likely using W5500 during bring-up
 - **Diagnostics:** extensive test points, logic-analyzer access, LEDs, DIP switches, and recovery controls
 
-See [Rev A Hardware Baseline](docs/rev-a-hardware-baseline.md).
+See [Rev A Hardware Baseline](docs/hardware/rev-a-hardware-baseline.md).
 
 ## ATARIX Public Headers
 

@@ -471,7 +471,7 @@ Single-Step or Gated Debug Clock
 See:
 
 ```text
-docs/clock-reset-spec.md
+docs/hardware/clock-reset-spec.md
 ```
 
 ## Interrupt Model

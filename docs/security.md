@@ -140,7 +140,7 @@ The supervisor may reset or quarantine Ring 0 failures, fabric failures, CPU-car
 See:
 
 ```text
-docs/supervisor-card-v1.md
+docs/hardware/supervisor-card-v1.md
 docs/management-anomaly-detection-v1.md
 ```
 
