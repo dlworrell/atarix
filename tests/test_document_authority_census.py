@@ -56,6 +56,20 @@ class PlacementTests(unittest.TestCase):
             bad = subprocess.run([sys.executable, str(script), str(root), "--strict"], capture_output=True, text=True)
             self.assertNotEqual(bad.returncode, 0)
 
+    def test_strict_cli_skips_copied_agent_skills_only(self):
+        script = ROOT / "scripts/document_authority_census.py"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "README.md").write_text("# demo\n")
+            (root / ".agents/skills/example").mkdir(parents=True)
+            (root / ".agents/skills/example/SKILL.md").write_text("# skill\n")
+            ok = subprocess.run([sys.executable, str(script), str(root), "--strict"], capture_output=True, text=True)
+            self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+            (root / ".other").mkdir()
+            (root / ".other/notes.md").write_text("stray\n")
+            bad = subprocess.run([sys.executable, str(script), str(root), "--strict"], capture_output=True, text=True)
+            self.assertNotEqual(bad.returncode, 0)
+
 
 if __name__ == "__main__":
     unittest.main()
