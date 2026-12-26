@@ -56,8 +56,10 @@ def problems(root: Path) -> list[str]:
     return found
 
 
-def main() -> int:
-    found = problems(Path(__file__).resolve().parents[1])
+def main(argv: list[str]) -> int:
+    """Check the given repository root, or this repository when none is given."""
+    root = Path(argv[1]) if len(argv) > 1 else Path(__file__).resolve().parents[1]
+    found = problems(root)
     for line in found:
         print(line)
     if found:
@@ -67,4 +69,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv))
