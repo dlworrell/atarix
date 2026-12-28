@@ -4,9 +4,9 @@ Workflow: Project Zero Inventory
 
 ## Counts
 
-- Full tracked file count: 420
-- Documentation candidate count: 264
-- docs/ tracked file count: 168
+- Full tracked file count: 423
+- Documentation candidate count: 266
+- docs/ tracked file count: 170
 
 ## Outputs
 
