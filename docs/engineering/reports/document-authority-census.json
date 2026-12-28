@@ -42,7 +42,7 @@
       "path": "docs/README.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 17241,
+      "size_bytes": 18176,
       "violation": false
     },
     {
@@ -61,15 +61,6 @@
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
       "size_bytes": 781,
-      "violation": false
-    },
-    {
-      "canonical_owner": "Atarix",
-      "location": "docs",
-      "path": "docs/adr/ADR-0001-ulx3s-selection.md",
-      "placement": "canonical",
-      "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 626,
       "violation": false
     },
     {
@@ -192,73 +183,82 @@
     {
       "canonical_owner": "Atarix",
       "location": "docs",
-      "path": "docs/adr/ADR-00X-capability-evaluation-model.md",
+      "path": "docs/adr/ADR-0020-ulx3s-selection.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 6795,
+      "size_bytes": 738,
       "violation": false
     },
     {
       "canonical_owner": "Atarix",
       "location": "docs",
-      "path": "docs/adr/ADR-00Y-service-oriented-resource-access.md",
+      "path": "docs/adr/ADR-0021-identity-trust-capability-separation.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4838,
+      "size_bytes": 2737,
       "violation": false
     },
     {
       "canonical_owner": "Atarix",
       "location": "docs",
-      "path": "docs/adr/ADR-00Z-core-architectural-doctrines.md",
+      "path": "docs/adr/ADR-0022-three-fabric-architecture.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4814,
+      "size_bytes": 4718,
       "violation": false
     },
     {
       "canonical_owner": "Atarix",
       "location": "docs",
-      "path": "docs/adr/ADR-AEMS-SQLite-Evidence-Index.md",
+      "path": "docs/adr/ADR-0023-discoverable-observable-testable-instrumentable-recoverable.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 7091,
+      "size_bytes": 4651,
       "violation": false
     },
     {
       "canonical_owner": "Atarix",
       "location": "docs",
-      "path": "docs/adr/ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE.md",
+      "path": "docs/adr/ADR-0024-ring-security-model.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4485,
+      "size_bytes": 6568,
       "violation": false
     },
     {
       "canonical_owner": "Atarix",
       "location": "docs",
-      "path": "docs/adr/ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md",
+      "path": "docs/adr/ADR-0025-capability-evaluation-model.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 2604,
+      "size_bytes": 6919,
       "violation": false
     },
     {
       "canonical_owner": "Atarix",
       "location": "docs",
-      "path": "docs/adr/ADR-RING-SECURITY-MODEL.md",
+      "path": "docs/adr/ADR-0026-service-oriented-resource-access.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 6437,
+      "size_bytes": 4967,
       "violation": false
     },
     {
       "canonical_owner": "Atarix",
       "location": "docs",
-      "path": "docs/adr/ADR-THREE-FABRIC-ARCHITECTURE.md",
+      "path": "docs/adr/ADR-0027-core-architectural-doctrines.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4591,
+      "size_bytes": 4939,
+      "violation": false
+    },
+    {
+      "canonical_owner": "Atarix",
+      "location": "docs",
+      "path": "docs/adr/ADR-0028-aems-sqlite-evidence-index.md",
+      "placement": "canonical",
+      "reason": "Approved Atarix documentation authority location.",
+      "size_bytes": 7214,
       "violation": false
     },
     {
@@ -267,7 +267,7 @@
       "path": "docs/adr/README.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4527,
+      "size_bytes": 5661,
       "violation": false
     },
     {
@@ -339,7 +339,7 @@
       "path": "docs/architecture/ATX-SPEC-003-Capability-Model.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4420,
+      "size_bytes": 5662,
       "violation": false
     },
     {
@@ -474,7 +474,7 @@
       "path": "docs/architecture/ATX-SPEC-020-Hardware-Mailbox-Integration-Notes.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 8732,
+      "size_bytes": 8905,
       "violation": false
     },
     {
@@ -501,7 +501,7 @@
       "path": "docs/architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 24536,
+      "size_bytes": 24595,
       "violation": false
     },
     {
@@ -519,7 +519,7 @@
       "path": "docs/architecture/ATX-SPEC-090-Atarix-Engineering-Management-System.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 1626,
+      "size_bytes": 1609,
       "violation": false
     },
     {
@@ -537,7 +537,7 @@
       "path": "docs/architecture/ATX-SPEC-092-Engineering-Release-and-Configuration-Management.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 10940,
+      "size_bytes": 10923,
       "violation": false
     },
     {
@@ -546,7 +546,7 @@
       "path": "docs/architecture/address-space-architecture.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 9836,
+      "size_bytes": 10045,
       "violation": false
     },
     {
@@ -564,7 +564,7 @@
       "path": "docs/architecture/boot-firmware-architecture-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4191,
+      "size_bytes": 4411,
       "violation": false
     },
     {
@@ -573,7 +573,7 @@
       "path": "docs/architecture/boot-sequence-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 6023,
+      "size_bytes": 7146,
       "violation": false
     },
     {
@@ -582,7 +582,7 @@
       "path": "docs/architecture/capability-model.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 9513,
+      "size_bytes": 9890,
       "violation": false
     },
     {
@@ -591,7 +591,16 @@
       "path": "docs/architecture/core-doctrines.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4836,
+      "size_bytes": 5322,
+      "violation": false
+    },
+    {
+      "canonical_owner": "Atarix",
+      "location": "docs",
+      "path": "docs/architecture/cpu/65c816-kernel-constraints.md",
+      "placement": "canonical",
+      "reason": "Approved Atarix documentation authority location.",
+      "size_bytes": 12638,
       "violation": false
     },
     {
@@ -618,7 +627,7 @@
       "path": "docs/architecture/directory-service.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 1496,
+      "size_bytes": 1657,
       "violation": false
     },
     {
@@ -633,10 +642,19 @@
     {
       "canonical_owner": "Atarix",
       "location": "docs",
+      "path": "docs/architecture/fabric/fabric-overview.md",
+      "placement": "canonical",
+      "reason": "Approved Atarix documentation authority location.",
+      "size_bytes": 9581,
+      "violation": false
+    },
+    {
+      "canonical_owner": "Atarix",
+      "location": "docs",
       "path": "docs/architecture/fabric-service-model-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3397,
+      "size_bytes": 3865,
       "violation": false
     },
     {
@@ -663,7 +681,7 @@
       "path": "docs/architecture/namespace-model.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 1491,
+      "size_bytes": 1740,
       "violation": false
     },
     {
@@ -672,7 +690,7 @@
       "path": "docs/architecture/object-model.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 1792,
+      "size_bytes": 1931,
       "violation": false
     },
     {
@@ -708,7 +726,7 @@
       "path": "docs/architecture/security.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 9121,
+      "size_bytes": 9659,
       "violation": false
     },
     {
@@ -717,7 +735,7 @@
       "path": "docs/architecture/service-model.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3650,
+      "size_bytes": 3900,
       "violation": false
     },
     {
@@ -735,7 +753,7 @@
       "path": "docs/architecture/timing-observability-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 7898,
+      "size_bytes": 7902,
       "violation": false
     },
     {
@@ -924,7 +942,7 @@
       "path": "docs/engineering/toolchain-and-build-strategy-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 6508,
+      "size_bytes": 6746,
       "violation": false
     },
     {
@@ -933,7 +951,7 @@
       "path": "docs/engineering/toolchain.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 1002,
+      "size_bytes": 1154,
       "violation": false
     },
     {
@@ -969,7 +987,7 @@
       "path": "docs/hardware/bus-architecture.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 6680,
+      "size_bytes": 6696,
       "violation": false
     },
     {
@@ -987,7 +1005,7 @@
       "path": "docs/hardware/cpu-card-architecture-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 13323,
+      "size_bytes": 13412,
       "violation": false
     },
     {
@@ -996,7 +1014,7 @@
       "path": "docs/hardware/cpu-card-spec.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 1326,
+      "size_bytes": 1584,
       "violation": false
     },
     {
@@ -1014,7 +1032,7 @@
       "path": "docs/hardware/fabric-controller-architecture-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3922,
+      "size_bytes": 4959,
       "violation": false
     },
     {
@@ -1023,7 +1041,7 @@
       "path": "docs/hardware/fpga-fabric.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 1996,
+      "size_bytes": 2230,
       "violation": false
     },
     {
@@ -1041,7 +1059,7 @@
       "path": "docs/hardware/rev-a-hardware-baseline.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 7368,
+      "size_bytes": 7364,
       "violation": false
     },
     {
@@ -1050,7 +1068,7 @@
       "path": "docs/hardware/supervisor-card-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 8576,
+      "size_bytes": 8598,
       "violation": false
     },
     {
@@ -1059,7 +1077,7 @@
       "path": "docs/hardware/ulx3s-backplane-controller.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3510,
+      "size_bytes": 3532,
       "violation": false
     },
     {
@@ -1095,7 +1113,7 @@
       "path": "docs/references/vega816-analysis.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 5516,
+      "size_bytes": 5529,
       "violation": false
     },
     {
@@ -1149,7 +1167,7 @@
       "path": "docs/reviews/Architecture-Review-004.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 13451,
+      "size_bytes": 13730,
       "violation": false
     },
     {
@@ -1176,7 +1194,7 @@
       "path": "docs/reviews/capability-sprint-1-review.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4258,
+      "size_bytes": 4259,
       "violation": false
     },
     {
@@ -1212,7 +1230,7 @@
       "path": "docs/roadmap/documentation-gaps.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4217,
+      "size_bytes": 5083,
       "violation": false
     },
     {
@@ -1239,7 +1257,7 @@
       "path": "docs/roadmap/specification-roadmap.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3517,
+      "size_bytes": 4474,
       "violation": false
     },
     {
@@ -1248,7 +1266,7 @@
       "path": "docs/specifications/abi-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4133,
+      "size_bytes": 4367,
       "violation": false
     },
     {
@@ -1275,7 +1293,7 @@
       "path": "docs/specifications/capability-record-format-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 5355,
+      "size_bytes": 5360,
       "violation": false
     },
     {
@@ -1284,7 +1302,7 @@
       "path": "docs/specifications/card-health-model-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4948,
+      "size_bytes": 4953,
       "violation": false
     },
     {
@@ -1293,7 +1311,7 @@
       "path": "docs/specifications/card-identity-eeprom.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 11878,
+      "size_bytes": 11907,
       "violation": false
     },
     {
@@ -1302,7 +1320,7 @@
       "path": "docs/specifications/cpu-observability-contract-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3625,
+      "size_bytes": 3635,
       "violation": false
     },
     {
@@ -1311,7 +1329,7 @@
       "path": "docs/specifications/data-model-and-endianness-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 5178,
+      "size_bytes": 9450,
       "violation": false
     },
     {
@@ -1320,7 +1338,7 @@
       "path": "docs/specifications/data-model-and-endianness.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 9701,
+      "size_bytes": 9955,
       "violation": false
     },
     {
@@ -1338,7 +1356,7 @@
       "path": "docs/specifications/discovery-rom-format-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 10154,
+      "size_bytes": 10237,
       "violation": false
     },
     {
@@ -1356,7 +1374,7 @@
       "path": "docs/specifications/dma-engine-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 8514,
+      "size_bytes": 8518,
       "violation": false
     },
     {
@@ -1365,7 +1383,7 @@
       "path": "docs/specifications/identity-eeprom-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 14174,
+      "size_bytes": 17073,
       "violation": false
     },
     {
@@ -1392,7 +1410,7 @@
       "path": "docs/specifications/memory-map.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3611,
+      "size_bytes": 4001,
       "violation": false
     },
     {
@@ -1410,7 +1428,7 @@
       "path": "docs/specifications/operation-id-registry-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 2590,
+      "size_bytes": 2595,
       "violation": false
     },
     {
@@ -1419,7 +1437,7 @@
       "path": "docs/specifications/register-map-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3277,
+      "size_bytes": 3601,
       "violation": false
     },
     {
@@ -1428,7 +1446,7 @@
       "path": "docs/specifications/resource-type-registry-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4008,
+      "size_bytes": 4013,
       "violation": false
     },
     {
@@ -1437,7 +1455,7 @@
       "path": "docs/specifications/service-directory-format-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3232,
+      "size_bytes": 3237,
       "violation": false
     },
     {
@@ -1446,7 +1464,7 @@
       "path": "docs/specifications/service-id-registry-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 4125,
+      "size_bytes": 4130,
       "violation": false
     },
     {
@@ -1464,7 +1482,7 @@
       "path": "docs/specifications/system-spec-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3102,
+      "size_bytes": 3493,
       "violation": false
     },
     {
@@ -1473,7 +1491,7 @@
       "path": "docs/specifications/trust-model-v1.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 3714,
+      "size_bytes": 3724,
       "violation": false
     },
     {
@@ -1500,7 +1518,7 @@
       "path": "docs/verification/ring-security-test-plan.md",
       "placement": "canonical",
       "reason": "Approved Atarix documentation authority location.",
-      "size_bytes": 6987,
+      "size_bytes": 7177,
       "violation": false
     },
     {
@@ -1688,11 +1706,11 @@
   "root": "/home/runner/work/atarix/atarix",
   "schema": "catalyst.atarix.document-authority-census.v2",
   "summary": {
-    "document_count": 187,
+    "document_count": 189,
     "locations": {
       ".github": 1,
       "LICENSES": 1,
-      "docs": 164,
+      "docs": 166,
       "include": 1,
       "project-zero": 4,
       "repository-root": 2,
@@ -1702,7 +1720,7 @@
       "tests": 2
     },
     "placements": {
-      "canonical": 168,
+      "canonical": 170,
       "colocated": 19
     },
     "strict_passed": true,
