@@ -2,7 +2,7 @@
 
 - Schema: `catalyst.atarix.document-authority-census.v2`
 - Repository: `dlworrell/atarix`
-- Documents found: `187`
+- Documents found: `189`
 - Placement violations: `0`
 - Strict authority check passed: `True`
 
@@ -17,7 +17,6 @@
 | `docs/README.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-0000-catylist-code-of-conduct.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-0001-fabric-centric-architecture.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
-| `docs/adr/ADR-0001-ulx3s-selection.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-0002-rp2350-selection.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-0003-local-cpu-bus.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-0009-observability-first.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
@@ -31,14 +30,15 @@
 | `docs/adr/ADR-0017-multi-cpu-private-memory-and-nubus-mechanisms.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/ADR-0019-lookup-accelerator-interface-contract.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
-| `docs/adr/ADR-00X-capability-evaluation-model.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
-| `docs/adr/ADR-00Y-service-oriented-resource-access.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
-| `docs/adr/ADR-00Z-core-architectural-doctrines.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
-| `docs/adr/ADR-AEMS-SQLite-Evidence-Index.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
-| `docs/adr/ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
-| `docs/adr/ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
-| `docs/adr/ADR-RING-SECURITY-MODEL.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
-| `docs/adr/ADR-THREE-FABRIC-ARCHITECTURE.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0020-ulx3s-selection.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0021-identity-trust-capability-separation.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0022-three-fabric-architecture.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0023-discoverable-observable-testable-instrumentable-recoverable.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0024-ring-security-model.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0025-capability-evaluation-model.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0026-service-oriented-resource-access.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0027-core-architectural-doctrines.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/adr/ADR-0028-aems-sqlite-evidence-index.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/adr/README.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/ATX-100/chapters/01-purpose-and-scope.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/ATX-100/chapters/09-system-layers.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
@@ -76,10 +76,12 @@
 | `docs/architecture/boot-sequence-v1.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/capability-model.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/core-doctrines.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/architecture/cpu/65c816-kernel-constraints.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/design-principles.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/design.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/directory-service.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/discovery-rom-and-slot-architecture-v1.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
+| `docs/architecture/fabric/fabric-overview.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/fabric-service-model-v1.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/fpga-instrumentation-testbench-services-v1.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
 | `docs/architecture/management-anomaly-detection-v1.md` | `docs` | `canonical` | `False` | `Atarix` | Approved Atarix documentation authority location. |
