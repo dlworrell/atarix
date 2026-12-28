@@ -103,7 +103,7 @@ See:
 
 ```text
 docs/specifications/dma-engine-v1.md
-docs/architecture/capability-model.md
+docs/architecture/ATX-SPEC-003-Capability-Model.md
 ```
 
 ### Vector Pull Rewrite

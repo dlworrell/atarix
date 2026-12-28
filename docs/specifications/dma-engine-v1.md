@@ -25,7 +25,7 @@ DMA operations require authorization.
 DMA descriptors follow:
 
 ```text
-docs/specifications/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness-v1.md
 ```
 
 All multi-byte fields are little-endian.

@@ -221,6 +221,6 @@ Ring -2 supervisor authority must retain enough visibility to diagnose and recov
 
 - identity-eeprom-v1.md
 - discovery-rom-format-v1.md
-- ADR-RING-SECURITY-MODEL.md
-- ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md
+- ADR-0024-ring-security-model.md
+- ADR-0021-identity-trust-capability-separation.md
 - capability-record-format-v1.md

@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:8e1100c9-bd85-4a86-a190-05c35469d3c4
 
 ## Status
 
-Adopted register specification for Rev B and Rev C development.
+Adopted register specification for Rev B and Rev C development. Superseded in part by [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md) for the Rev A emulation profile. Where the two differ, such as the interrupt controller and the wider mailbox and discovery registers, ATX-SPEC-022 applies. Whether to update or retire this document is an open question there.
 
 This document defines the first stable hardware/software contract between the W65C816, supervisor controller, FPGA fabric, diagnostics, and future operating-system services.
 

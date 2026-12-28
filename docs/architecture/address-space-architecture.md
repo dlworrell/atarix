@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:f988bd64-ee04-4199-81f6-820e57c8a344
 
 ## Status
 
-Adopted architectural specification.
+Adopted architectural specification. Its candidate CPU-local regions are a long-term sketch. For the first CPU card, [ATX-SPEC-022](ATX-SPEC-022-CPU-Card-Platform-Contract.md) gives the address map, and it applies where the two differ.
 
 This document defines the long-term organization of CPU-local address spaces, fabric resources, memory-service objects, DMA windows, discovery services, mailboxes, future accelerators, and future 32-bit / 64-bit CPU cards.
 
@@ -23,7 +23,7 @@ This document defines the larger architectural model that future revisions shoul
 Address-space definitions follow:
 
 ```text
-docs/specifications/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness-v1.md
 ```
 
 All architecture-defined multi-byte fields are little-endian.
@@ -254,7 +254,7 @@ Discovery information should be readable without enabling advanced services.
 See:
 
 ```text
-docs/specifications/discovery-rom-format.md
+docs/specifications/discovery-rom-format-v1.md
 ```
 
 ## Region 6 - Accelerator Windows
@@ -466,7 +466,7 @@ Storage Service Objects
 See:
 
 ```text
-docs/specifications/discovery-rom-format.md
+docs/specifications/discovery-rom-format-v1.md
 ```
 
 ## Design Rules Summary

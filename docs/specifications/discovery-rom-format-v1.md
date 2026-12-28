@@ -472,7 +472,7 @@ Version = 0x0001
 Length  = 8
 ```
 
-END shall be the last record and shall be exactly 8 bytes long. An image whose Total Length extends past END is invalid.
+END shall be the last record and shall be exactly 8 bytes long. An image whose Total Length extends past END is invalid. `tests/discovery/test_discovery_record_bounds.c` checks both rules.
 
 ## Forbidden Contents
 
@@ -546,6 +546,6 @@ Signed discovery images
 - cpu-observability-contract-v1.md
 - supervisor-observability-contract-v1.md
 - fpga-instrumentation-testbench-services-v1.md
-- ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md
-- ADR-THREE-FABRIC-ARCHITECTURE.md
-- ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE.md
+- ADR-0021-identity-trust-capability-separation.md
+- ADR-0022-three-fabric-architecture.md
+- ADR-0023-discoverable-observable-testable-instrumentable-recoverable.md

@@ -203,4 +203,4 @@ Directory entries describe authorized binding results after capability and ring 
 - service-id-registry-v1.md
 - capability-record-format-v1.md
 - trust-model-v1.md
-- ADR-RING-SECURITY-MODEL.md
+- ADR-0024-ring-security-model.md

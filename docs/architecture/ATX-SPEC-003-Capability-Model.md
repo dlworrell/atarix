@@ -86,6 +86,23 @@ RECOVER
 
 Operation names are architectural names. Their wire-format encodings are implementation details.
 
+## Capability Classes
+
+A capability controls one class of resource. These are the classes and the operations that are specific to them:
+
+| Class | Controls | Specific operations |
+|---|---|---|
+| Memory | A memory range, window or memory-service object | Read, write, execute, map window, make visible to DMA |
+| DMA | The DMA engine | Submit descriptor, manage queue, move data in one or both directions |
+| Mailbox | A mailbox endpoint | Send, receive, administer |
+| Device | A device's registers | Defined by the device's service |
+| Fabric | Fabric services such as discovery, interrupt routing, DMA and mailbox routing | Read, configure |
+| Memory service | Managed memory that may exceed the CPU-local address space | Allocate, map window, pin for DMA, revoke mapping |
+| Storage service | Persistent storage | Read and write extent, create, delete, snapshot |
+| Accelerator | Jobs on an accelerator | Submit job, read results, manage queue, grant DMA window |
+
+A DMA transfer needs a DMA capability and a capability for each of its source and destination. An accelerator job receives narrow memory grants, which are revoked when the job ends.
+
 ## Capability And Ring Interaction
 
 Rings provide coarse-grained security boundaries.
@@ -187,7 +204,7 @@ Compatibility must not become an ambient authority bridge.
 
 ## Required Future Work
 
-- Define concrete capability wire format.
+- Extend the wire format in [Capability Record Format v1](../specifications/capability-record-format-v1.md) where a class needs it.
 - Define capability identity versus capability record identity.
 - Define revocation graph semantics.
 - Define capability serialization rules.

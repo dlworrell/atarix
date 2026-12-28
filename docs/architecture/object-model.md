@@ -6,6 +6,10 @@ Catalyst-File-ID: urn:uuid:7f7b9d56-60f1-4cd2-ac7c-a53fe5ec7762
 
 # Atarix Object Model
 
+## Status
+
+Superseded by [ATX-SPEC-006 Object Model](ATX-SPEC-006-Object-Model.md). This document is kept as a record of the first draft.
+
 ## Purpose
 
 The Object Model defines the fundamental unit of identity, authority, naming, ownership, communication, and resource management within Atarix.

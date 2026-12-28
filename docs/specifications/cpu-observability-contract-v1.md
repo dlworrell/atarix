@@ -244,5 +244,5 @@ The observability layer must remain useful when:
 - supervisor-observability-contract-v1.md
 - fpga-instrumentation-testbench-services-v1.md
 - cpu-validation-strategy-v1.md
-- ADR-THREE-FABRIC-ARCHITECTURE.md
-- ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE.md
+- ADR-0022-three-fabric-architecture.md
+- ADR-0023-discoverable-observable-testable-instrumentable-recoverable.md
