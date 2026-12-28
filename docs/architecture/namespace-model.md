@@ -6,6 +6,10 @@ Catalyst-File-ID: urn:uuid:53756892-553b-4bc6-8cd1-2ccd097279ee
 
 # Atarix Namespace Model
 
+## Status
+
+Superseded by [ATX-SPEC-007 Namespace Model](ATX-SPEC-007-Namespace-Model.md), which also changes the top-level names: `/service` and `/device` instead of `services/` and `devices/`. This document is kept as a record of the first draft.
+
 ## Purpose
 
 The Namespace Model defines how human-readable names resolve to Atarix objects.

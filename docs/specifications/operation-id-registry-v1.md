@@ -126,5 +126,5 @@ Operation IDs are allocated by registry update.
 ## Related Documents
 
 - capability-record-format-v1.md
-- ADR-RING-SECURITY-MODEL.md
+- ADR-0024-ring-security-model.md
 - service-directory-format-v1.md

@@ -6,6 +6,10 @@ Catalyst-File-ID: urn:uuid:e0c6c165-7b45-4a2e-b7b4-33e756e0161b
 
 # ATARIX Memory Map
 
+## Status
+
+Superseded in part by [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md), which gives the address map that software uses. Where the two differ, ATX-SPEC-022 applies: `$008000-$00BFFF` is RAM, and CPU-local RAM runs from `$010000` to `$EFFFFF`. This document still holds the design rules, the W5500 window planned for Rev B and the DMA visibility rules.
+
 ## Purpose
 
 This document captures the first-pass ATARIX memory-map plan. It is intentionally conservative for Rev A and leaves room for FPGA-mediated banking, device windows, DMA control, and capability enforcement in later revisions.

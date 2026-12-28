@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:c8199925-9c8a-4d0c-aeba-cbf4d48033b0
 
 ## Status
 
-The record layout below is superseded by [Identity EEPROM v1](identity-eeprom-v1.md), which `include/atarix/identity_eeprom.h` implements. The two layouts are not compatible. The minimum management objects and the write policy are still current. The status it had before:
+Superseded by [Identity EEPROM v1](identity-eeprom-v1.md), which `include/atarix/identity_eeprom.h` implements and which now holds the management objects and the write policy. The two record layouts are not compatible. This document is kept as a record of the first design. The status it had before:
 
 Adopted architecture specification.
 

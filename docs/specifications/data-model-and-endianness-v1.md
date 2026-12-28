@@ -48,9 +48,41 @@ The W65C816 is little-endian, and keeping the full architecture little-endian av
 
 Future processor cards that use a different native byte order must adapt at the CPU-card boundary and present ATARIX-defined structures in little-endian form.
 
+## CPU Width Is Not System Width
+
+The W65C816 has 8-bit and 16-bit registers and a 24-bit address space. Atarix also has an FPGA fabric, mailbox protocols, DMA descriptors, supervisor logs, memory-service objects and, later, 32-bit and 64-bit processors. Those formats use 8-bit, 16-bit, 24-bit, 32-bit and 64-bit fields as each one needs.
+
+## Integer Widths
+
+```text
+u8   Unsigned 8-bit integer
+u16  Unsigned 16-bit integer
+u24  Unsigned 24-bit integer
+u32  Unsigned 32-bit integer
+u64  Unsigned 64-bit integer
+```
+
+Avoid signed integers in hardware-facing protocols unless the format needs them.
+
+## Address Classes
+
+```text
+W65C816 CPU-local address   u24
+Future 32-bit CPU address   u32
+Future 64-bit CPU address   u64
+Fabric register offset      u32
+Fabric address              u64
+Resource, service and DMA handles   u64
+Memory object identifier    u64
+Memory object offset        u64
+Persistent storage offset   u64
+```
+
+A u24 field is never a universal Atarix address.
+
 ## CPU-Local Address Model
 
-The W65C816 CPU-local address model is 24-bit.
+The W65C816 CPU-local address model is 24-bit. A u24 address is stored least significant byte first.
 
 Use type name:
 
@@ -155,6 +187,76 @@ records        aligned to 8 bytes where practical
 
 Discovery ROM and Identity EEPROM formats may use compact layouts, but must define alignment explicitly.
 
+W65C816 firmware must not assume that a structure from outside is aligned unless its specification guarantees it.
+
+## Length Fields
+
+Choose the width of a length field by the size the resource can reach:
+
+| Width | Use |
+|---|---|
+| u16 | Small local records: TLV records, short names, compact firmware tables |
+| u32 | Transfers and images: DMA transfer length, boot image length, extended mailbox payload length, fabric buffer size |
+| u64 | Persistent or large resources: memory-service object size, storage extent, large accelerator buffer, large byte offset |
+
+A format that starts with a u32 length and may need more later reserves one value:
+
+```text
+u32 length != $FFFFFFFF
+    the length is this value
+
+u32 length == $FFFFFFFF
+    the length follows as u64
+```
+
+A format that is expected to describe large resources from the start uses u64 directly, without this form.
+
+## Timestamps
+
+A timestamp is u64. No format uses a 32-bit time.
+
+| Kind | Meaning | Use |
+|---|---|---|
+| Wall-clock time | Microseconds since the Unix epoch, 1970-01-01 00:00:00 UTC. Zero means the time is not known | Identity and provisioning records, maintenance and audit records |
+| Monotonic time | Microseconds on the fabric monotonic timer. It is comparable only within one power cycle | Deadlines, watchdogs, measurements, traces and fault logs |
+
+Each specification says which kind each of its fields holds. A format that needs another tick rate says so. [Timing and Observability](../architecture/timing-observability-v1.md) defines the clocks and rules out wall-clock time for scheduling.
+
+## Reserved Fields
+
+A writer sets reserved fields to zero. A reader ignores them, unless a later specification defines them or the format's own specification says to reject a nonzero value.
+
+## Versioning
+
+A binary format includes a version field, or its parent structure defines the version.
+
+- A major version change may break compatibility.
+- A minor version change is backward compatible.
+- A reader ignores unknown optional fields.
+- A reader fails on unknown mandatory fields.
+
+## Registers Wider Than the CPU Access
+
+A fabric register may hold an 8-bit, 16-bit, 32-bit or 64-bit value. When it is wider than one CPU access, its register block defines:
+
+- the access order
+- whether a read latches a snapshot
+- whether a write takes effect on the final byte
+- whether a partial write is legal
+
+This matters most for 64-bit counters, timestamps, large address registers and capability identifiers.
+
+## Memory-Service Objects
+
+An object has a u64 identifier and a u64 size. The W65C816 maps part of it through a 16 KiB, 32 KiB or 64 KiB window. A later CPU card may map more of the same object without a change to the object model.
+
+```text
+Memory object ID   u64
+Object size        u64
+Window offset      u64
+Window length      u16 or u32, depending on the aperture
+```
+
 ## Integer Type Names
 
 Preferred architectural type names:
@@ -204,3 +306,7 @@ Therefore:
 The W65C816 is a first-class ATARIX CPU node, but it does not define the width of the whole machine.
 
 The Fabric Northbridge defines the system-level transport and resource model.
+
+## History
+
+This document includes the width, length, timestamp, reserved-field, version and register rules of the earlier [Data Model and Endianness](data-model-and-endianness.md), which it supersedes. The earlier document preferred seconds for wall-clock time. This one uses microseconds, as [Identity EEPROM v1](identity-eeprom-v1.md) and `include/atarix/identity_eeprom.h` do.

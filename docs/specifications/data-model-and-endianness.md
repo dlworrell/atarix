@@ -8,6 +8,8 @@ Catalyst-File-ID: urn:uuid:2e022ed8-2d91-482e-a574-a215bc0cc90e
 
 ## Status
 
+Superseded by [Data Model and Endianness v1](data-model-and-endianness-v1.md), which now holds these rules. Wall-clock timestamps are in microseconds there, not seconds. This document is kept as a record of the first version. The status it had before:
+
 Adopted architecture specification.
 
 This document defines the binary data model for ATARIX architecture-defined structures, including byte order, integer widths, address widths, length fields, identifiers, timestamps, and future 32-bit / 64-bit expansion rules.

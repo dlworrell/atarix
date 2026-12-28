@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ECP5 build smoke test for the ATX-SPEC-020 lookup path.
 #
-# Synthesizes, places and routes for the ADR-0001 part (ULX3S, LFE5U-85F,
+# Synthesizes, places and routes for the ADR-0020 part (ULX3S, LFE5U-85F,
 # CABGA381, speed grade 6) against the board's 25 MHz oscillator, and writes a
 # utilization and timing summary.
 #

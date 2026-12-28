@@ -6,6 +6,10 @@ Catalyst-File-ID: urn:uuid:bbb62ca0-9b80-4fe5-88eb-665799facf8b
 
 # ATARIX Toolchain Strategy
 
+## Status
+
+Superseded by [Toolchain and Build Strategy v1](toolchain-and-build-strategy-v1.md). This document is kept as a record of the first draft.
+
 ## Goals
 
 Use open and maintainable tools wherever practical.

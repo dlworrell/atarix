@@ -6,6 +6,10 @@ Catalyst-File-ID: urn:uuid:1a8f9cff-883e-41c7-a975-272315c34642
 
 # Boot Firmware and BIOS Architecture v1
 
+## Status
+
+Superseded by [Boot Sequence v1](boot-sequence-v1.md), which now holds the CPU initialization steps, the kernel image header and the hand-off conditions. This document is kept as a record of the first draft.
+
 ## Purpose
 
 This document defines the firmware, BIOS, and boot architecture for ATARIX systems.

@@ -36,14 +36,15 @@ Read these in order:
 
 1. [ATX-100](architecture/ATX-100/index.md), the master architecture reference.
 2. [Security doctrine](doctrine/ARC-SEC.md), the rules every part follows.
-3. [Three fabrics](adr/ADR-THREE-FABRIC-ARCHITECTURE.md) and [ring security](adr/ADR-RING-SECURITY-MODEL.md), the two decisions that shape the rest.
+3. [Three fabrics](adr/ADR-0022-three-fabric-architecture.md) and [ring security](adr/ADR-0024-ring-security-model.md), the two decisions that shape the rest.
 4. [ATX-SPEC-022](architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md), what software sees on the first CPU card.
 
 Then continue by subject:
 
 - **Firmware:** [boot sequence](architecture/boot-sequence-v1.md), [Boot Information Block](specifications/boot-information-block-v1.md) and the [monitor](../src/firmware/monitor/README.md).
 - **Library code:** [Discovery ROM format](specifications/discovery-rom-format-v1.md), [capability records](specifications/capability-record-format-v1.md) and the [mailbox protocol](specifications/mailbox-protocol-v1.md).
-- **FPGA:** [ATX-SPEC-020](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md) and the [RTL checks](verification/ATX-SPEC-020-rtl-ci.md).
+- **Kernel:** [65C816 constraints](architecture/cpu/65c816-kernel-constraints.md) and [Boot Information Block](specifications/boot-information-block-v1.md).
+- **FPGA:** [fabric overview](architecture/fabric/fabric-overview.md), [ATX-SPEC-020](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md) and the [RTL checks](verification/ATX-SPEC-020-rtl-ci.md).
 - **Hardware:** [Rev A baseline](hardware/rev-a-hardware-baseline.md) and [CPU card architecture](hardware/cpu-card-architecture-v1.md).
 - **Contributing:** [development principles](engineering/ATARIX-DEV-001-development-principles.md), [engineering gate](engineering/Engineering-Gate.md) and [testing strategy](verification/testing-strategy.md).
 
@@ -55,7 +56,7 @@ Take the first line that fits:
 2. Code or hardware must match it bit for bit, such as a format, register, identifier or protocol: `docs/specifications/`.
 3. It describes a board, card, clock or connector: `docs/hardware/`.
 4. It describes how parts of the system fit together, or is a numbered ATX-SPEC model: `docs/architecture/`.
-5. It explores a question that is not settled: `docs/research/`.
+5. It explores a question that is not settled: `docs/research/`. Notes from the `idea-refine` agent skill go here too, not in the `docs/ideas/` folder that the skill suggests.
 6. It explains an outside design or past reasoning: `docs/references/`.
 7. It says how something is tested, or what a check covers: `docs/verification/`.
 8. It says how work is done: `docs/engineering/`.
@@ -92,7 +93,7 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [ATX-SPEC-016 Supervisor Management Fabric](architecture/ATX-SPEC-016-Supervisor-Management-Fabric.md)
 - [ATX-SPEC-018 Recovery and Reconciliation Model](architecture/ATX-SPEC-018-Recovery-and-Reconciliation-Model.md)
 - [ATX-SPEC-019 Service Model](architecture/ATX-SPEC-019-Service-Model.md)
-- [ATX-SPEC-020 Hardware Mailbox Integration Notes](architecture/ATX-SPEC-020-Hardware-Mailbox-Integration-Notes.md)
+- [ATX-SPEC-020-N1 Hardware Mailbox Integration Notes](architecture/ATX-SPEC-020-Hardware-Mailbox-Integration-Notes.md)
 - [ATX-SPEC-020 Hash Table and Lookup Acceleration Model](architecture/ATX-SPEC-020-Hash-Table-and-Lookup-Acceleration-Model.md)
 - [ATX-SPEC-021 Memory and Data Movement Model](architecture/ATX-SPEC-021-Memory-and-Data-Movement-Model.md)
 - [ATX-SPEC-022 CPU Card Platform Contract (Rev A emulation profile)](architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md)
@@ -102,24 +103,26 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [ATX-SPEC-092: Engineering Release and Configuration Management](architecture/ATX-SPEC-092-Engineering-Release-and-Configuration-Management.md)
 - [Atarix Address Space Architecture](architecture/address-space-architecture.md)
 - [Atarix Architecture Review Checklist](architecture/architecture-review-checklist.md)
-- [Boot Firmware and BIOS Architecture v1](architecture/boot-firmware-architecture-v1.md)
+- [Boot Firmware and BIOS Architecture v1](architecture/boot-firmware-architecture-v1.md) (superseded by Boot Sequence v1)
 - [Atarix Boot Sequence v1](architecture/boot-sequence-v1.md)
-- [Atarix Capability Model](architecture/capability-model.md)
+- [Atarix Capability Model](architecture/capability-model.md) (superseded by ATX-SPEC-003)
+- [65C816 Constraints on the Kernel](architecture/cpu/65c816-kernel-constraints.md)
+- [Fabric Overview](architecture/fabric/fabric-overview.md)
 - [Atarix Core Doctrines](architecture/core-doctrines.md)
 - [Atarix Design Principles](architecture/design-principles.md)
 - [Atarix Architecture Design Document](architecture/design.md)
-- [Atarix Directory Service Architecture](architecture/directory-service.md)
+- [Atarix Directory Service Architecture](architecture/directory-service.md) (superseded by ATX-SPEC-008)
 - [Discovery ROM and Slot Architecture v1](architecture/discovery-rom-and-slot-architecture-v1.md)
-- [Fabric Service Model v1](architecture/fabric-service-model-v1.md)
+- [Fabric Service Model v1](architecture/fabric-service-model-v1.md) (superseded by ATX-SPEC-019)
 - [FPGA Instrumentation and Testbench Services v1](architecture/fpga-instrumentation-testbench-services-v1.md)
 - [Atarix Management Anomaly Detection v1](architecture/management-anomaly-detection-v1.md)
-- [Atarix Namespace Model](architecture/namespace-model.md)
-- [Atarix Object Model](architecture/object-model.md)
+- [Atarix Namespace Model](architecture/namespace-model.md) (superseded by ATX-SPEC-007)
+- [Atarix Object Model](architecture/object-model.md) (superseded by ATX-SPEC-006)
 - [Atarix Operating System Architecture](architecture/os-architecture.md)
 - [Atarix Architectural Pillars](architecture/pillars.md)
 - [Atarix Routing and Message Transport Design Notes](architecture/routing-design-notes.md)
 - [Atarix Security Architecture](architecture/security.md)
-- [Atarix Service Model](architecture/service-model.md)
+- [Atarix Service Model](architecture/service-model.md) (superseded by ATX-SPEC-019)
 - [Atarix Software Architecture](architecture/software.md)
 - [Atarix Timing and Observability Architecture v1](architecture/timing-observability-v1.md)
 
@@ -132,10 +135,10 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [Atarix Boot Information Block v1](specifications/boot-information-block-v1.md)
 - [Capability Record Format v1](specifications/capability-record-format-v1.md)
 - [Card Health Model v1](specifications/card-health-model-v1.md)
-- [Atarix Card Identity EEPROM](specifications/card-identity-eeprom.md) (record layout superseded by Identity EEPROM v1)
+- [Atarix Card Identity EEPROM](specifications/card-identity-eeprom.md) (superseded by Identity EEPROM v1)
 - [CPU Observability Contract v1](specifications/cpu-observability-contract-v1.md)
 - [Data Model and Endianness v1](specifications/data-model-and-endianness-v1.md)
-- [Atarix Data Model and Endianness](specifications/data-model-and-endianness.md)
+- [Atarix Data Model and Endianness](specifications/data-model-and-endianness.md) (superseded by Data Model and Endianness v1)
 - [Atarix Diagnostic Access v1](specifications/diagnostic-access-v1.md)
 - [Discovery ROM Format v1](specifications/discovery-rom-format-v1.md)
 - [Atarix Discovery ROM Format](specifications/discovery-rom-format.md) (superseded by Discovery ROM Format v1)
@@ -143,10 +146,10 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [Identity EEPROM v1](specifications/identity-eeprom-v1.md)
 - [Atarix Interrupt Architecture v1](specifications/interrupt-architecture-v1.md)
 - [Atarix Mailbox Protocol v1](specifications/mailbox-protocol-v1.md)
-- [Atarix Memory Map](specifications/memory-map.md)
+- [Atarix Memory Map](specifications/memory-map.md) (superseded in part by ATX-SPEC-022)
 - [Atarix Netboot and NTP Boot Services v1](specifications/netboot-ntp-v1.md)
 - [Operation ID Registry v1](specifications/operation-id-registry-v1.md)
-- [Atarix Register Map v1](specifications/register-map-v1.md)
+- [Atarix Register Map v1](specifications/register-map-v1.md) (superseded in part by ATX-SPEC-022)
 - [Resource Type Registry v1](specifications/resource-type-registry-v1.md)
 - [Service Directory Format v1](specifications/service-directory-format-v1.md)
 - [Service ID Registry v1](specifications/service-id-registry-v1.md)
@@ -163,10 +166,10 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [Atarix Bus Architecture](hardware/bus-architecture.md)
 - [Atarix Clock and Reset Specification](hardware/clock-reset-spec.md)
 - [Atarix CPU Card Architecture v1](hardware/cpu-card-architecture-v1.md)
-- [Atarix CPU Card Specification](hardware/cpu-card-spec.md)
+- [Atarix CPU Card Specification](hardware/cpu-card-spec.md) (superseded by CPU Card Architecture v1)
 - [CPU-Local DMA Memory Architecture v1](hardware/cpu-local-dma-memory-v1.md)
 - [Fabric Controller Architecture v1](hardware/fabric-controller-architecture-v1.md)
-- [Atarix FPGA Fabric Architecture](hardware/fpga-fabric.md)
+- [Atarix FPGA Fabric Architecture](hardware/fpga-fabric.md) (superseded by Fabric Controller Architecture v1)
 - [Atarix Hardware Architecture](hardware/hardware.md)
 - [Atarix Rev A Hardware Baseline](hardware/rev-a-hardware-baseline.md)
 - [Atarix Supervisor Card Architecture v1](hardware/supervisor-card-v1.md)
@@ -227,7 +230,7 @@ A README that explains one code directory stays beside that code. Do not put doc
 - [Generated report pull-request publication: rejection and recovery](engineering/reports/publisher-pr-publication-2026-10-26.md)
 - [Secure C/C++ Profile](engineering/SECURE-C-CXX.md)
 - [Toolchain and Build Strategy v1](engineering/toolchain-and-build-strategy-v1.md)
-- [Atarix Toolchain Strategy](engineering/toolchain.md)
+- [Atarix Toolchain Strategy](engineering/toolchain.md) (superseded by Toolchain and Build Strategy v1)
 
 ### Verification
 

@@ -50,7 +50,7 @@ Recommended host-side tools:
 - Python for build glue, image construction, and test harnesses
 - 64TASS for practical W65C816 assembly
 - WDC tools as a vendor-reference option
-- Verilator or other HDL simulation tooling where practical
+- Verilator and Icarus Verilog for HDL simulation
 - Yosys / nextpnr / ECP5 FPGA tooling for ULX3S bring-up
 - Serial-console tools
 - ROM-image and disk-image construction utilities
@@ -61,9 +61,11 @@ Autotools-style components such as m4, autoconf, automake, bison, flex, and binu
 
 ### 64TASS
 
-64TASS is the practical near-term assembler choice for W65C816 firmware and monitor development.
+64TASS was chosen first as the practical near-term assembler for W65C816 firmware and monitor development.
 
-Use it for:
+The ROM monitor that exists today is written for ca65 from the cc65 suite, not 64TASS. Its [README](../../src/firmware/monitor/README.md) gives the build steps.
+
+Whether later firmware uses ca65 or 64TASS is not decided. The assembler is needed for:
 
 - Reset vectors
 - CPU initialization

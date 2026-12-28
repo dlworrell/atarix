@@ -4,7 +4,9 @@ SPDX-License-Identifier: Apache-2.0
 Catalyst-File-ID: urn:uuid:3ea4c913-bf9d-4fc7-a701-6f633e8bb5a1
 -->
 
-# ADR: SQLite as the AEMS Engineering Evidence Index
+# ADR-0028: SQLite as the AEMS Engineering Evidence Index
+
+Formerly `ADR-AEMS-SQLite-Evidence-Index`. The record received this number on 2026-12-26; its decision is unchanged.
 
 Status: Accepted (direction only; rollout gated)
 Date: 2026-10-18

@@ -6,6 +6,10 @@ Catalyst-File-ID: urn:uuid:9f4f51bb-d850-484c-b325-6d8cc00b0ea9
 
 # ATARIX FPGA Fabric Architecture
 
+## Status
+
+Superseded by [Fabric Controller Architecture v1](fabric-controller-architecture-v1.md), which now holds its address decode, timers, registers and documentation rule. This document is kept as a record of the first draft.
+
 ## Purpose
 
 The FPGA fabric serves as the evolutionary bridge between a simple W65C816 computer and a modular workstation architecture.

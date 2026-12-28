@@ -398,7 +398,7 @@ See:
 
 ```text
 docs/hardware/ulx3s-backplane-controller.md
-docs/hardware/fpga-fabric.md
+docs/hardware/fabric-controller-architecture-v1.md
 ```
 
 ## Initial Rev A Supervisor Recommendation

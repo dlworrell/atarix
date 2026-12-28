@@ -4,7 +4,9 @@ SPDX-License-Identifier: Apache-2.0
 Catalyst-File-ID: urn:uuid:ecbc02a1-f879-4071-a923-6686f293d3f1
 -->
 
-# ADR: Discoverable, Observable, Testable, Instrumentable, Recoverable
+# ADR-0023: Discoverable, Observable, Testable, Instrumentable, Recoverable
+
+Formerly `ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE`. The record received this number on 2026-12-26; its decision is unchanged.
 
 Status: Accepted
 
@@ -217,8 +219,8 @@ This doctrine:
 
 ## Related ADRs
 
-- ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md
-- ADR-THREE-FABRIC-ARCHITECTURE.md
+- ADR-0021-identity-trust-capability-separation.md
+- ADR-0022-three-fabric-architecture.md
 
 ## Guiding Principle
 

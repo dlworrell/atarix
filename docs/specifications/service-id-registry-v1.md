@@ -190,6 +190,6 @@ Service IDs are allocated by registry update.
 
 - discovery-rom-format-v1.md
 - resource-type-registry-v1.md
-- ADR-RING-SECURITY-MODEL.md
+- ADR-0024-ring-security-model.md
 - capability-record-format-v1.md
 - service-directory-format-v1.md

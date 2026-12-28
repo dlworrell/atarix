@@ -272,7 +272,7 @@ Privileged instrumentation stimulus
 
 - discovery-rom-format-v1.md
 - trust-model-v1.md
-- ADR-RING-SECURITY-MODEL.md
+- ADR-0024-ring-security-model.md
 - resource-type-registry-v1.md
 - service-id-registry-v1.md
 - service-directory-format-v1.md

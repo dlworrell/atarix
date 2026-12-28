@@ -33,11 +33,13 @@ CPU Card
 
 The Fabric Controller shall provide:
 
+- Address decode, chip selects and address windows
 - Endpoint routing
 - Service routing
 - Mailbox transport
 - DMA services
 - Interrupt routing
+- Timers: system tick, benchmark timing and watchdog support
 - Memory services
 - Resource discovery support
 - Multi-processor coordination
@@ -141,6 +143,12 @@ Interrupt Source
 
 This enables future multi-processor systems.
 
+The router prioritizes, masks and routes sources, and reports their state. [Interrupt Architecture v1](../specifications/interrupt-architecture-v1.md) defines the registers.
+
+## Bus Arbitration and Isolation
+
+Later revisions of the Fabric Controller arbitrate between bus owners, isolate a failed device, and help enforce capabilities.
+
 ## Memory Services
 
 The Fabric Controller provides memory service abstractions.
@@ -207,6 +215,14 @@ The Fabric Controller should expose:
 - Trace facilities
 
 System observability is a primary design goal.
+
+## Documentation Rule
+
+Every register, mailbox, interrupt route and DMA mechanism in the FPGA is described by a stable specification. The [register map](../specifications/register-map-v1.md) and [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md) hold the registers: system control, interrupt controller, mailboxes, DMA, timers, discovery and performance counters.
+
+## Why the ECP5
+
+The ULX3S and its ECP5 have open-source tools, strong community support, enough logic and long-term availability. [ADR-0020](../adr/ADR-0020-ulx3s-selection.md) records the choice.
 
 ## Design Goals
 

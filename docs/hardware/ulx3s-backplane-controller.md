@@ -96,7 +96,7 @@ Using ULX3S early provides:
 This design note connects to:
 
 ```text
-docs/hardware/fpga-fabric.md
+docs/hardware/fabric-controller-architecture-v1.md
 docs/hardware/bus-architecture.md
 docs/hardware/backplane-spec.md
 docs/hardware/clock-reset-spec.md

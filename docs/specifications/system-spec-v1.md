@@ -10,7 +10,7 @@ Catalyst-File-ID: urn:uuid:47849e48-b891-4d70-bfd3-a89d3ed8385e
 
 Adopted engineering specification for Rev A and Rev B development.
 
-This document serves as the authoritative reference until superseded by later revisions.
+This document sets the objectives and scope of the first two revisions. Where a later specification covers a subject in detail, that specification applies. For what software sees on the CPU card, that is [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md).
 
 ---
 
@@ -60,11 +60,12 @@ Clock targets:
 ```text
 $000000-$0000FF Direct page
 $000100-$0001FF Stack
-$000200-$007FFF General RAM
-$008000-$00BFFF Expansion window
+$000200-$00BFFF General RAM
 $00C000-$00DFFF I/O window
 $00E000-$00FFFF ROM
 ```
+
+This is bank `$00` of the map in ATX-SPEC-022, which also covers the other banks. An earlier version of this section kept `$008000-$00BFFF` as an expansion window. ATX-SPEC-022 makes it RAM, because the window had no defined user.
 
 Vector table remains in ROM.
 
