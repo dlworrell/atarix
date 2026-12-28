@@ -8,6 +8,8 @@ Catalyst-File-ID: urn:uuid:58ac45fc-3a1d-4ebf-8fb3-cf4dde095d6b
 
 Status: Baseline
 
+[ADR-0027](../adr/ADR-0027-core-architectural-doctrines.md) is the decision that adopts the core doctrines. This page is the review checklist: it repeats the ones a reviewer checks most often, and adds observable failures, transport independence, immediate revocation, least privilege, the simulator rule and ring security. If the two ever differ, the decision record applies.
+
 ## Purpose
 
 This document records the non-negotiable architectural doctrines that guide ATARIX design, implementation, simulation, testing, and hardware validation.
@@ -136,19 +138,21 @@ Deny by default
 
 Failure at any step denies the operation.
 
-## Suggested Ring Model
+## Ring Model
 
-The initial ATARIX ring model is:
+The [ring security decision](../adr/ADR-0024-ring-security-model.md) defines the rings, and `include/atarix/rings.h` gives their values:
 
 ```text
-Ring 0: Supervisor / Root Authority
-Ring 1: Fabric Management / Trusted System Services
-Ring 2: Device Services / Card Firmware
-Ring 3: Applications / User Workloads
-Ring 4: Untrusted or Quarantined Nodes
+Ring -2: Supervisor / Hardware Safety
+Ring -1: Fabric / Platform Firmware
+Ring  0: Kernel / Executive
+Ring  1: Drivers / Privileged Runtime Services
+Ring  2: User-Space Services
+Ring  3: Applications
+Ring  4: Quarantined Nodes, no authority
 ```
 
-The exact ring count and names may evolve by ADR, but the existence of ring boundaries is mandatory.
+The rings may change by ADR, but the existence of ring boundaries is mandatory.
 
 ## Review Rule
 

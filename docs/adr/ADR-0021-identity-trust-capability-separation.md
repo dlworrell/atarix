@@ -4,7 +4,9 @@ SPDX-License-Identifier: Apache-2.0
 Catalyst-File-ID: urn:uuid:073d4b4f-d70f-446a-baf8-091a8a455029
 -->
 
-# ADR: Identity, Trust, and Capability Separation
+# ADR-0021: Identity, Trust, and Capability Separation
+
+Formerly `ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION`. The record received this number on 2026-12-26; its decision is unchanged.
 
 Status: Accepted
 

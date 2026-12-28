@@ -6,6 +6,10 @@ Catalyst-File-ID: urn:uuid:4e69582e-a20b-4a91-a20d-3ef2c00390f6
 
 # ATARIX CPU Card Specification
 
+## Status
+
+Superseded by [CPU Card Architecture v1](cpu-card-architecture-v1.md) for the board, and by [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md) for what software sees. This document is kept as a record of the first draft.
+
 ## Purpose
 
 The CPU card architecture separates processor implementation from platform infrastructure.

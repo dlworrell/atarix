@@ -121,7 +121,7 @@ The properties are in `rtl/atarix/atx_spec_020_accelerator_formal.vh`. The proof
 
 ## ECP5 Build
 
-The build targets the part in [ADR-0001](../adr/ADR-0001-ulx3s-selection.md) at 25 MHz. It has no pin constraints and no I/O timing, so it shows that the logic fits and that its internal paths meet the clock. It is not a board timing sign-off, and no bitstream is produced.
+The build targets the part in [ADR-0020](../adr/ADR-0020-ulx3s-selection.md) at 25 MHz. It has no pin constraints and no I/O timing, so it shows that the logic fits and that its internal paths meet the clock. It is not a board timing sign-off, and no bitstream is produced.
 
 | Module | Highest clock | Logic cells | Flip-flops | Multipliers |
 | --- | --- | --- | --- | --- |

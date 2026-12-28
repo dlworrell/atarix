@@ -156,6 +156,16 @@ Initial monitor tasks:
 - Report ROM version.
 - Report reset reason if available.
 
+The W65C816 starts in emulation mode. The monitor:
+
+1. Disables interrupts.
+2. Clears decimal mode.
+3. Enters native mode.
+4. Sets the stack pointer and direct page.
+5. Initializes the interrupt vectors.
+6. Initializes the console.
+7. Initializes access to the Fabric Northbridge, if present.
+
 Minimum banner fields:
 
 ```text
@@ -206,11 +216,14 @@ The monitor must:
 4. Iterate TLV records.
 5. Register devices in a simple device table.
 6. Ignore unknown optional records.
+7. Build the Service Directory from the services it finds.
+
+Operating systems bind to services, not to physical slots.
 
 See:
 
 ```text
-docs/specifications/discovery-rom-format.md
+docs/specifications/discovery-rom-format-v1.md
 ```
 
 ---
@@ -245,13 +258,30 @@ Kernel Handoff
 Recovery Mode
 ```
 
+Early images are loaded as raw blocks, without a filesystem. A kernel image starts with this header, little-endian:
+
+```c
+struct atarix_kernel_header {
+    char magic[8];
+    uint16_t header_size;
+    uint16_t flags;
+    uint32_t load_addr;
+    uint32_t entry_addr;
+    uint32_t image_size;
+    uint32_t checksum;
+};
+```
+
 Kernel handoff requires:
 
-- Memory map.
-- Device table.
+- A valid stack and direct page.
+- An initialized Fabric Northbridge, if present, and an available Service Directory.
+- A [Boot Information Block](../specifications/boot-information-block-v1.md) with the memory map, device table, boot device and firmware version.
 - Capability root or boot token.
 - Interrupt state.
 - Loader parameters.
+
+[ATX-SPEC-022](ATX-SPEC-022-CPU-Card-Platform-Contract.md) proposes the exact register state at kernel entry.
 
 ## Recovery Mode
 
@@ -304,7 +334,7 @@ Supervisor root authority
 - Exact supervisor fault-log layout.
 - Whether golden ROM is physically separate or bank-selected.
 - Whether the FPGA bitstream is supervisor-loaded or ROM-loaded.
-- Kernel handoff data-structure format.
+- Values of the kernel header `magic` and `flags`, and its checksum algorithm.
 
 ## Design Rule
 

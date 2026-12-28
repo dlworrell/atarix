@@ -4,7 +4,9 @@ SPDX-License-Identifier: Apache-2.0
 Catalyst-File-ID: urn:uuid:d24b06e0-423c-4a5e-9e0c-a46df558f0d8
 -->
 
-# ADR: Ring Security Model
+# ADR-0024: Ring Security Model
+
+Formerly `ADR-RING-SECURITY-MODEL`. The record received this number on 2026-12-26; its decision is unchanged.
 
 Status: Accepted
 
@@ -254,9 +256,9 @@ What ring may recover it?
 
 ## Related ADRs
 
-- ADR-IDENTITY-TRUST-CAPABILITY-SEPARATION.md
-- ADR-THREE-FABRIC-ARCHITECTURE.md
-- ADR-DISCOVERABLE-OBSERVABLE-TESTABLE-INSTRUMENTABLE-RECOVERABLE.md
+- ADR-0021-identity-trust-capability-separation.md
+- ADR-0022-three-fabric-architecture.md
+- ADR-0023-discoverable-observable-testable-instrumentable-recoverable.md
 
 ## Related Specifications
 

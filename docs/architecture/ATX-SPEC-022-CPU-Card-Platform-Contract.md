@@ -383,7 +383,7 @@ The CPU fetches its reset vector from `$00FFFC`, in the boot ROM window. The ROM
 
 ### Staged images
 
-The kernel image format is `struct atarix_kernel_header`, from boot-firmware-architecture-v1. **[Source]**
+The kernel image format is `struct atarix_kernel_header`, from [boot-sequence-v1](boot-sequence-v1.md) (first defined in boot-firmware-architecture-v1). **[Source]**
 
 A kernel image is staged by one of two paths:
 

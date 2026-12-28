@@ -4,7 +4,9 @@ SPDX-License-Identifier: Apache-2.0
 Catalyst-File-ID: urn:uuid:79bad607-21e0-4ac0-ae8a-462af74dc853
 -->
 
-# ADR-00Z: Core Architectural Doctrines
+# ADR-0027: Core Architectural Doctrines
+
+Formerly `ADR-00Z-core-architectural-doctrines`. The record received this number on 2026-12-26; its decision is unchanged.
 
 Status: Accepted
 

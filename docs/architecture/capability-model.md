@@ -8,6 +8,8 @@ Catalyst-File-ID: urn:uuid:1913f61f-9ad6-4381-a514-682b24fb6d33
 
 ## Status
 
+Superseded by [ATX-SPEC-003 Capability Model](ATX-SPEC-003-Capability-Model.md), which now holds the capability classes, and by [Capability Record Format v1](../specifications/capability-record-format-v1.md), which the code implements. The 72-byte record below is not compatible with it. This document is kept as a record of the first design. The status it had before:
+
 Adopted security architecture specification.
 
 This document defines the capability system used to control access to memory, DMA, mailboxes, devices, FPGA services, future 32-bit / 64-bit CPU cards, memory services, storage services, and accelerators.
@@ -25,7 +27,7 @@ Instead, access is granted through explicit capabilities.
 Capability records follow:
 
 ```text
-docs/specifications/data-model-and-endianness.md
+docs/specifications/data-model-and-endianness-v1.md
 ```
 
 All multi-byte fields are little-endian.
@@ -401,7 +403,7 @@ Discovery records may advertise:
 See:
 
 ```text
-docs/specifications/discovery-rom-format.md
+docs/specifications/discovery-rom-format-v1.md
 ```
 
 ## Audit Events
@@ -441,13 +443,13 @@ Both are required.
 Example:
 
 ```text
-Ring 1 service + valid storage capability
+Ring 2 service + valid storage capability
     -> may operate assigned storage resource
 
 Ring 3 program + no capability
     -> denied
 
-Ring 2 driver + expired DMA capability
+Ring 1 driver + expired DMA capability
     -> denied
 ```
 

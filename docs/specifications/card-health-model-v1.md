@@ -302,4 +302,4 @@ Health control, recovery entry, provisioning entry, and reset authority generall
 - cpu-observability-contract-v1.md
 - fpga-instrumentation-testbench-services-v1.md
 - trust-model-v1.md
-- ADR-RING-SECURITY-MODEL.md
+- ADR-0024-ring-security-model.md
