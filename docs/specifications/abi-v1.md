@@ -127,7 +127,7 @@ Initial error-code space:
 [ATX-SPEC-022](../architecture/ATX-SPEC-022-CPU-Card-Platform-Contract.md) proposes a different register use for the Rev A emulation profile: the BIB address in A and X. Which one stays is an open question there. This draft says that at kernel entry:
 
 - A should contain the ABI version.
-- X/Y should identify the Boot Information Block pointer according to the boot-firmware document.
+- X/Y should identify the Boot Information Block pointer. [Boot Sequence](../architecture/boot-sequence-v1.md) gives the hand-off conditions, and [Boot Information Block v1](boot-information-block-v1.md) gives the format.
 - carry should be clear.
 - stack and direct page must already be valid.
 
