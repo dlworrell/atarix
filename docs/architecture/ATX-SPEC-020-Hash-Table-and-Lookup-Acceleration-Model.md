@@ -8,7 +8,7 @@ Catalyst-File-ID: urn:uuid:eb22ea17-0e87-4573-a0da-93fb4bb92c14
 
 ## Status
 
-Adopted v0.1
+Adopted v0.1. The sections marked **[Proposed]** were added for v0.2 and wait for the owner's acceptance.
 
 ## Purpose
 
@@ -231,6 +231,96 @@ Resource Registry
 POSIX process table
 POSIX descriptor table
 ```
+
+## Table Changes, Tombstones And Rebuild
+
+**[Proposed]** This section completes the rules for `ATARIX_TABLE_V1`.
+
+### Slot states
+
+Each slot has one control byte. The [accelerator](../../rtl/atarix/atx_simd_probe_core.v) already treats a byte with bit 7 set as an occupied slot, and never matches any other byte.
+
+| Control byte | State |
+|---|---|
+| `$80-$FF` | Occupied. Bits 0 to 6 hold the fingerprint |
+| `$00` | Empty. The slot has not been used since the table was built |
+| `$01` | Tombstone. The slot held an entry that was removed |
+| `$02-$7F` | Reserved. A verifier reports the table as damaged |
+
+### Lookup
+
+1. A fingerprint match is a candidate. The full key and the entry generation are confirmed before the result is used.
+2. A lookup continues past a tombstone.
+3. A lookup may stop after a group that contains an empty slot, because the key would have been placed there.
+4. A key is absent only if the lookup stopped at an empty slot, or compared as many groups as the longest probe recorded in the table header. A lookup that reached a smaller limit has no answer. It does not report the key as absent.
+
+### Insertion
+
+1. The writer first looks for the key as above, so that a key is never present twice.
+2. It then uses the first empty or tombstone slot in the probe order. No other entry moves.
+3. It writes the entry before the control byte. A reader therefore never matches an unfinished entry.
+4. If there is no such slot within the probe limit of the table, the insertion fails with an explicit error and the table is due for a rebuild. The limit is not raised silently.
+5. A longer probe than the header records is written to the header before the entry becomes visible.
+
+### Removal
+
+1. The control byte becomes a tombstone. It never becomes empty, because rule 3 of the lookup would then hide entries placed further along.
+2. A table tombstone says only that a slot was used. It is not the record that an object was removed. That record is the tombstone in the directory (ATX-SPEC-008) or in the store (ATX-SPEC-017), and the audit event.
+3. Removing an entry does not revoke a capability or end a lifetime. Those happen first, in native state.
+
+### Generation
+
+Each committed change, or batch of changes, raises the table generation. Zero is never used, because it means "any" in a query ([ADR-0019](../adr/ADR-0019-lookup-accelerator-interface-contract.md)). Before the counter wraps, the owner ends every use of an old generation.
+
+One owner writes to a table. A reader that must see one state pins the generation, and starts again if it changes.
+
+### Compaction and rebuild
+
+Compaction copies the live entries of a verified table into a new one. A rebuild creates the table from the authoritative records, and does not read the old table.
+
+| Trigger | Action |
+|---|---|
+| Occupied slots and tombstones together exceed the limit of the table class | Compact, or rebuild with more slots |
+| Tombstones alone exceed the limit of the table class | Compact |
+| An insertion fails | Compact, or rebuild with more slots |
+| Verification fails, or a reserved control byte is found | Quarantine the table and rebuild |
+| The format, hash or probe policy changes | Rebuild |
+| Probe lengths suggest chosen keys | Rebuild with a new hash seed |
+
+Suitable limits are not known until they are measured. The first benchmark starts from 7/8 for occupied slots and tombstones together, and 1/8 for tombstones alone.
+
+Both operations follow the same order:
+
+1. Reserve the space for the new table first. If there is none, keep the old table and report it.
+2. Fill the new table. Lookups continue in the old one. A change made meanwhile is applied to both, or waits.
+3. Verify the new table: its header, its entry count, and a lookup of every entry.
+4. Publish it in one step, with a higher generation.
+5. Release the old table when no reader uses it.
+
+A crash before step 4 leaves the old table in use. The event, the reason and both generations are audited.
+
+## Transient And Persistent Tables
+
+**[Proposed]**
+
+| | Transient | Persistent |
+|---|---|---|
+| Lives in | RAM | A store that follows ATX-SPEC-017 |
+| After a restart | Built again from authoritative records | Verified, then reconciled with native state, or rebuilt |
+| Generation | Starts again. Generations from before the restart are not valid | Continues |
+| Changes | Written in place | Committed as ATX-SPEC-017 requires |
+
+Transient is the default. A table is persistent only when a rebuild takes longer than its user can wait, and that has been measured. Storing a table does not store authority: a capability found in it is decided again (ATX-SPEC-017).
+
+## Tables Across Cards
+
+**[Proposed]** CPU cards do not share memory ([ATX-SPEC-023](ATX-SPEC-023-Multi-CPU-Card-Architecture.md)), so a table belongs to one card or service.
+
+1. Another card asks the owner through a mailbox. It does not probe the slots over the fabric.
+2. A card may keep a read-only copy of results or of a whole table. Each copy has the generation it came from and a time limit. It is confirmed with the owner before a use that needs authority.
+3. A large table may be split by key hash. A versioned map says which owner holds each part, and an owner that no longer holds a key says so.
+4. If the owner cannot be reached, the answer is "unavailable". It is never "absent".
+5. Moving a part follows the rebuild order. There is one writer at every moment.
 
 ## Tier 2: Ordered Compressed Indexes
 
@@ -528,6 +618,18 @@ Integrity status
 
 Audit acceleration must never erase native decision context.
 
+## Guidance For Each Subsystem
+
+**[Proposed]** The sections above cover namespaces, mailboxes, services, policy and audit. This table adds the source that each structure is rebuilt from, and what is confirmed after a match.
+
+| Subsystem | Structure | Rebuilt from | Confirmed after a match |
+|---|---|---|---|
+| Directory | Table, with an optional filter | Directory bindings | Full name, binding generation and state |
+| Service | Table by service identity | Service registrations | Interface version, generation and health |
+| Capability | Table by capability identity | The capability engine's records | The whole capability evaluation. A cached decision does not replace it |
+| Resource | Table by resource identity | Allocation records | Owner, lease and lifecycle state |
+| Audit index | Ordered index or bitmap | The audit records | The record itself, by its sequence number and checksum |
+
 ## POSIX Compatibility Acceleration
 
 ATX-SPEC-015 compatibility state may use ATX-SPEC-020 structures.
@@ -634,6 +736,54 @@ Research items do not become architecture merely by appearing in this registry.
 
 A structure becomes normative only when this specification or a later Architecture Review assigns it to a subsystem or table class.
 
+## Benchmark Method
+
+**[Proposed]** A structure or an optimization is adopted only after a comparison made in this way. No such comparison has been made yet. The [RTL checks](../verification/ATX-SPEC-020-rtl-ci.md#measured-cycles) give cycle counts for the accelerator alone.
+
+### What is compared
+
+Each candidate runs against a linear scan of an array and a plain linear-probing table, with the same keys, the same capacity and the same operations. An accelerator also runs against the best software version on the CPU that would use it.
+
+### Workloads
+
+| Variable | Values |
+|---|---|
+| Entries | 16, 256, 4,096, and the largest size that the user needs |
+| Occupied slots | 50%, 75%, 87.5% and 95% |
+| Tombstones | None, 1/8 and 1/4 of the slots |
+| Lookups that find a key | 100%, 50% and 0% |
+| Keys | Sequential identifiers, random keys, a few very common keys, and keys chosen to collide |
+| Changes | Read only, 10% changes, and constant insertion and removal at a steady size |
+
+### What is measured
+
+- Groups and slots compared for each lookup: median, 99th percentile and maximum, for found and absent keys apart
+- Time or cycles for a lookup, an insertion and a removal, with the same percentiles
+- Bytes for each live entry, including tombstones and headers
+- Time for a compaction, a rebuild and a verification, and the longest pause that a reader sees
+- For a request to a service: the mailbox, authorization, audit and confirmation costs, as well as the probe
+
+A mean alone is not enough, because Atarix needs a bounded worst case.
+
+### Where it runs
+
+| Platform | What it shows |
+|---|---|
+| Host computer | Probe counts and correctness. Its times say nothing about Atarix hardware |
+| Simulated machine ([ADR-0018](../adr/ADR-0018-retire-mame-and-qemu-for-rtl-simulation.md)) | W65C816 and fabric cycles |
+| RTL simulation | Accelerator cycles |
+| Board | Real time. The only evidence for a claim about hardware |
+
+### Rules for a valid result
+
+1. Every operation is also checked against a simple reference table. A run with a wrong answer has no performance result.
+2. Authorization, confirmation and audit stay on. A run without them is labelled as a probe-only figure.
+3. The seed, the source revision, the tool versions, the table parameters and the raw results are kept, so that another person can repeat it.
+4. Each case runs with at least 10 seeds, and the spread is reported.
+5. Results that are worse than the baseline are reported too.
+
+A candidate replaces a simpler structure only if it is better for a named user at that user's size, stays within the probe limit in every case, and passes the required tests below.
+
 ## Required Tests
 
 Initial tests should verify:
@@ -647,6 +797,13 @@ Table lookup preserves lifecycle checks
 Bitmap query produces human-readable result set
 Audit window can reconstruct accelerated lookup
 Corrupt index fails closed
+Lookup continues past a tombstone
+Removal does not hide an entry placed further along
+Reused slot does not answer for the removed key
+Lookup that reached a short limit does not report absence
+Insertion that finds no slot fails explicitly
+Interrupted rebuild leaves the old table in use
+Unreachable owner is reported as unavailable, not absent
 Index rebuild preserves authority boundaries
 Version mismatch is explicit
 Unknown structure type fails safely
@@ -661,11 +818,12 @@ Service lookup preserves service identity vs location distinction
 - Define table class registry.
 - Define prime catalog format.
 - Define hash function policy.
-- Define probe sequence policy.
+- Define probe sequence policy. The [current stepper](../../rtl/atarix/atx_krapivin_stepper.v) needs a change first. The accelerator counts its address in slots, and the first step moves by one slot, so the second group repeats 15 of the 16 slots of the first. Sixteen groups reach 211 different slots, not 256.
+- Let the accelerator stop at an empty slot, and give a proven absence its own status. Today every miss runs to the probe limit and ends in a sequence error.
 - Define bitmap query plan format.
 - Define ordered index projection format.
 - Define membership filter confirmation rules.
-- Define benchmark suite.
+- Implement the benchmark method above.
 - Define adversarial lookup tests.
 - Define NUMA and shard-local placement rules.
 - Define GPU/FPGA bulk search eligibility.

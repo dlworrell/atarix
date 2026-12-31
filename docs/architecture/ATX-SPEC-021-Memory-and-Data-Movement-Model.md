@@ -30,7 +30,7 @@ Catalyst-File-ID: urn:uuid:cff1fe5c-e294-42c4-98cc-ad0c8c36aeda
 
 ## Status
 
-Adopted v0.2
+Adopted v0.2. The sections marked **[Proposed]** were added for v0.3 and wait for the owner's acceptance.
 
 ## Purpose
 
@@ -42,7 +42,10 @@ ATX-SPEC-021 defines how Atarix moves data between CPUs, services, mailboxes, ac
 
 This specification covers:
 
-- Memory ownership
+- Memory classes, arenas and locality
+- Memory ownership and accounting
+- Buffer lifecycle and DMA authority
+- Audit and recovery memory
 - Data movement authority
 - Copy, move, map, and share semantics
 - Fabric transfer rules
@@ -141,6 +144,120 @@ Atarix memory and data movement should provide:
 - Hardware-friendly bus and fabric behavior
 
 Performance is valuable only when it preserves architecture semantics.
+
+## Memory Classes
+
+**[Proposed]** Each region of memory has one class. The class says who can reach it, what it survives and what may be put in it. It does not say who is allowed to use it: that needs a capability.
+
+| Class | Where it is | Who reaches it | Survives | Used for |
+|---|---|---|---|---|
+| Processor | Bank 0 of a W65C816 card | That card's CPU | Nothing | Stacks, direct pages, interrupt data |
+| Local | The card's own RAM | That card's CPU | Nothing | Code, kernel objects, arenas |
+| DMA buffer | A dedicated area on the card | That CPU and the card's DMA shim, by turns | Nothing | Bulk transfers |
+| Fabric | A memory service | Cards with a capability, through a window or DMA | Nothing, unless the service says more | Shared state and large objects |
+| Device | Registers and device windows | The driver that owns the device | Nothing | Control. It is never treated as ordinary memory |
+| Audit | Reserved buffers | Appended to by the audit path, read by authorized observers | As ATX-SPEC-010 and ATX-SPEC-017 say | Audit records only |
+| Recovery | Reserved memory, and supervisor RAM | The recovery path | At most a restart | Fault records and the minimum state for recovery |
+| Persistent | A store | The storage service | Loss of power | Stored objects (ATX-SPEC-017) |
+
+Rules:
+
+1. A region has one class at a time. A change of class is a release and a new allocation.
+2. An allocation names the class that it needs. If that class is full, the allocation fails. It does not fall back to another class unless the caller listed that class.
+3. Data moves to another class by one of the movement forms below. Reaching both regions is not enough.
+4. Memory that passes to another owner is cleared first.
+5. After a restart, retained contents are untrusted until they are checked.
+
+[ATX-SPEC-022](ATX-SPEC-022-CPU-Card-Platform-Contract.md#address-map) and [ATX-SPEC-023](ATX-SPEC-023-Multi-CPU-Card-Architecture.md#memory) give the addresses. The first simulated machine has the processor, local and device classes only.
+
+## Arenas
+
+**[Proposed]** An arena is a region from which many small allocations are made, and which is released as a whole. It suits work with a clear end, such as one request, one message or one boot stage.
+
+1. An arena has one owner, one class, one resource account, a fixed size limit and a named end.
+2. The whole size is charged to the account when the arena is created. An allocation inside it then cannot fail because of another owner.
+3. A full arena returns an error. It does not grow without a new charge and a check of the quota.
+4. Everything in an arena has the lifetime of the arena. An object that must live longer is copied or moved out first.
+5. An arena holds no object that needs its own cleanup, unless that cleanup is registered with the arena and runs before the release.
+6. No reference to the inside of an arena leaves its owner's domain. Others get a handle, or a view with a lifetime and a revocation rule.
+7. A release raises the generation of the arena. A handle with an older generation is refused.
+8. A release waits for, or cancels, every transfer and loan that uses the arena. If the outcome is unknown, the arena is quarantined and not reused.
+9. Data of different authority domains is not mixed in one arena.
+
+A **pool** is the other basic form. It holds slots of one size that are released one at a time, each with its own generation. It suits objects such as capabilities, mailbox frames and table entries, whose lifetimes differ. A general heap is used only where neither fits.
+
+## Buffer Lifecycle
+
+**[Proposed]** A buffer is always in one of these states:
+
+| State | Who may read or write | Next state |
+|---|---|---|
+| Free | Nobody | Owned |
+| Owned | The owner | Lent, In transfer, Free |
+| Lent | The borrower, within its access mode. The owner does not write | Owned, Quarantined |
+| In transfer | The transfer engine only | Owned, Quarantined |
+| Quarantined | The recovery path only | Free, after its state is known and it has been cleared |
+
+- Every change of state is made by one party, and is visible to the other party before it uses the buffer.
+- The contents are ready before a buffer is lent or handed to an engine. On a card with a cache, that includes the flush, and an invalidate before the owner reads the result.
+- A move ends with a new owner. The old owner's references become stale at the same moment.
+- When a loan expires or its capability is revoked, new access stops at once. The buffer is reused only when access that has already started is known to have ended.
+- If the owner disappears, the buffer follows the cleanup rules of ATX-SPEC-004.
+
+## DMA Authority
+
+**[Proposed]** A DMA engine has no authority of its own. It carries out one validated descriptor for one requester.
+
+1. The requester needs three things: the right to use DMA, read access to the source and write access to the destination. This is the rule of the [DMA engine](../specifications/dma-engine-v1.md#capability-validation).
+2. All checks use a private copy of the descriptor. A later change to the original has no effect.
+3. The range check includes the offset plus the length, without overflow, inside one object.
+4. The access is for that transfer only. It ends on completion, failure, timeout, revocation or reset.
+5. On a CPU card, DMA reaches only the DMA buffer class.
+6. An accelerator that reads or writes memory follows the same rules.
+7. An engine that cannot show that it has stopped is reset before its buffers are reused.
+
+DMA stays disabled until these checks exist. [Issue 203](https://github.com/dlworrell/atarix/issues/203) covers the state bits, the hand-over on the card, and the tests.
+
+## Audit And Recovery Memory
+
+**[Proposed]**
+
+- Audit and recovery memory is reserved at start-up. Ordinary allocations cannot use it, even when the rest is full.
+- Audit buffers are written by appending. A producer cannot change or remove a record that it has written. When a buffer is full, the loss is counted, as ATX-SPEC-010 and ATX-SPEC-017 require.
+- An audit record holds a copy of the facts that it needs. It does not refer to a buffer that may be reused.
+- Supervisor memory is never operational scratch space (ATX-SPEC-009, ATX-SPEC-016).
+- The recovery path does not allocate from memory that it is repairing. It works within its own reserve.
+- Recovery memory holds evidence and progress. It does not hold usable capabilities.
+
+## Locality
+
+**[Proposed]** Distance is a cost that software can see. In order, from near to far: processor memory, local RAM, a fabric object, storage.
+
+1. Work runs where its data is. ATX-SPEC-023 binds a task to the CPU that holds its memory, so moving the task means copying that memory.
+2. Data used by one card stays on that card. Data that several cards change has one owner, and the others send messages to it.
+3. Many small remote reads are replaced by one bounded copy, or by asking the owner to do the work.
+4. On a W65C816 card, bank 0 is the scarcest memory. Only stacks, direct pages, interrupt data and data with a measured benefit go there ([constraints](cpu/65c816-kernel-constraints.md#bank-0)).
+5. An object that code addresses with a 16-bit offset stays inside one 64 KiB bank.
+6. An allocation may state a preferred place. The place is a hint, the class is a requirement, and neither is authority.
+7. A nearer copy is a cache. It has the generation of its source and is never the only copy of a change.
+
+Costs are measured before a design depends on them. The copy threshold between a mailbox payload, a copy and a lent buffer is not known yet.
+
+## Accounting
+
+**[Proposed]** ATX-SPEC-009 gives the general rules. For memory:
+
+| Case | Charged to |
+|---|---|
+| Allocation, arena or pool | The account of the owner, by class, for the whole reserved size |
+| Lent buffer | The owner. A borrower also has a limit on how much it may hold, so that it cannot keep the memory of others in use |
+| Moved buffer | The new owner, who must have room before the move starts |
+| Mailbox payload in a queue | The sender until it is accepted, then the receiver |
+| DMA transfer | The requester, for the buffers and for its share of the engine |
+| Audit and recovery reserve | The system |
+| Quarantined memory | The system, and reported, until it is released |
+
+The charge and the allocation succeed or fail together. The credit is given when the memory can be used again, not when its release is requested. The sum of all charges, the free memory and the reserves equals the memory of each class, and a check of that sum finds a leak.
 
 ## Initial Movement Forms
 
@@ -366,6 +483,21 @@ The initial unit test must validate:
 - Missing destination fails.
 - Unknown flags fail.
 - Excessive length fails.
+
+## Tests For The Proposed Sections
+
+**[Proposed]** Nothing implements these sections yet. An implementation has tests that show:
+
+- An allocation fails when its class is full, and does not use another class.
+- Memory that passes to another owner has been cleared.
+- A handle to a released arena is refused.
+- An arena is not released while a transfer uses it.
+- A revoked loan stops new access, and the buffer is not reused early.
+- A descriptor that is changed after submission has no effect on the transfer.
+- An offset plus a length that overflows is refused.
+- Ordinary allocations cannot use the audit reserve.
+- A move without room in the new owner's account changes nothing.
+- The charges, the free memory and the reserves add up after every failure path.
 
 ## Open Questions
 

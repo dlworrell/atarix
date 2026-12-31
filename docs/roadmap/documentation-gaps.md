@@ -18,8 +18,6 @@ This page lists the documents Atarix needs and does not have, and the documents 
 
 | Gap | Type | Decision |
 |---|---|---|
-| ATX-SPEC-012 Versioning Model | Specification | [Issue 193](https://github.com/dlworrell/atarix/issues/193) |
-| ATX-SPEC-017 Storage and Persistence Model | Specification | [Issue 194](https://github.com/dlworrell/atarix/issues/194) |
 | Interrupt handler and system call ABI | Specification | [Issue 200](https://github.com/dlworrell/atarix/issues/200) |
 | CPU card bridge timing and electrical interface | Specification | [Issue 201](https://github.com/dlworrell/atarix/issues/201) |
 | Bridge transactions and fabric memory windows | Specification | [Issue 202](https://github.com/dlworrell/atarix/issues/202) |
